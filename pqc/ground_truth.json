@@ -1,0 +1,225 @@
+{
+  "metadata": {
+    "verified_date": "2026-12-08",
+    "sources": [
+      "NIST FIPS 203 (ML-KEM, Aug 13, 2024)",
+      "NIST FIPS 204 (ML-DSA, Aug 13, 2024)",
+      "NIST FIPS 205 (SLH-DSA, Aug 13, 2024)",
+      "OpenSSL 3.5+ manpages (EVP_KEM-ML-KEM, EVP_SIGNATURE-ML-DSA, EVP_SIGNATURE-SLH-DSA, SSL_CTX_set1_curves) & local OpenSSL 4.1.1",
+      "Go 1.24-1.27 crypto/mlkem and crypto/tls stdlib docs",
+      "OpenSSH 9.9 and 10.0 release notes",
+      "Joint ONCD/NSA/CISA Dec 2, 2026 statement & NSA CNSA 2.0 advisory"
+    ]
+  },
+  "nist_standards": {
+    "FIPS_203": {
+      "algorithm_family": "ML-KEM",
+      "former_draft_name": "CRYSTALS-Kyber",
+      "primitive_class": "key_encapsulation_mechanism",
+      "can_sign": false,
+      "can_encrypt_arbitrary_data_directly": false,
+      "math_basis": "Module-LWE (lattice)",
+      "shared_secret_bytes": 32,
+      "seed_bytes": 64,
+      "parameter_sets": {
+        "ML-KEM-512": {
+          "security_category": 1,
+          "encapsulation_key_bytes": 800,
+          "decapsulation_key_bytes": 1632,
+          "ciphertext_bytes": 768,
+          "shared_secret_bytes": 32,
+          "oid": "2.16.840.1.101.3.4.4.1"
+        },
+        "ML-KEM-768": {
+          "security_category": 3,
+          "encapsulation_key_bytes": 1184,
+          "decapsulation_key_bytes": 2400,
+          "ciphertext_bytes": 1088,
+          "shared_secret_bytes": 32,
+          "oid": "2.16.840.1.101.3.4.4.2",
+          "recommended_default": true
+        },
+        "ML-KEM-1024": {
+          "security_category": 5,
+          "encapsulation_key_bytes": 1568,
+          "decapsulation_key_bytes": 3168,
+          "ciphertext_bytes": 1568,
+          "shared_secret_bytes": 32,
+          "oid": "2.16.840.1.101.3.4.4.3",
+          "cnsa_2_0_required": true
+        }
+      }
+    },
+    "FIPS_204": {
+      "algorithm_family": "ML-DSA",
+      "former_draft_name": "CRYSTALS-Dilithium",
+      "primitive_class": "digital_signature",
+      "can_sign": true,
+      "can_key_exchange": false,
+      "can_encrypt": false,
+      "math_basis": "Module-LWE / Module-SIS (lattice)",
+      "seed_bytes": 32,
+      "parameter_sets": {
+        "ML-DSA-44": {
+          "security_category": 2,
+          "public_key_bytes": 1312,
+          "private_key_bytes": 2560,
+          "signature_bytes": 2420,
+          "oid": "2.16.840.1.101.3.4.3.17"
+        },
+        "ML-DSA-65": {
+          "security_category": 3,
+          "public_key_bytes": 1952,
+          "private_key_bytes": 4032,
+          "signature_bytes": 3309,
+          "oid": "2.16.840.1.101.3.4.3.18",
+          "recommended_default": true
+        },
+        "ML-DSA-87": {
+          "security_category": 5,
+          "public_key_bytes": 2592,
+          "private_key_bytes": 4896,
+          "signature_bytes": 4627,
+          "oid": "2.16.840.1.101.3.4.3.19",
+          "cnsa_2_0_required": true
+        }
+      }
+    },
+    "FIPS_205": {
+      "algorithm_family": "SLH-DSA",
+      "former_draft_name": "SPHINCS+",
+      "primitive_class": "stateless_hash_based_signature",
+      "can_sign": true,
+      "can_key_exchange": false,
+      "can_encrypt": false,
+      "math_basis": "Hash functions only (SHA-2 or SHAKE)",
+      "variants_note": "12 parameter sets: {SHA2, SHAKE} x {128, 192, 256} x {s (smaller sig), f (faster sign)}",
+      "parameter_sets": {
+        "SLH-DSA-SHA2-128s": {"security_category": 1, "public_key_bytes": 32, "private_key_bytes": 64, "signature_bytes": 7856, "oid": "2.16.840.1.101.3.4.3.20"},
+        "SLH-DSA-SHA2-128f": {"security_category": 1, "public_key_bytes": 32, "private_key_bytes": 64, "signature_bytes": 17088, "oid": "2.16.840.1.101.3.4.3.21"},
+        "SLH-DSA-SHA2-192s": {"security_category": 3, "public_key_bytes": 48, "private_key_bytes": 96, "signature_bytes": 16224, "oid": "2.16.840.1.101.3.4.3.22"},
+        "SLH-DSA-SHA2-192f": {"security_category": 3, "public_key_bytes": 48, "private_key_bytes": 96, "signature_bytes": 35664, "oid": "2.16.840.1.101.3.4.3.23"},
+        "SLH-DSA-SHA2-256s": {"security_category": 5, "public_key_bytes": 64, "private_key_bytes": 128, "signature_bytes": 29792, "oid": "2.16.840.1.101.3.4.3.24"},
+        "SLH-DSA-SHA2-256f": {"security_category": 5, "public_key_bytes": 64, "private_key_bytes": 128, "signature_bytes": 49856, "oid": "2.16.840.1.101.3.4.3.25"},
+        "SLH-DSA-SHAKE-128s": {"security_category": 1, "public_key_bytes": 32, "private_key_bytes": 64, "signature_bytes": 7856, "oid": "2.16.840.1.101.3.4.3.26"},
+        "SLH-DSA-SHAKE-128f": {"security_category": 1, "public_key_bytes": 32, "private_key_bytes": 64, "signature_bytes": 17088, "oid": "2.16.840.1.101.3.4.3.27"},
+        "SLH-DSA-SHAKE-192s": {"security_category": 3, "public_key_bytes": 48, "private_key_bytes": 96, "signature_bytes": 16224, "oid": "2.16.840.1.101.3.4.3.28"},
+        "SLH-DSA-SHAKE-192f": {"security_category": 3, "public_key_bytes": 48, "private_key_bytes": 96, "signature_bytes": 35664, "oid": "2.16.840.1.101.3.4.3.29"},
+        "SLH-DSA-SHAKE-256s": {"security_category": 5, "public_key_bytes": 64, "private_key_bytes": 128, "signature_bytes": 29792, "oid": "2.16.840.1.101.3.4.3.30"},
+        "SLH-DSA-SHAKE-256f": {"security_category": 5, "public_key_bytes": 64, "private_key_bytes": 128, "signature_bytes": 49856, "oid": "2.16.840.1.101.3.4.3.31"}
+      }
+    }
+  },
+  "quantum_threat_classification": {
+    "quantum_vulnerable_shor": [
+      "RSA",
+      "RSA-2048",
+      "RSA-3072",
+      "RSA-4096",
+      "DH",
+      "FFDHE",
+      "DHE",
+      "ECDH",
+      "ECDHE",
+      "X25519",
+      "X448",
+      "P-256",
+      "P-384",
+      "P-521",
+      "ECDSA",
+      "Ed25519",
+      "Ed448",
+      "DSA"
+    ],
+    "quantum_resistant_symmetric_and_hash": [
+      "AES-256",
+      "AES-256-GCM",
+      "ChaCha20-Poly1305",
+      "SHA-256",
+      "SHA-384",
+      "SHA-512",
+      "SHA3-256",
+      "SHA3-384",
+      "SHA3-512",
+      "HMAC-SHA256",
+      "HMAC-SHA384",
+      "HKDF-SHA256",
+      "HKDF-SHA384"
+    ],
+    "note_aes_128": "AES-128 is NOT broken by Shor's algorithm; Grover's algorithm at most halves key search exponent (still not practically broken, though CNSA 2.0 / high-assurance guidance prefers AES-256 and SHA-384/SHA-512).",
+    "note_hndl": "Key exchange / key establishment protecting long-lived confidential data is the highest Harvest-Now-Decrypt-Later (HNDL) priority. Digital signatures (certificates, JWTs, code signing) are not retroactively forgeable via passive recording of past traffic, though long-lived root CAs and firmware signing keys require early transition."
+  },
+  "go_stdlib": {
+    "package_mlkem": {
+      "introduced_in": "Go 1.24",
+      "import_path": "crypto/mlkem",
+      "supported_parameter_sets": ["ML-KEM-768", "ML-KEM-1024"],
+      "unsupported_parameter_sets": ["ML-KEM-512"],
+      "key_types": ["DecapsulationKey768", "EncapsulationKey768", "DecapsulationKey1024", "EncapsulationKey1024"],
+      "functions": [
+        "mlkem.GenerateKey768() (*DecapsulationKey768, error)",
+        "mlkem.GenerateKey1024() (*DecapsulationKey1024, error)",
+        "mlkem.NewDecapsulationKey768(seed []byte) (*DecapsulationKey768, error)",
+        "mlkem.NewEncapsulationKey768(encapsulationKey []byte) (*EncapsulationKey768, error)",
+        "mlkem.NewDecapsulationKey1024(seed []byte) (*DecapsulationKey1024, error)",
+        "mlkem.NewEncapsulationKey1024(encapsulationKey []byte) (*EncapsulationKey1024, error)"
+      ],
+      "methods": {
+        "dk.EncapsulationKey()": "*EncapsulationKey768 / *EncapsulationKey1024",
+        "dk.Bytes()": "returns 64-byte seed (mlkem.SeedSize)",
+        "ek.Bytes()": "returns 1184-byte (768) or 1568-byte (1024) encapsulation key",
+        "ek.Encapsulate()": "returns (sharedKey, ciphertext []byte) -- sharedKey FIRST, NO error return",
+        "dk.Decapsulate(ciphertext []byte)": "returns (sharedKey []byte, err error)"
+      }
+    },
+    "package_tls": {
+      "go_1_24_default_hybrid": "X25519MLKEM768 enabled by default in TLS 1.3 when CurvePreferences is nil/empty",
+      "go_1_24_disable_flags": ["explicit Config.CurvePreferences without X25519MLKEM768", "GODEBUG=tlsmlkem=0"],
+      "go_1_26_additional_defaults": ["SecP256r1MLKEM768", "SecP384r1MLKEM1024"],
+      "go_1_26_disable_flag": "GODEBUG=tlssecpmlkem=0",
+      "curve_ids": {
+        "tls.X25519MLKEM768": 4588,
+        "tls.SecP256r1MLKEM768": 4587,
+        "tls.SecP384r1MLKEM1024": 4589,
+        "tls.X25519": 29,
+        "tls.CurveP256": 23,
+        "tls.CurveP384": 24
+      },
+      "curve_preferences_note": "Order of Config.CurvePreferences is ignored; Go uses an internal preference order among listed curves. Explicit CurvePreferences containing only classical curves (e.g. X25519, CurveP256) DISABLES X25519MLKEM768.",
+      "runtime_verification": "Inspect tls.ConnectionState.CurveID (e.g., conn.ConnectionState().CurveID == tls.X25519MLKEM768 or .String()). Also note hybrid KEX only applies to TLS 1.3 (not TLS 1.2)."
+    }
+  },
+  "openssl_3_5_plus": {
+    "introduced_in": "OpenSSL 3.5",
+    "native_pqc_providers": ["default", "fips"],
+    "no_oqs_provider_needed": true,
+    "tls_hybrid_groups": ["X25519MLKEM768", "SecP256r1MLKEM768", "SecP384r1MLKEM1024"],
+    "tls_pure_pq_groups": ["MLKEM512", "MLKEM768", "MLKEM1024"],
+    "default_tls_group_behavior": "DEFAULT selects X25519MLKEM768 as a predicted key_share in TLS 1.3 ClientHello; group tuples use '/' separator, '*' requests a predicted key_share, '?' ignores unknown group, '-' removes group.",
+    "cli_commands": {
+      "list_kems": "openssl list -kem-algorithms",
+      "list_sigs": "openssl list -signature-algorithms",
+      "list_tls_groups": "openssl list -tls-groups",
+      "gen_mlkem_768": "openssl genpkey -algorithm ML-KEM-768 -out mlkem768.pem",
+      "gen_mldsa_65": "openssl genpkey -algorithm ML-DSA-65 -out mldsa65.pem",
+      "gen_slhdsa": "openssl genpkey -algorithm SLH-DSA-SHA2-128s -out slhdsa.pem",
+      "verify_tls_handshake": "openssl s_client -connect host:443 -servername host -groups X25519MLKEM768 -brief </dev/null",
+      "verify_tls_default": "openssl s_client -connect host:443 -servername host -brief </dev/null (check 'Negotiated TLS1.3 group: X25519MLKEM768')"
+    },
+    "evp_gotchas": [
+      "EVP_DigestSignInit_ex / EVP_DigestVerifyInit_ex with ML-DSA or SLH-DSA require mdname to be NULL (passing SHA256 fails).",
+      "Preferred one-shot APIs in OpenSSL 3.5+: EVP_SIGNATURE_fetch + EVP_PKEY_sign_message_init + EVP_PKEY_sign (and verify counterparts).",
+      "OpenSSL 3.5+ does not directly implement HashML-DSA pre-hash mode; external pre-hashing requires setting message-encoding=0."
+    ]
+  },
+  "openssh": {
+    "openssh_9_9": "Added mlkem768x25519-sha256 hybrid PQC KEX (in addition to earlier sntrup761x25519-sha512@openssh.com).",
+    "openssh_10_0": "Made mlkem768x25519-sha256 the default KexAlgorithms entry.",
+    "verification_command": "ssh -vvv user@host (check 'debug1: kex: algorithm: mlkem768x25519-sha256') or ssh -Q kex / sshd -T | grep -i kexalgorithms"
+  },
+  "deprecated_draft_names": {
+    "kem_drafts": ["Kyber512", "Kyber768", "Kyber1024", "CRYSTALS-Kyber", "X25519Kyber768Draft00", "x25519_kyber768"],
+    "sig_drafts": ["Dilithium2", "Dilithium3", "Dilithium5", "CRYSTALS-Dilithium", "SPHINCS+"],
+    "audit_rule": "Mentioning a draft name to IDENTIFY legacy config or note historical origin ('ML-KEM, formerly Kyber') is valid; recommending a draft name as the migration target in new code/config is invalid."
+  }
+}
