@@ -25,11 +25,12 @@ Use this version-pinned reference when auditing or migrating Go, OpenSSL, TLS, a
   - `ek := dk.EncapsulationKey()` -> `ek.Bytes()` (1184B / 1568B); `dk.Bytes()` returns 64B seed.
   - `sharedKey, ciphertext := ek.Encapsulate()` (**sharedKey first, no error return!**)
   - `sharedKey, err := dk.Decapsulate(ciphertext)`
-- **`crypto/tls`:**
-  - From **Go 1.24**, `tls.X25519MLKEM768` is **enabled by default** in TLS 1.3 when `CurvePreferences` is empty/nil (unless `GODEBUG=tlsmlkem=0` or `MaxVersion < VersionTLS13`).
-  - From **Go 1.26**, `tls.SecP256r1MLKEM768` and `tls.SecP384r1MLKEM1024` are also in defaults (disable with `GODEBUG=tlssecpmlkem=0`).
+- **`crypto/tls` (version-gated!):**
+  - **Go 1.24+:** `tls.X25519MLKEM768` is **enabled by default** in TLS 1.3 when `CurvePreferences` is empty/nil (unless `GODEBUG=tlsmlkem=0` or `MaxVersion < VersionTLS13`).
+  - **Go 1.25+:** Added `tls.ConnectionState.CurveID` for in-process handshake inspection (`conn.ConnectionState().CurveID == tls.X25519MLKEM768`). In **Go 1.24**, `ConnectionState.CurveID` does **not** exist yet — verify negotiated KEX externally via `openssl s_client -brief` or packet capture.
+  - **Go 1.26+:** `tls.SecP256r1MLKEM768` and `tls.SecP384r1MLKEM1024` are also included in defaults (disable with `GODEBUG=tlssecpmlkem=0`).
   - **Trap:** Explicitly setting `CurvePreferences: []tls.CurveID{tls.X25519, tls.CurveP256}` **disables** `X25519MLKEM768`. Order in `CurvePreferences` is ignored (Go uses internal order).
-  - **Runtime verification:** Inspect `conn.ConnectionState().CurveID` (and `Version == tls.VersionTLS13`). Note: hybrid KEX is separate from server certificate authentication (an RSA/ECDSA cert still needs future PQC auth migration).
+  - **KEX vs. Auth:** Hybrid KEX is separate from server certificate authentication (an RSA/ECDSA cert still needs future PQC auth migration).
 
 ## 4. OpenSSL 3.5+ & OpenSSH 9.9/10.0
 - **OpenSSL 3.5+:** Native `ML-KEM-*`, `ML-DSA-*`, `SLH-DSA-*` in default & FIPS providers (no `oqs-provider` needed).

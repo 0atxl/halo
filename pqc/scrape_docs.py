@@ -88,7 +88,7 @@ SOURCES: list[dict[str, str]] = [
         "title": "OpenSSL 3.5 openssl-s_client",
         "url": "https://docs.openssl.org/3.5/man1/openssl-s_client/",
     },
-    # --- Go 1.24+ Native PQC Docs ---
+    # --- Go 1.24-1.26 Native PQC Docs ---
     {
         "id": "go_1_24_release",
         "category": "go",
@@ -96,15 +96,27 @@ SOURCES: list[dict[str, str]] = [
         "url": "https://go.dev/doc/go1.24",
     },
     {
+        "id": "go_1_25_release",
+        "category": "go",
+        "title": "Go 1.25 Release Notes (ConnectionState.CurveID)",
+        "url": "https://go.dev/doc/go1.25",
+    },
+    {
+        "id": "go_1_26_release",
+        "category": "go",
+        "title": "Go 1.26 Release Notes (SecP256r1MLKEM768/SecP384r1MLKEM1024)",
+        "url": "https://go.dev/doc/go1.26",
+    },
+    {
         "id": "go_mlkem",
         "category": "go",
-        "title": "Go crypto/mlkem Standard Library Docs",
+        "title": "Go crypto/mlkem Standard Library Docs (latest)",
         "url": "https://pkg.go.dev/crypto/mlkem",
     },
     {
         "id": "go_tls",
         "category": "go",
-        "title": "Go crypto/tls Standard Library Docs",
+        "title": "Go crypto/tls Standard Library Docs (latest; pair with go1.24/1.25/1.26 release notes for version gating)",
         "url": "https://pkg.go.dev/crypto/tls",
     },
     # --- OpenSSH 9.9 / 10.0 PQC KEX ---
@@ -142,8 +154,8 @@ SOURCES: list[dict[str, str]] = [
     {
         "id": "nsa_cnsa_2_0_faq",
         "category": "advisory",
-        "title": "NSA CNSA 2.0 Algorithms Advisory",
-        "url": "https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF",
+        "title": "NSA CNSA 2.0 FAQ v2.2",
+        "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF",
     },
 ]
 
