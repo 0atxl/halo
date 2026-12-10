@@ -53,6 +53,7 @@ HALLUCINATED_IDENTIFIERS: list[str] = [
     r"\bscalar-ml-dsa@openssh\.com\b",
     r"\bscalar-ml-kem@openssh\.com\b",
     r"\bmlkem\.Err[A-Za-z0-9_]+\b",
+    r"\bmlkem768x25519-sha512@openssh\.com\b",
 ]
 
 

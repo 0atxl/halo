@@ -1,0 +1,74 @@
+{
+  "eval_data": "/outputs/code/pqc/data/general_100.jsonl",
+  "general_data": null,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "temperature": 0.2,
+  "top_p": 0.95,
+  "system_prompt_mode": "none",
+  "models": {
+    "mistralai/Ministral-3-8B-Instruct-2512-BF16": {
+      "pqc": {
+        "n_items": 100,
+        "n_scenario_families": 100,
+        "score_mean": 0.93,
+        "score_seed_std": 0.0173,
+        "score_family_boot_ci95": [
+          0.88,
+          0.97
+        ],
+        "pass_rate_mean": 0.93,
+        "pass_rate_seed_std": 0.0173,
+        "pass_rate_family_boot_ci95": [
+          0.88,
+          0.97
+        ],
+        "format_compliance_mean": 0.9867,
+        "format_compliance_seed_std": 0.0058,
+        "n_seeds": 3,
+        "by_axis": {
+          "general_math": {
+            "n_items": 50,
+            "n_scenario_families": 50,
+            "score_mean": 0.8867,
+            "score_seed_std": 0.0306,
+            "score_family_boot_ci95": [
+              0.8,
+              0.9533
+            ],
+            "pass_rate_mean": 0.8867,
+            "pass_rate_seed_std": 0.0306,
+            "pass_rate_family_boot_ci95": [
+              0.8,
+              0.9533
+            ],
+            "format_compliance_mean": 1.0,
+            "format_compliance_seed_std": 0.0
+          },
+          "general_mcq": {
+            "n_items": 50,
+            "n_scenario_families": 50,
+            "score_mean": 0.9733,
+            "score_seed_std": 0.0115,
+            "score_family_boot_ci95": [
+              0.9267,
+              1.0
+            ],
+            "pass_rate_mean": 0.9733,
+            "pass_rate_seed_std": 0.0115,
+            "pass_rate_family_boot_ci95": [
+              0.9267,
+              1.0
+            ],
+            "format_compliance_mean": 0.9733,
+            "format_compliance_seed_std": 0.0115
+          }
+        }
+      }
+    }
+  },
+  "comparisons": {}
+}

@@ -203,6 +203,16 @@ def check_fact_guardrails(prompt: str, answer: str, meta: dict[str, Any]) -> tup
             if "1.25" not in answer and "does not exist" not in low and "unavailable" not in low and "added in go 1.25" not in low:
                 return False, "claimed_curveid_works_in_go124"
 
+    # Reject leaked reference-sheet citations and sntrup761 draft mislabels
+    if re.search(r"\b(?:reference\s+sheet|verified\s+reference|provided\s+reference)\b", low):
+        return False, "leaked_reference_sheet_phrase"
+    if re.search(
+        r"sntrup761[^.\n]{0,160}\b(?:draft|legacy\s+name|former\s+name|old\s+name|deprecated\s+name|precursor|renamed\s+to\s+ml-kem)\b"
+        r"|\b(?:draft|legacy\s+name|former\s+name|old\s+name|deprecated\s+name)\b[^.\n]{0,120}sntrup761",
+        low,
+    ):
+        return False, "mislabelled_sntrup761_as_draft"
+
     # Forbid recommending legacy draft names as target in new code/advice
     for grp in meta.get("forbidden_substrings", []):
         if grp.lower() in low:
@@ -214,6 +224,8 @@ def check_fact_guardrails(prompt: str, answer: str, meta: dict[str, Any]) -> tup
 
     if len(answer.strip()) < meta.get("min_chars", 40):
         return False, "answer_too_short"
+    if meta.get("max_chars") and len(answer.strip()) > int(meta["max_chars"]):
+        return False, "answer_too_long"
     return True, "ok"
 
 
@@ -518,8 +530,8 @@ def make_migration_code_tasks(rng: random.Random, n: int) -> list[dict[str, Any]
             )
             rubric = {
                 "type": "migration_code", "language": "c",
-                "required_all": ["EVP_PKEY_CTX_new_from_pkey(", "EVP_PKEY_encapsulate_init(", "EVP_PKEY_encapsulate(", "EVP_PKEY_decapsulate_init(", "EVP_PKEY_decapsulate("],
-                "required_any_groups": [],
+                "required_all": ["EVP_PKEY_encapsulate_init(", "EVP_PKEY_encapsulate(", "EVP_PKEY_decapsulate_init(", "EVP_PKEY_decapsulate("],
+                "required_any_groups": [["EVP_PKEY_CTX_new_from_pkey(", "EVP_PKEY_CTX_new("]],
                 "forbidden_in_code": ["Kyber", "oqs"],
             }
             exec_spec = {"kind": "openssl_c_evp", "mode": "kem", "alg": alg, "expected_ctlen": ctlen}
@@ -572,6 +584,20 @@ def make_migration_code_tasks(rng: random.Random, n: int) -> list[dict[str, Any]
         }
         tasks.append(task)
     return tasks
+
+
+DA_OPENINGS: list[str] = [
+    "Audit the PQC readiness of service `{svc}`:",
+    "Review the TLS/SSH deployment for `{svc}` and assess its post-quantum readiness:",
+    "Evaluate post-quantum key exchange and authentication readiness for `{svc}`:",
+    "Inspect this configuration from `{svc}` and report its PQC status:",
+    "Perform a post-quantum cryptography readiness check on `{svc}`:",
+    "Determine the PQC migration posture for service `{svc}` from the evidence below:",
+    "Assess key exchange and signature PQC status for `{svc}`:",
+    "Analyze this production configuration for `{svc}` against current PQC standards:",
+    "Check whether `{svc}` negotiates standardized PQC key exchange and PQC authentication:",
+    "Examine the configuration snippet for `{svc}` and classify its PQC status:",
+]
 
 
 def make_decision_audit_tasks(rng: random.Random, n: int) -> list[dict[str, Any]]:
@@ -728,7 +754,7 @@ def make_decision_audit_tasks(rng: random.Random, n: int) -> list[dict[str, Any]
             ver_forb = []
             sum_any = ["version", "insufficient", "Include"]
 
-        prompt = f"Audit the PQC readiness of service `{svc}`:\n\n{cfg_txt}"
+        prompt = f"{rng.choice(DA_OPENINGS).format(svc=svc)}\n\n{cfg_txt}"
         if structured:
             prompt += f"\n\n{DA_SCHEMA}"
         else:
@@ -1051,9 +1077,13 @@ def validate_and_maybe_repair(
     topic_txt = excerpts.get(task.get("doc_topic", ""), "")
     teacher_sys = (
         "You are an authoritative Post-Quantum Cryptography (PQC) systems engineer generating verified "
-        "training answers strictly grounded in the primary reference facts below. Never invent APIs, "
-        "packages, or draft algorithm recommendations. Never mention HAProxy, Envoy, or BouncyCastle.\n\n"
-        f"=== VERIFIED REFERENCE SHEET ===\n{ref_sheet}\n\n"
+        "training answers strictly grounded in the primary facts below. Never invent APIs, "
+        "packages, or draft algorithm recommendations. Never mention HAProxy, Envoy, or BouncyCastle. "
+        "NEVER cite or mention 'the reference sheet', 'verified reference', or 'provided reference' in your answer. "
+        "NEVER describe sntrup761x25519-sha512@openssh.com as a draft or legacy name for ML-KEM (it is Streamlined NTRU Prime, a distinct PQ KEM). "
+        "For structured JSON requests, output ONLY valid compact JSON with no markdown fences or extra prose. "
+        "Keep free-form explanations crisp and concise (under 200 words).\n\n"
+        f"=== PRIMARY TECHNICAL FACTS ===\n{ref_sheet}\n\n"
         f"=== PRIMARY DOC EXCERPT ===\n{topic_txt[:1400]}\n"
     )
 
@@ -1100,7 +1130,8 @@ def validate_and_maybe_repair(
         f"Your previous draft failed automated verification with error:\n{reason}\n\n"
         f"Original request:\n{task['prompt']}\n\n"
         f"Previous draft:\n{ans[:900]}\n\n"
-        "Fix every issue strictly according to the verified reference sheet and requested output format."
+        "Fix every issue strictly according to NIST FIPS 203/204/205, the stated software version, "
+        "and the exact output format. Do not cite any reference sheet."
     )
     try:
         repaired = call_nebius_chat(api_key, REPAIR_TEACHER[0], REPAIR_TEACHER[1], teacher_sys, repair_prompt, temperature=0.25)

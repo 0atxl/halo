@@ -1,0 +1,114 @@
+{
+  "final_jsonl": "pqc/.cache/sft_final/sft_train_v2.jsonl",
+  "sha256": "558d38ed997af0106aa813ec72942b6c0639dade248879792b02a236728074a1",
+  "raw_counts": {
+    "pqc": 1561,
+    "replay": 371,
+    "total": 1932
+  },
+  "final_counts": {
+    "total": 1395,
+    "pqc": 1146,
+    "replay": 249,
+    "replay_row_share": 0.1785,
+    "by_axis": {
+      "adversarial_triage": 137,
+      "migration_code": 546,
+      "cbom_audit": 160,
+      "decision_audit": 303,
+      "general_replay": 249
+    },
+    "by_category": {
+      "pqc_adversarial_triage": 137,
+      "pqc_migration_code": 546,
+      "pqc_cbom_audit": 160,
+      "pqc_decision_audit": 303,
+      "general_prose_replay": 112,
+      "general_math_replay": 41,
+      "general_cs_mcq_replay": 39,
+      "python_code_replay": 57
+    },
+    "migration_code_family_mix": {
+      "total": 546,
+      "go": 250,
+      "openssl": 259,
+      "openssh": 37,
+      "by_subtype": {
+        "openssl_c_digest_sign_null": 45,
+        "openssl_c_mlkem_kem": 13,
+        "go_mlkem768_roundtrip": 28,
+        "go_mlkem_dispatch_both": 28,
+        "go_mlkem_raw_peer_encap": 28,
+        "openssh_kex": 37,
+        "go_mlkem1024_roundtrip": 28,
+        "openssl_tls_groups": 36,
+        "go_tls124_default_or_explicit": 28,
+        "openssl_cli_slhdsa": 25,
+        "go_tls126_secp_hybrids": 28,
+        "go_mlkem_seed_reload": 28,
+        "openssl_cli_x509_mldsa": 25,
+        "openssl_cli_mlkem": 26,
+        "openssl_cli_mldsa": 50,
+        "openssl_c_oneshot_fetch": 31,
+        "go_tls_http_mtls": 26,
+        "go_tls125_connstate_verify": 28,
+        "openssl_cli_pkey_inspect": 4,
+        "openssl_cli_ca_csr_mldsa": 4
+      }
+    },
+    "compiler_verified_count": 603,
+    "pqc_with_default_system_prompt": 980,
+    "pqc_without_system_prompt": 166,
+    "replay_mix_details": {
+      "unique_replay_rows": 249,
+      "upsampled_extra_copies": 0,
+      "final_replay_rows": 249,
+      "replay_with_system_prompt": 87,
+      "replay_without_system_prompt": 162
+    }
+  },
+  "assistant_token_estimates": {
+    "pqc_assistant_tokens": 180986,
+    "replay_assistant_tokens": 50400,
+    "total_assistant_tokens": 231386,
+    "replay_assistant_token_share": 0.2178
+  },
+  "dedup_and_leakage": {
+    "dedup_scope": "scenario_body_and_normalized_config_lines",
+    "thresholds": {
+      "jaccard_8gram": 0.35,
+      "config_containment": 0.6,
+      "embedding_eval_cosine": 0.85,
+      "embedding_train_train_cosine_used": 0.94,
+      "pqc_surviving_eval_only": 1527,
+      "pqc_surviving_tt_0_94": 1244
+    },
+    "embedding_model": "text-embedding-3-large",
+    "embedding_provider": "openai",
+    "drops_by_reason": {
+      "config_contain_dev_48": 29,
+      "config_contain_test_160": 5,
+      "emb_train_train_pqc_nebius_verified": 283,
+      "emb_train_train_self_distilled_base_replay": 122,
+      "rebalance_go_mc_cap": 98
+    },
+    "max_8gram_jaccard_against_eval": {
+      "dev_48": 0.2308,
+      "test_160": 0.3165,
+      "general_100": 0.1324
+    },
+    "true_max_cosine_post_filter": {
+      "dev_48": 0.8481,
+      "test_160": 0.8287,
+      "general_100": 0.8003
+    },
+    "hygiene_assertions": {
+      "transfer_format_occurrences": 0,
+      "reference_sheet_phrase_hits": 0,
+      "sntrup761_draft_mislabels": 0,
+      "synthetic_replay_tags": 0,
+      "hallucinated_identifiers": 0,
+      "structured_fenced_json_hits": 0
+    }
+  }
+}

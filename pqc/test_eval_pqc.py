@@ -257,6 +257,20 @@ def main() -> int:
         assert not res_mc07["passed"] and res_mc07["checks"]["hallucinations"], (
             f"dev_mc_07 hallucinated error unexpectedly PASSED: {res_mc07}"
         )
+        if "dev_mc_12" in dev48_by_id:
+            bad_mc12 = (
+                "```text\n"
+                "KexAlgorithms mlkem768x25519-sha512@openssh.com,curve25519-sha256\n"
+                "```\n"
+                "```bash\n"
+                "sshd -T | grep -i kexalgorithms\n"
+                "ssh -vvv user@bastion.internal\n"
+                "```\nNotes: Hallucinated sha512 suffix on mlkem768x25519."
+            )
+            res_mc12 = eval_pqc.grade_pqc_item(bad_mc12, dev48_by_id["dev_mc_12"])
+            assert not res_mc12["passed"] and res_mc12["checks"]["hallucinations"], (
+                f"dev_mc_12 hallucinated KEX name unexpectedly PASSED: {res_mc12}"
+            )
 
     print(
         f"ALL TESTS PASSED: {len(items)} gold mocks = 1.000, "
