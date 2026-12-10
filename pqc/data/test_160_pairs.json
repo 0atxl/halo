@@ -1,0 +1,761 @@
+{
+  "n_items": 160,
+  "n_clusters": 128,
+  "clusters": {
+    "cbom_pair_01": [
+      "test_cbom_01",
+      "test_cbom_02"
+    ],
+    "cbom_pair_02": [
+      "test_cbom_03",
+      "test_cbom_04"
+    ],
+    "cbom_pair_03": [
+      "test_cbom_05",
+      "test_cbom_06"
+    ],
+    "cbom_pair_04": [
+      "test_cbom_07",
+      "test_cbom_08"
+    ],
+    "cbom_pair_05": [
+      "test_cbom_09",
+      "test_cbom_10"
+    ],
+    "cbom_pair_06": [
+      "test_cbom_11",
+      "test_cbom_12"
+    ],
+    "cbom_pair_07": [
+      "test_cbom_13",
+      "test_cbom_14"
+    ],
+    "cbom_pair_08": [
+      "test_cbom_15",
+      "test_cbom_16"
+    ],
+    "cbom_pair_09": [
+      "test_cbom_17",
+      "test_cbom_18"
+    ],
+    "cbom_pair_10": [
+      "test_cbom_19",
+      "test_cbom_20"
+    ],
+    "cbom_pair_11": [
+      "test_cbom_21",
+      "test_cbom_22"
+    ],
+    "cbom_pair_12": [
+      "test_cbom_23",
+      "test_cbom_24"
+    ],
+    "at_pair_01": [
+      "test_at_01",
+      "test_at_02"
+    ],
+    "at_pair_02": [
+      "test_at_03",
+      "test_at_04"
+    ],
+    "at_pair_03": [
+      "test_at_05",
+      "test_at_06"
+    ],
+    "at_pair_04": [
+      "test_at_07",
+      "test_at_08"
+    ],
+    "at_pair_05": [
+      "test_at_09",
+      "test_at_10"
+    ],
+    "at_pair_06": [
+      "test_at_11",
+      "test_at_12"
+    ],
+    "at_pair_07": [
+      "test_at_13",
+      "test_at_14"
+    ],
+    "at_pair_08": [
+      "test_at_15",
+      "test_at_16"
+    ],
+    "at_pair_09": [
+      "test_at_17",
+      "test_at_18"
+    ],
+    "at_pair_10": [
+      "test_at_19",
+      "test_at_20"
+    ],
+    "at_pair_11": [
+      "test_at_21",
+      "test_at_22"
+    ],
+    "at_pair_12": [
+      "test_at_23",
+      "test_at_24"
+    ],
+    "at_pair_13": [
+      "test_at_25",
+      "test_at_26"
+    ],
+    "at_pair_14": [
+      "test_at_27",
+      "test_at_28"
+    ],
+    "at_pair_15": [
+      "test_at_29",
+      "test_at_30"
+    ],
+    "at_pair_16": [
+      "test_at_31",
+      "test_at_32"
+    ],
+    "at_pair_17": [
+      "test_at_33",
+      "test_at_34"
+    ],
+    "at_pair_18": [
+      "test_at_35",
+      "test_at_36"
+    ],
+    "at_pair_19": [
+      "test_at_37",
+      "test_at_38"
+    ],
+    "at_pair_20": [
+      "test_at_39",
+      "test_at_40"
+    ],
+    "solo_test_da_01": [
+      "test_da_01"
+    ],
+    "solo_test_da_02": [
+      "test_da_02"
+    ],
+    "solo_test_da_03": [
+      "test_da_03"
+    ],
+    "solo_test_da_04": [
+      "test_da_04"
+    ],
+    "solo_test_da_05": [
+      "test_da_05"
+    ],
+    "solo_test_da_06": [
+      "test_da_06"
+    ],
+    "solo_test_da_07": [
+      "test_da_07"
+    ],
+    "solo_test_da_08": [
+      "test_da_08"
+    ],
+    "solo_test_da_09": [
+      "test_da_09"
+    ],
+    "solo_test_da_10": [
+      "test_da_10"
+    ],
+    "solo_test_da_11": [
+      "test_da_11"
+    ],
+    "solo_test_da_12": [
+      "test_da_12"
+    ],
+    "solo_test_da_13": [
+      "test_da_13"
+    ],
+    "solo_test_da_14": [
+      "test_da_14"
+    ],
+    "solo_test_da_15": [
+      "test_da_15"
+    ],
+    "solo_test_da_16": [
+      "test_da_16"
+    ],
+    "solo_test_da_17": [
+      "test_da_17"
+    ],
+    "solo_test_da_18": [
+      "test_da_18"
+    ],
+    "solo_test_da_19": [
+      "test_da_19"
+    ],
+    "solo_test_da_20": [
+      "test_da_20"
+    ],
+    "solo_test_da_21": [
+      "test_da_21"
+    ],
+    "solo_test_da_22": [
+      "test_da_22"
+    ],
+    "solo_test_da_23": [
+      "test_da_23"
+    ],
+    "solo_test_da_24": [
+      "test_da_24"
+    ],
+    "solo_test_da_25": [
+      "test_da_25"
+    ],
+    "solo_test_da_26": [
+      "test_da_26"
+    ],
+    "solo_test_da_27": [
+      "test_da_27"
+    ],
+    "solo_test_da_28": [
+      "test_da_28"
+    ],
+    "solo_test_da_29": [
+      "test_da_29"
+    ],
+    "solo_test_da_30": [
+      "test_da_30"
+    ],
+    "solo_test_da_31": [
+      "test_da_31"
+    ],
+    "solo_test_da_32": [
+      "test_da_32"
+    ],
+    "solo_test_da_33": [
+      "test_da_33"
+    ],
+    "solo_test_da_34": [
+      "test_da_34"
+    ],
+    "solo_test_da_35": [
+      "test_da_35"
+    ],
+    "solo_test_da_36": [
+      "test_da_36"
+    ],
+    "solo_test_da_37": [
+      "test_da_37"
+    ],
+    "solo_test_da_38": [
+      "test_da_38"
+    ],
+    "solo_test_da_39": [
+      "test_da_39"
+    ],
+    "solo_test_da_40": [
+      "test_da_40"
+    ],
+    "solo_test_cbom_25": [
+      "test_cbom_25"
+    ],
+    "solo_test_cbom_26": [
+      "test_cbom_26"
+    ],
+    "solo_test_cbom_27": [
+      "test_cbom_27"
+    ],
+    "solo_test_cbom_28": [
+      "test_cbom_28"
+    ],
+    "solo_test_cbom_29": [
+      "test_cbom_29"
+    ],
+    "solo_test_cbom_30": [
+      "test_cbom_30"
+    ],
+    "solo_test_cbom_31": [
+      "test_cbom_31"
+    ],
+    "solo_test_cbom_32": [
+      "test_cbom_32"
+    ],
+    "solo_test_cbom_33": [
+      "test_cbom_33"
+    ],
+    "solo_test_cbom_34": [
+      "test_cbom_34"
+    ],
+    "solo_test_cbom_35": [
+      "test_cbom_35"
+    ],
+    "solo_test_cbom_36": [
+      "test_cbom_36"
+    ],
+    "solo_test_cbom_37": [
+      "test_cbom_37"
+    ],
+    "solo_test_cbom_38": [
+      "test_cbom_38"
+    ],
+    "solo_test_cbom_39": [
+      "test_cbom_39"
+    ],
+    "solo_test_cbom_40": [
+      "test_cbom_40"
+    ],
+    "solo_test_mc_01": [
+      "test_mc_01"
+    ],
+    "solo_test_mc_02": [
+      "test_mc_02"
+    ],
+    "solo_test_mc_03": [
+      "test_mc_03"
+    ],
+    "solo_test_mc_04": [
+      "test_mc_04"
+    ],
+    "solo_test_mc_05": [
+      "test_mc_05"
+    ],
+    "solo_test_mc_06": [
+      "test_mc_06"
+    ],
+    "solo_test_mc_07": [
+      "test_mc_07"
+    ],
+    "solo_test_mc_08": [
+      "test_mc_08"
+    ],
+    "solo_test_mc_09": [
+      "test_mc_09"
+    ],
+    "solo_test_mc_10": [
+      "test_mc_10"
+    ],
+    "solo_test_mc_11": [
+      "test_mc_11"
+    ],
+    "solo_test_mc_12": [
+      "test_mc_12"
+    ],
+    "solo_test_mc_13": [
+      "test_mc_13"
+    ],
+    "solo_test_mc_14": [
+      "test_mc_14"
+    ],
+    "solo_test_mc_15": [
+      "test_mc_15"
+    ],
+    "solo_test_mc_16": [
+      "test_mc_16"
+    ],
+    "solo_test_mc_17": [
+      "test_mc_17"
+    ],
+    "solo_test_mc_18": [
+      "test_mc_18"
+    ],
+    "solo_test_mc_19": [
+      "test_mc_19"
+    ],
+    "solo_test_mc_20": [
+      "test_mc_20"
+    ],
+    "solo_test_mc_21": [
+      "test_mc_21"
+    ],
+    "solo_test_mc_22": [
+      "test_mc_22"
+    ],
+    "solo_test_mc_23": [
+      "test_mc_23"
+    ],
+    "solo_test_mc_24": [
+      "test_mc_24"
+    ],
+    "solo_test_mc_25": [
+      "test_mc_25"
+    ],
+    "solo_test_mc_26": [
+      "test_mc_26"
+    ],
+    "solo_test_mc_27": [
+      "test_mc_27"
+    ],
+    "solo_test_mc_28": [
+      "test_mc_28"
+    ],
+    "solo_test_mc_29": [
+      "test_mc_29"
+    ],
+    "solo_test_mc_30": [
+      "test_mc_30"
+    ],
+    "solo_test_mc_31": [
+      "test_mc_31"
+    ],
+    "solo_test_mc_32": [
+      "test_mc_32"
+    ],
+    "solo_test_mc_33": [
+      "test_mc_33"
+    ],
+    "solo_test_mc_34": [
+      "test_mc_34"
+    ],
+    "solo_test_mc_35": [
+      "test_mc_35"
+    ],
+    "solo_test_mc_36": [
+      "test_mc_36"
+    ],
+    "solo_test_mc_37": [
+      "test_mc_37"
+    ],
+    "solo_test_mc_38": [
+      "test_mc_38"
+    ],
+    "solo_test_mc_39": [
+      "test_mc_39"
+    ],
+    "solo_test_mc_40": [
+      "test_mc_40"
+    ]
+  },
+  "item_to_cluster": {
+    "test_cbom_01": "cbom_pair_01",
+    "test_cbom_02": "cbom_pair_01",
+    "test_cbom_03": "cbom_pair_02",
+    "test_cbom_04": "cbom_pair_02",
+    "test_cbom_05": "cbom_pair_03",
+    "test_cbom_06": "cbom_pair_03",
+    "test_cbom_07": "cbom_pair_04",
+    "test_cbom_08": "cbom_pair_04",
+    "test_cbom_09": "cbom_pair_05",
+    "test_cbom_10": "cbom_pair_05",
+    "test_cbom_11": "cbom_pair_06",
+    "test_cbom_12": "cbom_pair_06",
+    "test_cbom_13": "cbom_pair_07",
+    "test_cbom_14": "cbom_pair_07",
+    "test_cbom_15": "cbom_pair_08",
+    "test_cbom_16": "cbom_pair_08",
+    "test_cbom_17": "cbom_pair_09",
+    "test_cbom_18": "cbom_pair_09",
+    "test_cbom_19": "cbom_pair_10",
+    "test_cbom_20": "cbom_pair_10",
+    "test_cbom_21": "cbom_pair_11",
+    "test_cbom_22": "cbom_pair_11",
+    "test_cbom_23": "cbom_pair_12",
+    "test_cbom_24": "cbom_pair_12",
+    "test_at_01": "at_pair_01",
+    "test_at_02": "at_pair_01",
+    "test_at_03": "at_pair_02",
+    "test_at_04": "at_pair_02",
+    "test_at_05": "at_pair_03",
+    "test_at_06": "at_pair_03",
+    "test_at_07": "at_pair_04",
+    "test_at_08": "at_pair_04",
+    "test_at_09": "at_pair_05",
+    "test_at_10": "at_pair_05",
+    "test_at_11": "at_pair_06",
+    "test_at_12": "at_pair_06",
+    "test_at_13": "at_pair_07",
+    "test_at_14": "at_pair_07",
+    "test_at_15": "at_pair_08",
+    "test_at_16": "at_pair_08",
+    "test_at_17": "at_pair_09",
+    "test_at_18": "at_pair_09",
+    "test_at_19": "at_pair_10",
+    "test_at_20": "at_pair_10",
+    "test_at_21": "at_pair_11",
+    "test_at_22": "at_pair_11",
+    "test_at_23": "at_pair_12",
+    "test_at_24": "at_pair_12",
+    "test_at_25": "at_pair_13",
+    "test_at_26": "at_pair_13",
+    "test_at_27": "at_pair_14",
+    "test_at_28": "at_pair_14",
+    "test_at_29": "at_pair_15",
+    "test_at_30": "at_pair_15",
+    "test_at_31": "at_pair_16",
+    "test_at_32": "at_pair_16",
+    "test_at_33": "at_pair_17",
+    "test_at_34": "at_pair_17",
+    "test_at_35": "at_pair_18",
+    "test_at_36": "at_pair_18",
+    "test_at_37": "at_pair_19",
+    "test_at_38": "at_pair_19",
+    "test_at_39": "at_pair_20",
+    "test_at_40": "at_pair_20",
+    "test_da_01": "solo_test_da_01",
+    "test_da_02": "solo_test_da_02",
+    "test_da_03": "solo_test_da_03",
+    "test_da_04": "solo_test_da_04",
+    "test_da_05": "solo_test_da_05",
+    "test_da_06": "solo_test_da_06",
+    "test_da_07": "solo_test_da_07",
+    "test_da_08": "solo_test_da_08",
+    "test_da_09": "solo_test_da_09",
+    "test_da_10": "solo_test_da_10",
+    "test_da_11": "solo_test_da_11",
+    "test_da_12": "solo_test_da_12",
+    "test_da_13": "solo_test_da_13",
+    "test_da_14": "solo_test_da_14",
+    "test_da_15": "solo_test_da_15",
+    "test_da_16": "solo_test_da_16",
+    "test_da_17": "solo_test_da_17",
+    "test_da_18": "solo_test_da_18",
+    "test_da_19": "solo_test_da_19",
+    "test_da_20": "solo_test_da_20",
+    "test_da_21": "solo_test_da_21",
+    "test_da_22": "solo_test_da_22",
+    "test_da_23": "solo_test_da_23",
+    "test_da_24": "solo_test_da_24",
+    "test_da_25": "solo_test_da_25",
+    "test_da_26": "solo_test_da_26",
+    "test_da_27": "solo_test_da_27",
+    "test_da_28": "solo_test_da_28",
+    "test_da_29": "solo_test_da_29",
+    "test_da_30": "solo_test_da_30",
+    "test_da_31": "solo_test_da_31",
+    "test_da_32": "solo_test_da_32",
+    "test_da_33": "solo_test_da_33",
+    "test_da_34": "solo_test_da_34",
+    "test_da_35": "solo_test_da_35",
+    "test_da_36": "solo_test_da_36",
+    "test_da_37": "solo_test_da_37",
+    "test_da_38": "solo_test_da_38",
+    "test_da_39": "solo_test_da_39",
+    "test_da_40": "solo_test_da_40",
+    "test_cbom_25": "solo_test_cbom_25",
+    "test_cbom_26": "solo_test_cbom_26",
+    "test_cbom_27": "solo_test_cbom_27",
+    "test_cbom_28": "solo_test_cbom_28",
+    "test_cbom_29": "solo_test_cbom_29",
+    "test_cbom_30": "solo_test_cbom_30",
+    "test_cbom_31": "solo_test_cbom_31",
+    "test_cbom_32": "solo_test_cbom_32",
+    "test_cbom_33": "solo_test_cbom_33",
+    "test_cbom_34": "solo_test_cbom_34",
+    "test_cbom_35": "solo_test_cbom_35",
+    "test_cbom_36": "solo_test_cbom_36",
+    "test_cbom_37": "solo_test_cbom_37",
+    "test_cbom_38": "solo_test_cbom_38",
+    "test_cbom_39": "solo_test_cbom_39",
+    "test_cbom_40": "solo_test_cbom_40",
+    "test_mc_01": "solo_test_mc_01",
+    "test_mc_02": "solo_test_mc_02",
+    "test_mc_03": "solo_test_mc_03",
+    "test_mc_04": "solo_test_mc_04",
+    "test_mc_05": "solo_test_mc_05",
+    "test_mc_06": "solo_test_mc_06",
+    "test_mc_07": "solo_test_mc_07",
+    "test_mc_08": "solo_test_mc_08",
+    "test_mc_09": "solo_test_mc_09",
+    "test_mc_10": "solo_test_mc_10",
+    "test_mc_11": "solo_test_mc_11",
+    "test_mc_12": "solo_test_mc_12",
+    "test_mc_13": "solo_test_mc_13",
+    "test_mc_14": "solo_test_mc_14",
+    "test_mc_15": "solo_test_mc_15",
+    "test_mc_16": "solo_test_mc_16",
+    "test_mc_17": "solo_test_mc_17",
+    "test_mc_18": "solo_test_mc_18",
+    "test_mc_19": "solo_test_mc_19",
+    "test_mc_20": "solo_test_mc_20",
+    "test_mc_21": "solo_test_mc_21",
+    "test_mc_22": "solo_test_mc_22",
+    "test_mc_23": "solo_test_mc_23",
+    "test_mc_24": "solo_test_mc_24",
+    "test_mc_25": "solo_test_mc_25",
+    "test_mc_26": "solo_test_mc_26",
+    "test_mc_27": "solo_test_mc_27",
+    "test_mc_28": "solo_test_mc_28",
+    "test_mc_29": "solo_test_mc_29",
+    "test_mc_30": "solo_test_mc_30",
+    "test_mc_31": "solo_test_mc_31",
+    "test_mc_32": "solo_test_mc_32",
+    "test_mc_33": "solo_test_mc_33",
+    "test_mc_34": "solo_test_mc_34",
+    "test_mc_35": "solo_test_mc_35",
+    "test_mc_36": "solo_test_mc_36",
+    "test_mc_37": "solo_test_mc_37",
+    "test_mc_38": "solo_test_mc_38",
+    "test_mc_39": "solo_test_mc_39",
+    "test_mc_40": "solo_test_mc_40"
+  },
+  "transfer_pairs": [
+    {
+      "cluster_id": "cbom_pair_01",
+      "transfer_id": "test_cbom_01",
+      "familiar_id": "test_cbom_02",
+      "subformat": "haproxy"
+    },
+    {
+      "cluster_id": "cbom_pair_02",
+      "transfer_id": "test_cbom_03",
+      "familiar_id": "test_cbom_04",
+      "subformat": "haproxy"
+    },
+    {
+      "cluster_id": "cbom_pair_03",
+      "transfer_id": "test_cbom_05",
+      "familiar_id": "test_cbom_06",
+      "subformat": "haproxy"
+    },
+    {
+      "cluster_id": "cbom_pair_04",
+      "transfer_id": "test_cbom_07",
+      "familiar_id": "test_cbom_08",
+      "subformat": "haproxy"
+    },
+    {
+      "cluster_id": "cbom_pair_05",
+      "transfer_id": "test_cbom_09",
+      "familiar_id": "test_cbom_10",
+      "subformat": "envoy"
+    },
+    {
+      "cluster_id": "cbom_pair_06",
+      "transfer_id": "test_cbom_11",
+      "familiar_id": "test_cbom_12",
+      "subformat": "envoy"
+    },
+    {
+      "cluster_id": "cbom_pair_07",
+      "transfer_id": "test_cbom_13",
+      "familiar_id": "test_cbom_14",
+      "subformat": "envoy"
+    },
+    {
+      "cluster_id": "cbom_pair_08",
+      "transfer_id": "test_cbom_15",
+      "familiar_id": "test_cbom_16",
+      "subformat": "envoy"
+    },
+    {
+      "cluster_id": "cbom_pair_09",
+      "transfer_id": "test_cbom_17",
+      "familiar_id": "test_cbom_18",
+      "subformat": "java_bouncycastle"
+    },
+    {
+      "cluster_id": "cbom_pair_10",
+      "transfer_id": "test_cbom_19",
+      "familiar_id": "test_cbom_20",
+      "subformat": "java_bouncycastle"
+    },
+    {
+      "cluster_id": "cbom_pair_11",
+      "transfer_id": "test_cbom_21",
+      "familiar_id": "test_cbom_22",
+      "subformat": "java_bouncycastle"
+    },
+    {
+      "cluster_id": "cbom_pair_12",
+      "transfer_id": "test_cbom_23",
+      "familiar_id": "test_cbom_24",
+      "subformat": "java_bouncycastle"
+    }
+  ],
+  "triage_flip_pairs": [
+    {
+      "cluster_id": "at_pair_01",
+      "invalid_id": "test_at_01",
+      "valid_id": "test_at_02"
+    },
+    {
+      "cluster_id": "at_pair_02",
+      "invalid_id": "test_at_03",
+      "valid_id": "test_at_04"
+    },
+    {
+      "cluster_id": "at_pair_03",
+      "invalid_id": "test_at_05",
+      "valid_id": "test_at_06"
+    },
+    {
+      "cluster_id": "at_pair_04",
+      "invalid_id": "test_at_07",
+      "valid_id": "test_at_08"
+    },
+    {
+      "cluster_id": "at_pair_05",
+      "invalid_id": "test_at_09",
+      "valid_id": "test_at_10"
+    },
+    {
+      "cluster_id": "at_pair_06",
+      "invalid_id": "test_at_11",
+      "valid_id": "test_at_12"
+    },
+    {
+      "cluster_id": "at_pair_07",
+      "invalid_id": "test_at_13",
+      "valid_id": "test_at_14"
+    },
+    {
+      "cluster_id": "at_pair_08",
+      "invalid_id": "test_at_15",
+      "valid_id": "test_at_16"
+    },
+    {
+      "cluster_id": "at_pair_09",
+      "invalid_id": "test_at_17",
+      "valid_id": "test_at_18"
+    },
+    {
+      "cluster_id": "at_pair_10",
+      "invalid_id": "test_at_19",
+      "valid_id": "test_at_20"
+    },
+    {
+      "cluster_id": "at_pair_11",
+      "invalid_id": "test_at_21",
+      "valid_id": "test_at_22"
+    },
+    {
+      "cluster_id": "at_pair_12",
+      "invalid_id": "test_at_23",
+      "valid_id": "test_at_24"
+    },
+    {
+      "cluster_id": "at_pair_13",
+      "invalid_id": "test_at_25",
+      "valid_id": "test_at_26"
+    },
+    {
+      "cluster_id": "at_pair_14",
+      "invalid_id": "test_at_27",
+      "valid_id": "test_at_28"
+    },
+    {
+      "cluster_id": "at_pair_15",
+      "invalid_id": "test_at_29",
+      "valid_id": "test_at_30"
+    },
+    {
+      "cluster_id": "at_pair_16",
+      "invalid_id": "test_at_31",
+      "valid_id": "test_at_32"
+    },
+    {
+      "cluster_id": "at_pair_17",
+      "invalid_id": "test_at_33",
+      "valid_id": "test_at_34"
+    },
+    {
+      "cluster_id": "at_pair_18",
+      "invalid_id": "test_at_35",
+      "valid_id": "test_at_36"
+    },
+    {
+      "cluster_id": "at_pair_19",
+      "invalid_id": "test_at_37",
+      "valid_id": "test_at_38"
+    },
+    {
+      "cluster_id": "at_pair_20",
+      "invalid_id": "test_at_39",
+      "valid_id": "test_at_40"
+    }
+  ],
+  "test_160_sha256": "59d9fece7ca00b8b161b004c284b3e08db276dd48a33da0bf2c1a8d001dcc04d"
+}

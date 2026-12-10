@@ -1,0 +1,1574 @@
+{
+  "eval_data": "pqc/data/test_160.jsonl",
+  "n_mc_items": 40,
+  "models": {
+    "base": {
+      "preds_path": "pqc/.cache/final_test160_eval/preds_pqc_base.jsonl",
+      "n_items": 40,
+      "n_seeds": 3,
+      "exec_pass_rate_mean": 0.25,
+      "exec_pass_rate_seed_std": 0.025,
+      "per_seed": {
+        "42": {
+          "n": 40,
+          "static_pass": 11,
+          "exec_pass": 10,
+          "exec_pass_rate": 0.25
+        },
+        "43": {
+          "n": 40,
+          "static_pass": 11,
+          "exec_pass": 11,
+          "exec_pass_rate": 0.275
+        },
+        "44": {
+          "n": 40,
+          "static_pass": 10,
+          "exec_pass": 9,
+          "exec_pass_rate": 0.225
+        }
+      },
+      "confusion_all_seeds": {
+        "sp_ep": 25,
+        "sp_ef": 7,
+        "sf_ep": 5,
+        "sf_ef": 83
+      },
+      "failures_by_item": {
+        "test_mc_01": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:10:17: assignment mismatch: 3 variables but mlkem.GenerateKey1024 returns 2 values\n./snippet.go:10:39: too many arguments in call to mlkem.GenerateKey1024\n\thave (io.Reader)\n\twant ()\n./snippet.go:18:26: undefined: mlke"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:10:17: assignment mismatch: 3 variables but mlkem.GenerateKey1024 returns 2 values\n./snippet.go:10:39: too many arguments in call to mlkem.GenerateKey1024\n\thave (io.Reader)\n\twant ()\n./snippet.go:18:26: undefined: mlke"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:10:17: assignment mismatch: 3 variables but mlkem.GenerateKey1024 returns 2 values\n./snippet.go:10:39: too many arguments in call to mlkem.GenerateKey1024\n\thave (io.Reader)\n\twant ()\n./snippet.go:18:26: undefined: mlke"
+          }
+        ],
+        "test_mc_02": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:9:21: undefined: mlkem.ErrInvalidSeedLength\n./snippet.go:11:9: multiple-value mlkem.NewDecapsulationKey768(seed) (value of type (*\"crypto/mlkem\".DecapsulationKey768, error)) in single-value context"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:9:21: undefined: mlkem.ErrInvalidSeedLength\n./snippet.go:11:9: multiple-value mlkem.NewDecapsulationKey768(seed) (value of type (*\"crypto/mlkem\".DecapsulationKey768, error)) in single-value context"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:9:21: undefined: mlkem.ErrInvalidSeedLength\n./snippet.go:11:9: multiple-value mlkem.NewDecapsulationKey768(seed) (value of type (*\"crypto/mlkem\".DecapsulationKey768, error)) in single-value context"
+          }
+        ],
+        "test_mc_04": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:9:19: undefined: mlkem.NewKeyPair\n./snippet.go:9:36: undefined: mlkem.MLKEM512"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:9:14: undefined: mlkem.NewDilithium5"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:9:14: undefined: mlkem.NewDilithium5"
+          }
+        ],
+        "test_mc_05": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:12:17: cannot use err (variable of type []byte) as error value in return statement: []byte does not implement error (missing method Error)\n./snippet.go:16:14: cannot use 2nd function result (value of interface type er"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:12:17: cannot use err (variable of type []byte) as error value in return statement: []byte does not implement error (missing method Error)\n./snippet.go:16:14: cannot use 2nd function result (value of interface type er"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:12:17: cannot use err (variable of type []byte) as error value in return statement: []byte does not implement error (missing method Error)\n./snippet.go:16:14: cannot use 2nd function result (value of interface type er"
+          }
+        ],
+        "test_mc_06": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"errors\" imported and not used"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"errors\" imported and not used"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"crypto/subtle\" imported and not used"
+          }
+        ],
+        "test_mc_08": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used\n./snippet.go:17:3: unknown field MinTLSVersion in struct literal of type \"crypto/tls\".Config"
+          }
+        ],
+        "test_mc_09": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"crypto/x509\" imported and not used"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"crypto/x509\" imported and not used"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:13:3: unknown field CurveIDs in struct literal of type tls.Config\n./snippet.go:15:3: unknown field KeyExchangeAlgorithmSelection in struct literal of type tls.Config\n./snippet.go:15:38: undefined: tls.KeyExchangeAlgor"
+          }
+        ],
+        "test_mc_12": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:12:3: unknown field RequireAnyCertificate in struct literal of type tls.Config"
+          }
+        ],
+        "test_mc_16": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:13:41: undefined: tls.CurveX25519MLKEM768"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:13:41: undefined: tls.CurveX25519MLKEM768"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:13:41: undefined: tls.CurveX25519MLKEM768"
+          }
+        ],
+        "test_mc_17": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "snippet.go:7:2: no required module provides package golang.org/x/crypto/mlkem; to add it:\n\tgo get golang.org/x/crypto/mlkem"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "snippet.go:7:2: no required module provides package golang.org/x/crypto/mlkem; to add it:\n\tgo get golang.org/x/crypto/mlkem"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "snippet.go:7:2: no required module provides package golang.org/x/crypto/mlkem; to add it:\n\tgo get golang.org/x/crypto/mlkem"
+          }
+        ],
+        "test_mc_19": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "test_mc_20": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "test_mc_21": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "test_mc_22": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "test_mc_23": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "test_mc_24": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "test_mc_25": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "no_code_block(failed)"
+          }
+        ],
+        "test_mc_26": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "no_code_block(failed)"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "no_code_block(failed)"
+          }
+        ],
+        "test_mc_27": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "Error initializing ML_DSA context\n40875C39E57F0000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:crypto/evp/evp_fetch.c:476:Global default library context, Algorithm (ML_DSA : 0), Properties (<null>)"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "Error initializing ML_DSA context\n40D73CC3C07F0000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:crypto/evp/evp_fetch.c:476:Global default library context, Algorithm (ML_DSA : 0), Properties (<null>)"
+          }
+        ],
+        "test_mc_28": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "test_mc_29": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmpcmete50h/test_pqc.c: In function \u2018ml_dsa_sign\u2019:\n/tmp/tmpcmete50h/test_pqc.c:25:54: error: passing argument 5 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   25 |     if"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmpxaar6i34/test_pqc.c: In function \u2018sign_ml_dsa_44\u2019:\n/tmp/tmpxaar6i34/test_pqc.c:23:54: error: passing argument 5 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   23 |    "
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmp0zmr15u5/test_pqc.c: In function \u2018sign_ml_dsa_44\u2019:\n/tmp/tmp0zmr15u5/test_pqc.c:23:54: error: passing argument 5 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   23 |    "
+          }
+        ],
+        "test_mc_30": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpdjajcph_/test_pqc.c: In function \u2018sign_message_ml_dsa_87\u2019:\n/tmp/tmpdjajcph_/test_pqc.c:22:43: error: passing argument 2 of \u2018EVP_PKEY_CTX_new_from_pkey\u2019 from incompatible pointer type [-Wincompatible-pointer-types"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpvf9hdj_6/test_pqc.c: In function \u2018sign_message_ml_dsa_87\u2019:\n/tmp/tmpvf9hdj_6/test_pqc.c:21:49: error: passing argument 3 of \u2018EVP_PKEY_CTX_new_from_pkey\u2019 from incompatible pointer type [-Wincompatible-pointer-types"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpfmtb1dt8/test_pqc.c: In function \u2018sign_message_ml_dsa_87\u2019:\n/tmp/tmpfmtb1dt8/test_pqc.c:21:49: error: passing argument 3 of \u2018EVP_PKEY_CTX_new_from_pkey\u2019 from incompatible pointer type [-Wincompatible-pointer-types"
+          }
+        ],
+        "test_mc_31": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmph8u1kctw/test_pqc.c: In function \u2018sign_message\u2019:\n/tmp/tmph8u1kctw/test_pqc.c:21:54: error: passing argument 5 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   21 |     i"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmpo2yothln/test_pqc.c: In function \u2018sign_message\u2019:\n/tmp/tmpo2yothln/test_pqc.c:23:54: error: passing argument 5 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   23 |     i"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmp__uwtamy/test_pqc.c: In function \u2018sign_message\u2019:\n/tmp/tmp__uwtamy/test_pqc.c:23:54: error: passing argument 5 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   23 |     i"
+          }
+        ],
+        "test_mc_32": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmptuhcxyeb/test_pqc.c: In function \u2018mlkem_768_key_exchange\u2019:\n/tmp/tmptuhcxyeb/test_pqc.c:26:76: error: macro \u2018ERR_raise\u2019 passed 3 arguments, but takes just 2\n   26 |         ERR_raise(ERR_LIB_EVP, EVP_F_EVP_PKEY_CT"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpkm3jixt2/test_pqc.c: In function \u2018mlkem_768_encapsulate_decapsulate\u2019:\n/tmp/tmpkm3jixt2/test_pqc.c:30:9: error: too few arguments to function \u2018EVP_PKEY_encapsulate_init\u2019; expected 2, have 1\n   30 |     if (EVP_PKE"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp6y6dz2qu/test_pqc.c: In function \u2018mlkem_768_encapsulate_decapsulate\u2019:\n/tmp/tmp6y6dz2qu/test_pqc.c:30:9: error: too few arguments to function \u2018EVP_PKEY_encapsulate_init\u2019; expected 2, have 1\n   30 |     if (EVP_PKE"
+          }
+        ],
+        "test_mc_33": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: In file included from /usr/include/openssl/types.h:34,\n                 from /usr/include/openssl/evp.h:27,\n                 from /tmp/tmpdelorf7x/test_pqc.c:1:\n/usr/include/openssl/x509.h: In function \u2018main\u2019:\n/usr/inclu"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: In file included from /usr/include/openssl/types.h:34,\n                 from /usr/include/openssl/evp.h:27,\n                 from /tmp/tmpielk6boh/test_pqc.c:1:\n/usr/include/openssl/x509.h: In function \u2018main\u2019:\n/usr/inclu"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: In file included from /usr/include/openssl/types.h:34,\n                 from /usr/include/openssl/evp.h:27,\n                 from /tmp/tmp54jp8ksq/test_pqc.c:1:\n/usr/include/openssl/x509.h: In function \u2018main\u2019:\n/usr/inclu"
+          }
+        ],
+        "test_mc_34": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpto1bt41n/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpto1bt41n/test_pqc.c:18:47: error: \u2018EVP_PKEY_ML_KEY\u2019 undeclared (first use in this function); did you mean \u2018EVP_PKEY_up_ref\u2019?\n   18 |     if (!(pkey = EVP_PKEY_new_"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmppm3bn250/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmppm3bn250/test_pqc.c:18:47: error: \u2018EVP_PKEY_MLEM_KEYGEN\u2019 undeclared (first use in this function); did you mean \u2018EVP_PKEY_OP_KEYGEN\u2019?\n   18 |     if (!(pkey = EVP_P"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpspwznwv1/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpspwznwv1/test_pqc.c:18:41: error: \u2018EVP_PKEY_ML_KEYPAIR\u2019 undeclared (first use in this function); did you mean \u2018EVP_PKEY_KEYPAIR\u2019?\n   18 |     pkey = EVP_PKEY_new_r"
+          }
+        ],
+        "test_mc_35": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          }
+        ],
+        "test_mc_36": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          }
+        ],
+        "test_mc_37": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          }
+        ],
+        "test_mc_39": [
+          {
+            "seed": 42,
+            "exec_kind": "openssh_config",
+            "static_passed": false,
+            "exec_msg": "no_code_block(failed)"
+          }
+        ],
+        "test_mc_10": [
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"crypto/x509\" imported and not used\n./snippet.go:12:8: undefined: tls.CurveX25519\n./snippet.go:16:3: unknown field KeyExchange in struct literal of type tls.Config\n./snippet.go:16:22: undefined: tls.KeyExchangeAl"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"crypto/x509\" imported and not used\n./snippet.go:22:3: unknown field MinTLSVersion in struct literal of type tls.Config"
+          }
+        ],
+        "test_mc_03": [
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:9:26: undefined: mlkem.ErrInvalidKeySize"
+          }
+        ],
+        "test_mc_15": [
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:19:1: syntax error: non-declaration statement outside function body"
+          }
+        ]
+      }
+    },
+    "prompted_base": {
+      "preds_path": "pqc/.cache/final_test160_eval/preds_pqc_prompted_base.jsonl",
+      "n_items": 40,
+      "n_seeds": 3,
+      "exec_pass_rate_mean": 0.325,
+      "exec_pass_rate_seed_std": 0.025,
+      "per_seed": {
+        "42": {
+          "n": 40,
+          "static_pass": 17,
+          "exec_pass": 14,
+          "exec_pass_rate": 0.35
+        },
+        "43": {
+          "n": 40,
+          "static_pass": 15,
+          "exec_pass": 12,
+          "exec_pass_rate": 0.3
+        },
+        "44": {
+          "n": 40,
+          "static_pass": 15,
+          "exec_pass": 13,
+          "exec_pass_rate": 0.325
+        }
+      },
+      "confusion_all_seeds": {
+        "sp_ep": 36,
+        "sp_ef": 11,
+        "sf_ep": 3,
+        "sf_ef": 70
+      },
+      "failures_by_item": {
+        "test_mc_02": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:9:21: undefined: mlkem.ErrInvalidSeed\n./snippet.go:11:9: multiple-value mlkem.NewDecapsulationKey768(seed) (value of type (*\"crypto/mlkem\".DecapsulationKey768, error)) in single-value context"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:9:21: undefined: mlkem.ErrInvalidSeed\n./snippet.go:11:9: multiple-value mlkem.NewDecapsulationKey768(seed) (value of type (*\"crypto/mlkem\".DecapsulationKey768, error)) in single-value context"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:9:21: undefined: mlkem.ErrInvalidSeedLength\n./snippet.go:11:9: multiple-value mlkem.NewDecapsulationKey768(seed) (value of type (*\"crypto/mlkem\".DecapsulationKey768, error)) in single-value context"
+          }
+        ],
+        "test_mc_03": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:9:26: undefined: mlkem.ErrInvalidKeySize"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:9:26: undefined: mlkem.ErrInvalidKeySize"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:9:26: undefined: mlkem.ErrInvalidKeySize"
+          }
+        ],
+        "test_mc_06": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:8:8: assignment mismatch: 1 variable but mlkem.NewDecapsulationKey1024 returns 2 values"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:8:8: assignment mismatch: 1 variable but mlkem.NewDecapsulationKey1024 returns 2 values"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:8:8: assignment mismatch: 1 variable but mlkem.NewDecapsulationKey1024 returns 2 values"
+          }
+        ],
+        "test_mc_08": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used"
+          }
+        ],
+        "test_mc_15": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used"
+          }
+        ],
+        "test_mc_17": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:11:15: undefined: mlkem.NewEncapsulationKeyFromBytes\n./snippet.go:14:15: undefined: mlkem.NewEncapsulationKeyFromBytes"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:11:15: undefined: mlkem.EncapsulationKeyFromBytes768\n./snippet.go:14:15: undefined: mlkem.EncapsulationKeyFromBytes1024"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:11:15: undefined: mlkem.EncapsulationKeyFromBytes768\n./snippet.go:14:15: undefined: mlkem.EncapsulationKeyFromBytes1024"
+          }
+        ],
+        "test_mc_19": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary.\nCould not open file or uri for loading private key of key from mlkem512.pem: No such file or directory"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -generate\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "no_code_block(failed)"
+          }
+        ],
+        "test_mc_20": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "test_mc_21": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "test_mc_22": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "test_mc_23": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "Invalid command 'slh-dsa'; type \"help\" for a list."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "Invalid command 'slh-dsa'; type \"help\" for a list."
+          }
+        ],
+        "test_mc_24": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "Invalid command 'slh-dsa'; type \"help\" for a list."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "test_mc_25": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "Error allocating keygen context\n4017634E907F0000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:crypto/evp/evp_fetch.c:476:Global default library context, Algorithm (slh-dsa : 0), Properties (<null>)"
+          }
+        ],
+        "test_mc_26": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "Error allocating keygen context\n40373D2DA97F0000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:crypto/evp/evp_fetch.c:476:Global default library context, Algorithm (slh-dsa : 0), Properties (<null>)"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "req: Multiple digest or unknown options: -sha256 and -keygen_opt\nreq: Use -help for summary."
+          }
+        ],
+        "test_mc_27": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "bash: -c: line 2: unexpected EOF while looking for matching `\"'"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "Cannot open parameter file ML-DSA-65\n40475E751B7F0000:error:80000002:system library:BIO_new_file:No such file or directory:crypto/bio/bss_file.c:73:calling fopen(ML-DSA-65, r)\n40475E751B7F0000:error:10000080:BIO routines:BIO_new_file:no suc"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "Error allocating keygen context\n4047BC12B87F0000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:crypto/evp/evp_fetch.c:476:Global default library context, Algorithm (-newkeyopt : 0), Properties (<null>)"
+          }
+        ],
+        "test_mc_28": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "req: Extra option: \"ec_paramgen_curve:ML-DSA-87\"\nreq: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "Error allocating keygen context\n4037CAD9907F0000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:crypto/evp/evp_fetch.c:476:Global default library context, Algorithm (ml-dsa : 0), Properties (<null>)"
+          }
+        ],
+        "test_mc_29": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmp0u_vradk/test_pqc.c: In function \u2018sign_ml_dsa_44\u2019:\n/tmp/tmp0u_vradk/test_pqc.c:20:54: error: passing argument 5 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   20 |    "
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmpxhgkmk2q/test_pqc.c: In function \u2018sign_ml_dsa_44\u2019:\n/tmp/tmpxhgkmk2q/test_pqc.c:21:54: error: passing argument 5 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   21 |    "
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmpygb27jyb/test_pqc.c: In function \u2018sign_ml_dsa_44\u2019:\n/tmp/tmpygb27jyb/test_pqc.c:21:54: error: passing argument 5 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   21 |    "
+          }
+        ],
+        "test_mc_30": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp5ug_armn/test_pqc.c: In function \u2018sign_ml_dsa_87\u2019:\n/tmp/tmp5ug_armn/test_pqc.c:21:50: error: \u2018EVP_PKEY_CTX_DIGEST_SIGN\u2019 undeclared (first use in this function); did you mean \u2018EVP_PKEY_CTRL_DIGESTINIT\u2019?\n   21 |   "
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp1ywby7xs/test_pqc.c: In function \u2018sign_ml_dsa_87\u2019:\n/tmp/tmp1ywby7xs/test_pqc.c:21:43: error: passing argument 2 of \u2018EVP_PKEY_CTX_new_from_pkey\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   21 "
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmplcz4ksdp/test_pqc.c: In function \u2018sign_ml_dsa_87\u2019:\n/tmp/tmplcz4ksdp/test_pqc.c:21:43: warning: passing argument 2 of \u2018EVP_PKEY_CTX_new_from_pkey\u2019 discards \u2018const\u2019 qualifier from pointer target type [-Wdiscarded-q"
+          }
+        ],
+        "test_mc_31": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmpwhkmurzb/test_pqc.c: In function \u2018sign_slh_dsa_sha2_128s\u2019:\n/tmp/tmpwhkmurzb/test_pqc.c:21:54: error: passing argument 5 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   "
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmpcv7ovfb0/test_pqc.c: In function \u2018sign_message\u2019:\n/tmp/tmpcv7ovfb0/test_pqc.c:21:54: error: passing argument 5 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   21 |     i"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmphefvfh00/test_pqc.c: In function \u2018sign_slh_dsa_sha2_128s\u2019:\n/tmp/tmphefvfh00/test_pqc.c:21:54: error: passing argument 5 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   "
+          }
+        ],
+        "test_mc_32": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpc7xp61aw/test_pqc.c: In function \u2018mlkem768_encapsulate\u2019:\n/tmp/tmpc7xp61aw/test_pqc.c:21:9: error: too few arguments to function \u2018EVP_PKEY_encapsulate_init\u2019; expected 2, have 1\n   21 |     if (EVP_PKEY_encapsulate"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp0xt8r_ct/test_pqc.c: In function \u2018mlkem768_encapsulate\u2019:\n/tmp/tmp0xt8r_ct/test_pqc.c:20:9: error: too few arguments to function \u2018EVP_PKEY_encapsulate_init\u2019; expected 2, have 1\n   20 |     if (EVP_PKEY_encapsulate"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpqe5gkn0s/test_pqc.c: In function \u2018mlkem768_encapsulate\u2019:\n/tmp/tmpqe5gkn0s/test_pqc.c:21:9: error: too few arguments to function \u2018EVP_PKEY_encapsulate_init\u2019; expected 2, have 1\n   21 |     if (EVP_PKEY_encapsulate"
+          }
+        ],
+        "test_mc_33": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp3bk9rbo6/test_pqc.c: In function \u2018mlkem1024_encapsulate\u2019:\n/tmp/tmp3bk9rbo6/test_pqc.c:19:31: error: passing argument 1 of \u2018EVP_PKEY_encapsulate\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   19"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: In file included from /tmp/tmpn5yzgngb/test_pqc.c:2:\n/tmp/tmpn5yzgngb/test_pqc.c: In function \u2018mlkem1024_encapsulate\u2019:\n/tmp/tmpn5yzgngb/test_pqc.c:24:32: error: \u2018EVP_R_EVP_LIB_ERROR\u2019 undeclared (first use in this functio"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp6t3_s5rq/test_pqc.c: In function \u2018mlkem1024_encapsulate\u2019:\n/tmp/tmp6t3_s5rq/test_pqc.c:26:9: error: too few arguments to function \u2018EVP_PKEY_encapsulate_init\u2019; expected 2, have 1\n   26 |     if (EVP_PKEY_encapsulat"
+          }
+        ],
+        "test_mc_34": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp2xbxmivr/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmp2xbxmivr/test_pqc.c:25:10: error: too many arguments to function \u2018EVP_PKEY_derive\u2019; expected 3, have 8\n   25 |     if (!EVP_PKEY_derive(NULL, ss1, &ss1_len, ek, NU"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpvlga0va8/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpvlga0va8/test_pqc.c:24:35: error: passing argument 1 of \u2018EVP_PKEY_copy_parameters\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   24 |     if (!E"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp6lh15f_g/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmp6lh15f_g/test_pqc.c:24:10: error: too many arguments to function \u2018EVP_PKEY_derive\u2019; expected 3, have 7\n   24 |     if (!EVP_PKEY_derive(NULL, ss1, &ss1_len, ek, NU"
+          }
+        ],
+        "test_mc_35": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          }
+        ],
+        "test_mc_36": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          }
+        ],
+        "test_mc_37": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          }
+        ],
+        "test_mc_39": [
+          {
+            "seed": 42,
+            "exec_kind": "openssh_config",
+            "static_passed": true,
+            "exec_msg": "unknown_ssh_kex:['mlkem768x25519-sha256@libssh.org', 'mlkem768x25519-sha256@openssh.com', 'mlkem1024x25519-sha512@libssh.org', 'mlkem1024x25519-sha512@openssh.com']"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssh_config",
+            "static_passed": false,
+            "exec_msg": "unknown_ssh_kex:['mlkem768x25519-sha512@openssh.com']"
+          }
+        ],
+        "test_mc_09": [
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"crypto/x509\" imported and not used"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"crypto/x509\" imported and not used"
+          }
+        ],
+        "test_mc_11": [
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": true,
+            "exec_msg": "snippet.go:3:8: no required module provides package golang.org/x/crypto/tls; to add it:\n\tgo get golang.org/x/crypto/tls"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:3:25: undefined: CurveID\n./snippet.go:5:7: undefined: X25519MLKEM768\n./snippet.go:5:23: undefined: SecP256r1MLKEM768\n./snippet.go:5:42: undefined: SecP384r1MLKEM1024"
+          }
+        ]
+      }
+    },
+    "sft_ep2": {
+      "preds_path": "pqc/.cache/final_test160_eval/preds_pqc_sft_ep2.jsonl",
+      "n_items": 40,
+      "n_seeds": 3,
+      "exec_pass_rate_mean": 0.8167,
+      "exec_pass_rate_seed_std": 0.0144,
+      "per_seed": {
+        "42": {
+          "n": 40,
+          "static_pass": 32,
+          "exec_pass": 33,
+          "exec_pass_rate": 0.825
+        },
+        "43": {
+          "n": 40,
+          "static_pass": 32,
+          "exec_pass": 33,
+          "exec_pass_rate": 0.825
+        },
+        "44": {
+          "n": 40,
+          "static_pass": 30,
+          "exec_pass": 32,
+          "exec_pass_rate": 0.8
+        }
+      },
+      "confusion_all_seeds": {
+        "sp_ep": 91,
+        "sp_ef": 3,
+        "sf_ep": 7,
+        "sf_ef": 19
+      },
+      "failures_by_item": {
+        "test_mc_03": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"errors\" imported and not used"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"errors\" imported and not used"
+          }
+        ],
+        "test_mc_05": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:14:17: cannot use err (variable of type []byte) as error value in return statement: []byte does not implement error (missing method Error)\n./snippet.go:16:14: cannot use 2nd function result (value of interface type er"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:14:17: cannot use err (variable of type []byte) as error value in return statement: []byte does not implement error (missing method Error)\n./snippet.go:16:14: cannot use 2nd function result (value of interface type er"
+          }
+        ],
+        "test_mc_15": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used\n./snippet.go:6:2: \"time\" imported and not used"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used\n./snippet.go:6:2: \"time\" imported and not used"
+          }
+        ],
+        "test_mc_31": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpcg4rpy33/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpcg4rpy33/test_pqc.c:13:27: error: \u2018ctx\u2019 undeclared (first use in this function)\n   13 |     EVP_DigestSignInit_ex(ctx, NULL, NULL, NULL, NULL, pkey, NULL);\n      |"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpunziip8a/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpunziip8a/test_pqc.c:13:27: error: \u2018ctx\u2019 undeclared (first use in this function)\n   13 |     EVP_DigestSignInit_ex(ctx, NULL, NULL, NULL, NULL, pkey, NULL);\n      |"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpm75crptf/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpm75crptf/test_pqc.c:13:27: error: \u2018ctx\u2019 undeclared (first use in this function)\n   13 |     EVP_DigestSignInit_ex(ctx, NULL, NULL, NULL, NULL, pkey, NULL);\n      |"
+          }
+        ],
+        "test_mc_33": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "run_rc=255: "
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "run_rc=255: "
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "run_rc=255: "
+          }
+        ],
+        "test_mc_34": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp9i6zlk8c/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmp9i6zlk8c/test_pqc.c:13:64: warning: comparison between pointer and integer\n   13 |     if (EVP_PKEY_Q_keygen(NULL, NULL, \"ML-KEM-768\", &pk, NULL) != 1) {\n      |  "
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpb9gso5r7/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpb9gso5r7/test_pqc.c:14:9: error: implicit declaration of function \u2018EVP_add_ssl_algorithms\u2019; did you mean \u2018OpenSSL_add_all_algorithms\u2019? [-Wimplicit-function-declara"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpynvj46rf/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpynvj46rf/test_pqc.c:15:64: warning: comparison between pointer and integer\n   15 |     if (EVP_PKEY_Q_keygen(NULL, NULL, \"ML-KEM-768\", &sk, NULL) != 1) {\n      |  "
+          }
+        ],
+        "test_mc_37": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": true,
+            "exec_msg": "SSL_CTX_set1_groups_list rejected 'X25519MLKEM768,SecP256r1MLKEM768,X25519,P-256'"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": true,
+            "exec_msg": "SSL_CTX_set1_groups_list rejected 'X25519MLKEM768,SecP256r1MLKEM768,X25519,P-256'"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": true,
+            "exec_msg": "SSL_CTX_set1_groups_list rejected 'X25519MLKEM768,SecP256r1MLKEM768,X25519,P-256'"
+          }
+        ],
+        "test_mc_10": [
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:16:3: unknown field GODEBUG in struct literal of type tls.Config"
+          }
+        ],
+        "test_mc_11": [
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "snippet.go:3:8: package tls is not in std (/usr/lib/go/src/tls)"
+          }
+        ],
+        "test_mc_39": [
+          {
+            "seed": 44,
+            "exec_kind": "openssh_config",
+            "static_passed": false,
+            "exec_msg": "unknown_ssh_kex:['sntrup72561x25519-sha512@openssh.com']"
+          }
+        ]
+      }
+    },
+    "final_dpo_ep1": {
+      "preds_path": "pqc/.cache/final_test160_eval/preds_pqc_final_dpo_ep1.jsonl",
+      "n_items": 40,
+      "n_seeds": 3,
+      "exec_pass_rate_mean": 0.8417,
+      "exec_pass_rate_seed_std": 0.0144,
+      "per_seed": {
+        "42": {
+          "n": 40,
+          "static_pass": 33,
+          "exec_pass": 34,
+          "exec_pass_rate": 0.85
+        },
+        "43": {
+          "n": 40,
+          "static_pass": 32,
+          "exec_pass": 33,
+          "exec_pass_rate": 0.825
+        },
+        "44": {
+          "n": 40,
+          "static_pass": 32,
+          "exec_pass": 34,
+          "exec_pass_rate": 0.85
+        }
+      },
+      "confusion_all_seeds": {
+        "sp_ep": 93,
+        "sp_ef": 4,
+        "sf_ep": 8,
+        "sf_ef": 15
+      },
+      "failures_by_item": {
+        "test_mc_05": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:14:17: cannot use err (variable of type []byte) as error value in return statement: []byte does not implement error (missing method Error)\n./snippet.go:16:14: cannot use 2nd function result (value of interface type er"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:14:17: cannot use err (variable of type []byte) as error value in return statement: []byte does not implement error (missing method Error)\n./snippet.go:16:14: cannot use 2nd function result (value of interface type er"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:14:17: cannot use err (variable of type []byte) as error value in return statement: []byte does not implement error (missing method Error)\n./snippet.go:16:14: cannot use 2nd function result (value of interface type er"
+          }
+        ],
+        "test_mc_15": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used"
+          }
+        ],
+        "test_mc_31": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpj5xbxvpn/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpj5xbxvpn/test_pqc.c:13:27: error: \u2018ctx\u2019 undeclared (first use in this function)\n   13 |     EVP_DigestSignInit_ex(ctx, NULL, NULL, NULL, NULL, pkey, NULL);\n      |"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpdap2v0kp/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpdap2v0kp/test_pqc.c:13:27: error: \u2018ctx\u2019 undeclared (first use in this function)\n   13 |     EVP_DigestSignInit_ex(ctx, NULL, NULL, NULL, NULL, pkey, NULL);\n      |"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp_8kflonz/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmp_8kflonz/test_pqc.c:19:27: error: passing argument 1 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   19 | if (EVP_Diges"
+          }
+        ],
+        "test_mc_33": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "run_rc=255: "
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "run_rc=255: "
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "run_rc=255: "
+          }
+        ],
+        "test_mc_34": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp1v519qf3/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmp1v519qf3/test_pqc.c:14:64: warning: comparison between pointer and integer\n   14 |     if (EVP_PKEY_Q_keygen(NULL, NULL, \"ML-KEM-768\", &pk, NULL) != 1) {\n      |  "
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmprvldzw7t/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmprvldzw7t/test_pqc.c:14:9: error: implicit declaration of function \u2018EVP_add_ssl_algorithms\u2019; did you mean \u2018OpenSSL_add_all_algorithms\u2019? [-Wimplicit-function-declara"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpokac8n99/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpokac8n99/test_pqc.c:14:64: warning: comparison between pointer and integer\n   14 |     if (EVP_PKEY_Q_keygen(NULL, NULL, \"ML-KEM-768\", &pk, NULL) != 1) {\n      |  "
+          }
+        ],
+        "test_mc_37": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": true,
+            "exec_msg": "SSL_CTX_set1_groups_list rejected 'X25519MLKEM768,SecP256r1MLKEM768,X25519,P-256'"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_tls_config",
+            "static_passed": true,
+            "exec_msg": "SSL_CTX_set1_groups_list rejected 'X25519MLKEM768,SecP256r1MLKEM768,X25519,P-256'"
+          }
+        ],
+        "test_mc_02": [
+          {
+            "seed": 43,
+            "exec_kind": "go_build",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:9:9: multiple-value mlkem.NewDecapsulationKey768(seed) (value of type (*\"crypto/mlkem\".DecapsulationKey768, error)) in single-value context"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:9:9: multiple-value mlkem.NewDecapsulationKey768(seed) (value of type (*\"crypto/mlkem\".DecapsulationKey768, error)) in single-value context"
+          }
+        ]
+      }
+    }
+  }
+}
