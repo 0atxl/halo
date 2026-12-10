@@ -1,0 +1,43 @@
+{
+  "eval_data": "/outputs/confirm_40_bundle/confirm_40.jsonl",
+  "n_mc_items": 10,
+  "pin_go_from_prompt": false,
+  "toolchains": {
+    "go_1.24": "go version go1.24.13 linux/amd64",
+    "go_1.25": "go version go1.25.14 linux/amd64",
+    "go_1.26": "go version go1.26.12 linux/amd64",
+    "go_default": null,
+    "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "gcc": "gcc (Debian 14.2.0-19) 14.2.0"
+  },
+  "models": {
+    "gold": {
+      "preds_path": "/outputs/confirm_40_bundle/confirm_40_gold.jsonl",
+      "n_items": 10,
+      "n_seeds": 1,
+      "exec_pass_rate_mean": 1.0,
+      "exec_pass_rate_seed_std": 0.0,
+      "per_seed": {
+        "42": {
+          "n": 10,
+          "static_pass": 10,
+          "exec_pass": 10,
+          "exec_pass_rate": 1.0
+        }
+      },
+      "by_kind": {
+        "go_build": "4/4",
+        "openssl_c_evp": "2/2",
+        "openssl_cli_run": "3/3",
+        "openssl_tls_config": "1/1"
+      },
+      "confusion_all_seeds": {
+        "sp_ep": 10,
+        "sp_ef": 0,
+        "sf_ep": 0,
+        "sf_ef": 0
+      },
+      "failures_by_item": {}
+    }
+  }
+}

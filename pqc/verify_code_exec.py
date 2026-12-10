@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -45,12 +46,44 @@ VALID_OPENSSH_KEX = {
 }
 
 
+def _resolve_go_binary(go_ver: str) -> tuple[str, dict[str, str]]:
+    """Resolve pinned Go compiler binary for go_ver ('1.24', '1.25', '1.26') if configured."""
+    m = re.search(r"(1\.(?:24|25|26))", str(go_ver))
+    ver_key = m.group(1) if m else ""
+    env_map = {
+        "1.24": "PQC_GO_BIN_124",
+        "1.25": "PQC_GO_BIN_125",
+        "1.26": "PQC_GO_BIN_126",
+    }
+    env = dict(os.environ)
+    env_var = env_map.get(ver_key, "")
+    pinned = env.get(env_var, "").strip() if env_var else ""
+    if pinned:
+        env["GOTOOLCHAIN"] = "local"
+        return pinned, env
+    default_bin = env.get("PQC_GO_BIN_DEFAULT", "").strip()
+    if default_bin:
+        env["GOTOOLCHAIN"] = "local"
+        return default_bin, env
+    return "go", env
+
+
+def infer_go_version_from_prompt(prompt: str, fallback: str = "1.26") -> str:
+    """Infer target Go major.minor version from a prompt like 'Go 1.24+' or 'Go 1.25.1'."""
+    m = re.search(r"\bGo\s+(1\.(?:24|25|26))\b", prompt, flags=re.IGNORECASE)
+    if m:
+        return m.group(1)
+    return fallback
+
+
 def exec_go_snippet(
     code: str,
     item_id: str = "go_item",
     go_mod_ver: str = "1.26",
     required_symbols: list[str] | None = None,
+    go_test_code: str | None = None,
 ) -> tuple[bool, str]:
+    go_bin, go_env = _resolve_go_binary(go_mod_ver)
     with tempfile.TemporaryDirectory() as td:
         d = Path(td)
         (d / "go.mod").write_text(f"module pqcexec\ngo {go_mod_ver}\n", encoding="utf-8")
@@ -76,14 +109,23 @@ def exec_go_snippet(
         else:
             src = re.sub(r"^package\s+main\b", "package pqcexec", src, flags=re.MULTILINE)
         (d / "snippet.go").write_text(src, encoding="utf-8")
-        proc = subprocess.run(["go", "build", "./..."], cwd=d, capture_output=True, text=True, timeout=25)
+        proc = subprocess.run([go_bin, "build", "./..."], cwd=d, env=go_env, capture_output=True, text=True, timeout=25)
         if proc.returncode != 0:
             return False, (proc.stderr or proc.stdout).strip()[:240]
         if required_symbols:
             for sym in required_symbols:
                 if sym not in code:
                     return False, f"go_missing_symbol:{sym}"
-        return True, "go_build_ok"
+        if go_test_code:
+            m_pkg = re.search(r"^package\s+(\w+)", src, flags=re.MULTILINE)
+            pkg_name = m_pkg.group(1) if m_pkg else "pqcexec"
+            test_src = re.sub(r"^package\s+\w+", f"package {pkg_name}", go_test_code.strip(), count=1, flags=re.MULTILINE)
+            (d / "snippet_test.go").write_text(test_src + "\n", encoding="utf-8")
+            tproc = subprocess.run([go_bin, "test", "-v", "./..."], cwd=d, env=go_env, capture_output=True, text=True, timeout=30)
+            if tproc.returncode != 0:
+                return False, "go_test_fail: " + (tproc.stderr or tproc.stdout).strip()[:240]
+            return True, f"go_build_and_test_ok({go_mod_ver})"
+        return True, f"go_build_ok({go_mod_ver})"
 
 
 def exec_openssl_cli_run(
@@ -250,6 +292,7 @@ def run_exec_spec(code: str, spec: dict[str, Any], item_id: str = "item") -> tup
             item_id=item_id,
             go_mod_ver=spec.get("go_mod_ver", "1.26"),
             required_symbols=spec.get("required_symbols"),
+            go_test_code=spec.get("go_test_code"),
         )
     if kind == "openssl_cli_run":
         in_files = {k: v.encode("utf-8") for k, v in spec.get("input_files", {}).items()}
@@ -277,14 +320,24 @@ def run_exec_spec(code: str, spec: dict[str, Any], item_id: str = "item") -> tup
     return False, f"unsupported_exec_kind:{kind}"
 
 
-def run_exec_check(item_or_id: str | dict[str, Any], raw_output: str) -> tuple[bool, str]:
+def run_exec_check(
+    item_or_id: str | dict[str, Any],
+    raw_output: str,
+    pin_go_from_prompt: bool = False,
+) -> tuple[bool, str]:
     code, mode = eval_pqc.extract_code_block(raw_output)
     if not code:
         return False, f"no_code_block({mode})"
 
     if isinstance(item_or_id, dict):
         if "exec_spec" in item_or_id:
-            return run_exec_spec(code, item_or_id["exec_spec"], item_id=item_or_id.get("id", "item"))
+            spec = dict(item_or_id["exec_spec"])
+            if pin_go_from_prompt and spec.get("kind") == "go_build":
+                spec["go_mod_ver"] = infer_go_version_from_prompt(
+                    item_or_id.get("prompt", ""),
+                    spec.get("go_mod_ver", "1.26"),
+                )
+            return run_exec_spec(code, spec, item_id=item_or_id.get("id", "item"))
         item_id = item_or_id["id"]
     else:
         item_id = item_or_id

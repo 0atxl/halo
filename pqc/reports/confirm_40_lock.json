@@ -1,0 +1,26 @@
+{
+  "path": "pqc/data/confirm_40.jsonl",
+  "sha256": "a3ce53d7938fc829b3b51733fdf7bf90f6adaa156123d73ca2ff5acd86d6c6ee",
+  "locked_at_utc": "2026-12-10T16:21:47.338916+00:00",
+  "n_items": 40,
+  "axis_counts": {
+    "decision_audit": 10,
+    "migration_code": 10,
+    "cbom_audit": 10,
+    "adversarial_triage": 10
+  },
+  "split_counts": {
+    "confirm_core": 24,
+    "confirm_unseen_format": 6,
+    "confirm_flip_pair": 10
+  },
+  "gold_static_pass": "40/40 (all 1.000)",
+  "unseen_formats": [
+    "Caddyfile",
+    "Traefik YAML",
+    "Terraform HCL",
+    "Kubernetes/cert-manager YAML",
+    "Rust/rustls TOML",
+    "Python JWT/cryptography"
+  ]
+}

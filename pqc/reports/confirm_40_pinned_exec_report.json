@@ -1,0 +1,481 @@
+{
+  "eval_data": "/tmp/c40_in/confirm_40.jsonl",
+  "n_mc_items": 10,
+  "pin_go_from_prompt": true,
+  "toolchains": {
+    "go_1.24": "go version go1.24.13 linux/amd64",
+    "go_1.25": "go version go1.25.14 linux/amd64",
+    "go_1.26": "go version go1.26.12 linux/amd64",
+    "go_default": null,
+    "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "gcc": "gcc (Debian 14.2.0-19) 14.2.0"
+  },
+  "models": {
+    "base": {
+      "preds_path": "/tmp/c40_in/preds_pqc_base.jsonl",
+      "n_items": 10,
+      "n_seeds": 3,
+      "exec_pass_rate_mean": 0.4333,
+      "exec_pass_rate_seed_std": 0.0577,
+      "per_seed": {
+        "42": {
+          "n": 10,
+          "static_pass": 5,
+          "exec_pass": 4,
+          "exec_pass_rate": 0.4
+        },
+        "43": {
+          "n": 10,
+          "static_pass": 7,
+          "exec_pass": 5,
+          "exec_pass_rate": 0.5
+        },
+        "44": {
+          "n": 10,
+          "static_pass": 5,
+          "exec_pass": 4,
+          "exec_pass_rate": 0.4
+        }
+      },
+      "by_kind": {
+        "go_build": "10/12",
+        "openssl_c_evp": "0/6",
+        "openssl_cli_run": "0/9",
+        "openssl_tls_config": "3/3"
+      },
+      "confusion_all_seeds": {
+        "sp_ep": 13,
+        "sp_ef": 4,
+        "sf_ep": 0,
+        "sf_ef": 13
+      },
+      "failures_by_item": {
+        "confirm_mc_04": [
+          {
+            "seed": 42,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "go_test_fail: === RUN   TestBuildCNSA2HybridClientConfig\n    snippet_test.go:16: unexpected curves: [CurveP384 CurveP256]\n--- FAIL: TestBuildCNSA2HybridClientConfig (0.00s)\nFAIL\nFAIL\tpqcexec\t0.004s\nFAIL"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "go_build",
+            "static_passed": false,
+            "exec_msg": "go_test_fail: === RUN   TestBuildCNSA2HybridClientConfig\n    snippet_test.go:16: unexpected curves: [CurveP384 CurveP256]\n--- FAIL: TestBuildCNSA2HybridClientConfig (0.00s)\nFAIL\nFAIL\tpqcexec\t0.004s\nFAIL"
+          }
+        ],
+        "confirm_mc_05": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "confirm_mc_06": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "confirm_mc_07": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "no_code_block(failed)"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "confirm_mc_08": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp2soyb9en/test_pqc.c: In function \u2018pqc_mlkem_1024_verify\u2019:\n/tmp/tmp2soyb9en/test_pqc.c:37:9: error: too few arguments to function \u2018EVP_PKEY_encapsulate\u2019\n   37 |     if (EVP_PKEY_encapsulate(ctx_enc, ct, &ctlen, NU"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmpkrzirmjt/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpkrzirmjt/test_pqc.c:17:9: error: too few arguments to function \u2018EVP_PKEY_encapsulate_init\u2019\n   17 |     if (EVP_PKEY_encapsulate_init(enc_ctx) <= 0 ||\n      |      "
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: In file included from /usr/include/openssl/types.h:33,\n                 from /usr/include/openssl/evp.h:26,\n                 from /tmp/tmp8i4b0x2w/test_pqc.c:1:\n/usr/include/openssl/x509.h: In function \u2018main\u2019:\n/usr/inclu"
+          }
+        ],
+        "confirm_mc_09": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmpw053_o4z/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpw053_o4z/test_pqc.c:16:55: error: passing argument 5 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   16 | if (EVP_Diges"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmpl0osa9if/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpl0osa9if/test_pqc.c:16:55: error: passing argument 5 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   16 | if (EVP_Diges"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmp3k90ypgy/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmp3k90ypgy/test_pqc.c:22:55: error: passing argument 5 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   22 | if (EVP_Diges"
+          }
+        ]
+      }
+    },
+    "prompted_base": {
+      "preds_path": "/tmp/c40_in/preds_pqc_prompted_base.jsonl",
+      "n_items": 10,
+      "n_seeds": 3,
+      "exec_pass_rate_mean": 0.5,
+      "exec_pass_rate_seed_std": 0.0,
+      "per_seed": {
+        "42": {
+          "n": 10,
+          "static_pass": 7,
+          "exec_pass": 5,
+          "exec_pass_rate": 0.5
+        },
+        "43": {
+          "n": 10,
+          "static_pass": 6,
+          "exec_pass": 5,
+          "exec_pass_rate": 0.5
+        },
+        "44": {
+          "n": 10,
+          "static_pass": 7,
+          "exec_pass": 5,
+          "exec_pass_rate": 0.5
+        }
+      },
+      "by_kind": {
+        "go_build": "12/12",
+        "openssl_c_evp": "0/6",
+        "openssl_cli_run": "0/9",
+        "openssl_tls_config": "3/3"
+      },
+      "confusion_all_seeds": {
+        "sp_ep": 15,
+        "sp_ef": 5,
+        "sf_ep": 0,
+        "sf_ef": 10
+      },
+      "failures_by_item": {
+        "confirm_mc_05": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "Error checking x509 extension section req_ext"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "req: Extra option: \"PEM\"\nreq: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "req: Extra option: \"PEM\"\nreq: Use -help for summary."
+          }
+        ],
+        "confirm_mc_06": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "confirm_mc_07": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "req: Unknown option or message digest: sha2\nreq: Use -help for summary.\nInvalid command 'provider'; type \"help\" for a list.\npkeyutl: Unknown option: -pkeyfile\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "Invalid command 'slh-dsa'; type \"help\" for a list."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "req: Multiple digest or unknown options: -sha2 and -provider_config\nreq: Use -help for summary."
+          }
+        ],
+        "confirm_mc_08": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmp8wadnt12/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmp8wadnt12/test_pqc.c:19:9: error: too few arguments to function \u2018EVP_PKEY_encapsulate_init\u2019\n   19 |     if (EVP_PKEY_encapsulate_init(ctx_enc) <= 0) goto cleanup;\n "
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp6hjrmdvt/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmp6hjrmdvt/test_pqc.c:17:47: error: passing argument 4 of \u2018EVP_PKEY_encapsulate\u2019 makes pointer from integer without a cast [-Wint-conversion]\n   17 |     if (EVP_PKE"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmpc4x_apln/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpc4x_apln/test_pqc.c:20:9: error: too few arguments to function \u2018EVP_PKEY_encapsulate_init\u2019\n   20 |     if (EVP_PKEY_encapsulate_init(ctx_enc) <= 0) goto err;\n     "
+          }
+        ],
+        "confirm_mc_09": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmp7ehongho/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmp7ehongho/test_pqc.c:16:53: error: passing argument 5 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   16 | if (EVP_Diges"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmpqotit7m2/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpqotit7m2/test_pqc.c:16:53: error: passing argument 5 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   16 | if (EVP_Diges"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmpb5gz2rn4/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpb5gz2rn4/test_pqc.c:16:53: error: passing argument 5 of \u2018EVP_DigestSignInit_ex\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   16 | if (EVP_Diges"
+          }
+        ]
+      }
+    },
+    "sft_ep2": {
+      "preds_path": "/tmp/c40_in/preds_pqc_sft_ep2.jsonl",
+      "n_items": 10,
+      "n_seeds": 3,
+      "exec_pass_rate_mean": 0.7,
+      "exec_pass_rate_seed_std": 0.0,
+      "per_seed": {
+        "42": {
+          "n": 10,
+          "static_pass": 7,
+          "exec_pass": 7,
+          "exec_pass_rate": 0.7
+        },
+        "43": {
+          "n": 10,
+          "static_pass": 7,
+          "exec_pass": 7,
+          "exec_pass_rate": 0.7
+        },
+        "44": {
+          "n": 10,
+          "static_pass": 7,
+          "exec_pass": 7,
+          "exec_pass_rate": 0.7
+        }
+      },
+      "by_kind": {
+        "go_build": "12/12",
+        "openssl_c_evp": "0/6",
+        "openssl_cli_run": "6/9",
+        "openssl_tls_config": "3/3"
+      },
+      "confusion_all_seeds": {
+        "sp_ep": 21,
+        "sp_ef": 0,
+        "sf_ep": 0,
+        "sf_ef": 9
+      },
+      "failures_by_item": {
+        "confirm_mc_05": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "Could not find private key of key from signer44.crt"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "Could not find private key of key from signer44.crt"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_cli_run",
+            "static_passed": false,
+            "exec_msg": "Could not find private key of key from signer44.crt"
+          }
+        ],
+        "confirm_mc_08": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "run_rc=255: "
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "run_rc=1: "
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpyhqszxrp/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpyhqszxrp/test_pqc.c:28:5: error: too few arguments to function \u2018EVP_PKEY_decapsulate\u2019\n   28 | if (EVP_PKEY_decapsulate(ctx, ss2, &ss2len) <= 0) {\n      |     ^~~~~"
+          }
+        ],
+        "confirm_mc_09": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpfk0qk5l6/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpfk0qk5l6/test_pqc.c:13:27: error: \u2018ctx\u2019 undeclared (first use in this function)\n   13 |     EVP_DigestSignInit_ex(ctx, NULL, NULL, NULL, NULL, pkey, NULL);\n      |"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpvw7paaxs/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpvw7paaxs/test_pqc.c:13:27: error: \u2018ctx\u2019 undeclared (first use in this function)\n   13 |     EVP_DigestSignInit_ex(ctx, NULL, NULL, NULL, NULL, pkey, NULL);\n      |"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp2jybuc91/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmp2jybuc91/test_pqc.c:13:27: error: \u2018ctx\u2019 undeclared (first use in this function)\n   13 |     EVP_DigestSignInit_ex(ctx, NULL, NULL, NULL, NULL, pkey, NULL);\n      |"
+          }
+        ]
+      }
+    },
+    "final_dpo_ep1": {
+      "preds_path": "/tmp/c40_in/preds_pqc_final_dpo_ep1.jsonl",
+      "n_items": 10,
+      "n_seeds": 3,
+      "exec_pass_rate_mean": 0.8667,
+      "exec_pass_rate_seed_std": 0.0577,
+      "per_seed": {
+        "42": {
+          "n": 10,
+          "static_pass": 9,
+          "exec_pass": 9,
+          "exec_pass_rate": 0.9
+        },
+        "43": {
+          "n": 10,
+          "static_pass": 9,
+          "exec_pass": 9,
+          "exec_pass_rate": 0.9
+        },
+        "44": {
+          "n": 10,
+          "static_pass": 9,
+          "exec_pass": 8,
+          "exec_pass_rate": 0.8
+        }
+      },
+      "by_kind": {
+        "go_build": "12/12",
+        "openssl_c_evp": "2/6",
+        "openssl_cli_run": "9/9",
+        "openssl_tls_config": "3/3"
+      },
+      "confusion_all_seeds": {
+        "sp_ep": 26,
+        "sp_ef": 1,
+        "sf_ep": 0,
+        "sf_ef": 3
+      },
+      "failures_by_item": {
+        "confirm_mc_09": [
+          {
+            "seed": 42,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp26ctsz6v/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmp26ctsz6v/test_pqc.c:13:27: error: \u2018ctx\u2019 undeclared (first use in this function)\n   13 |     EVP_DigestSignInit_ex(ctx, NULL, NULL, NULL, NULL, pkey, NULL);\n      |"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpxeazzgod/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpxeazzgod/test_pqc.c:13:27: error: \u2018ctx\u2019 undeclared (first use in this function)\n   13 |     EVP_DigestSignInit_ex(ctx, NULL, NULL, NULL, NULL, pkey, NULL);\n      |"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpldzqspx9/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpldzqspx9/test_pqc.c:13:27: error: \u2018ctx\u2019 undeclared (first use in this function)\n   13 |     EVP_DigestSignInit_ex(ctx, NULL, NULL, NULL, NULL, pkey, NULL);\n      |"
+          }
+        ],
+        "confirm_mc_08": [
+          {
+            "seed": 44,
+            "exec_kind": "openssl_c_evp",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmp78n3gm2i/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmp78n3gm2i/test_pqc.c:28:5: error: implicit declaration of function \u2018EVP_PKEY_encapsulate_final\u2019; did you mean \u2018EVP_PKEY_encapsulate_init\u2019? [-Wimplicit-function-decl"
+          }
+        ]
+      }
+    }
+  }
+}
