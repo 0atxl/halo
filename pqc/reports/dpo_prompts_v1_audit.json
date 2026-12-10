@@ -1,0 +1,61 @@
+{
+  "n_generated": 340,
+  "n_after_stage12": 340,
+  "n_clean_kept": 334,
+  "drops": {
+    "cosine_eval": 6
+  },
+  "by_axis": {
+    "migration_code": 114,
+    "decision_audit": 70,
+    "adversarial_triage": 65,
+    "cbom_audit": 40,
+    "general_math_concise": 45
+  },
+  "by_subtype": {
+    "go_tls_config_and_helper": 30,
+    "go_mlkem_strict_compile": 29,
+    "openssl_tls_groups_colon": 20,
+    "openssl_cli_kem_sig": 15,
+    "openssl_c_evp": 12,
+    "openssh_kex_allowlist": 8,
+    "openssl35_minus_override": 24,
+    "unversioned_insufficient_evidence": 16,
+    "version_default_contrast": 30,
+    "at_param_not_in_go_stdlib": 20,
+    "at_curve_preferences_order_ignored": 15,
+    "at_symmetric_not_shor_broken": 10,
+    "at_mixed_openssh_default": 3,
+    "at_mixed_openssh_old": 3,
+    "at_mixed_go124_curveid": 3,
+    "at_mixed_go125_curveid_valid": 3,
+    "at_mixed_kem_sign": 2,
+    "at_mixed_dsa_kex": 2,
+    "at_mixed_explicit_disables": 2,
+    "at_mixed_cnsa2_wrong_cat": 2,
+    "cnsa2_cat5_strict": 20,
+    "kex_already_migrated_hndl": 12,
+    "symmetric_safe_cbom": 8,
+    "general_math_concise": 45
+  },
+  "by_system_prompt": {
+    "default_fixed": 231,
+    "none": 103
+  },
+  "max_8gram_jaccard": {
+    "dev_48": 0.1818,
+    "test_160": 0.119,
+    "general_100": 0.15
+  },
+  "max_embedding_cosine": {
+    "dev_48": 0.8483,
+    "test_160": 0.8498,
+    "general_100": 0.7522
+  },
+  "thresholds": {
+    "jaccard": 0.35,
+    "config_containment": 0.6,
+    "cosine": 0.85
+  },
+  "sha256": "9efdd83bcc7d8d231d53e141b4e6be4240dadf2bd9e6ff4555231f8d9982a4fa"
+}

@@ -1,0 +1,82 @@
+{
+  "n_prompts": 334,
+  "n_rollouts": 2004,
+  "rollout_pass_histogram": {
+    "0": 62,
+    "1": 20,
+    "2": 17,
+    "3": 14,
+    "4": 18,
+    "5": 33,
+    "6": 170
+  },
+  "rollout_pass_rate_by_axis": {
+    "adversarial_triage": 0.6026,
+    "cbom_audit": 0.2792,
+    "decision_audit": 0.4714,
+    "general_math_concise": 0.863,
+    "migration_code": 0.9064
+  },
+  "n_zero_pass_prompts": 62,
+  "n_synth_succeeded": 30,
+  "n_pairs": 227,
+  "pair_source_counts": {
+    "verified_chosen_on_policy_rejected": 58,
+    "pure_on_policy": 169
+  },
+  "pairs_by_axis": {
+    "decision_audit": 47,
+    "adversarial_triage": 55,
+    "migration_code": 47,
+    "cbom_audit": 50,
+    "general_math_concise": 28
+  },
+  "pairs_by_subtype": {
+    "unversioned_insufficient_evidence": 30,
+    "at_param_not_in_go_stdlib": 20,
+    "go_tls_config_and_helper": 7,
+    "at_symmetric_not_shor_broken": 8,
+    "openssl_c_evp": 7,
+    "cnsa2_cat5_strict": 31,
+    "openssl35_minus_override": 14,
+    "general_math_concise": 28,
+    "at_mixed_go125_curveid_valid": 6,
+    "kex_already_migrated_hndl": 19,
+    "go_mlkem_strict_compile": 31,
+    "at_curve_preferences_order_ignored": 15,
+    "at_mixed_kem_sign": 1,
+    "openssl_tls_groups_colon": 1,
+    "at_mixed_explicit_disables": 1,
+    "openssh_kex_allowlist": 1,
+    "at_mixed_cnsa2_wrong_cat": 3,
+    "version_default_contrast": 3,
+    "at_mixed_dsa_kex": 1
+  },
+  "top_rejected_reasons": {
+    "rubric_fail": 151,
+    "static_fail:go_unused_imports:errors": 21,
+    "static_fail:ok": 15,
+    "truncated_or_missing_final_answer_line": 14,
+    "wrong_math_answer:45": 3,
+    "static_fail:go_prose_inside_code_fence": 3,
+    "wrong_math_answer:443": 2,
+    "exec_fail:# pqcexec\n./snippet.go:14:14: assignment mismatch: 1 variable but dk.Decapsulate returns 2 values": 2,
+    "too_verbose_for_256tok:761c": 1,
+    "wrong_math_answer:3": 1,
+    "wrong_math_answer:8": 1,
+    "json_format:braces": 1,
+    "exec_fail:SSL_CTX_set1_groups_list rejected 'X25519MLKEM768:P-256:X2519'": 1,
+    "too_verbose_for_256tok:691c": 1,
+    "exec_fail:# pqcexec\n./snippet.go:19:9: undefined: bytes": 1,
+    "wrong_math_answer:882": 1,
+    "too_verbose_for_256tok:755c": 1,
+    "exec_fail:unknown_ssh_kex:['sntrup721x25519-sha512']": 1,
+    "static_fail:rubric": 1,
+    "wrong_math_answer:1": 1
+  },
+  "pqc_in_length_band_0.5_2.0": 196,
+  "pqc_total_pairs": 199,
+  "mean_length_ratio_all": 0.9906,
+  "elapsed_secs": 83.1,
+  "sha256": "b1f32b1da4cdb6f9ce90614d5910bb0ed786dfd817b310f135070dc08ef86940"
+}

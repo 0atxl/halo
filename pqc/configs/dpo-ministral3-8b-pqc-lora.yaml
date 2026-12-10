@@ -1,0 +1,58 @@
+# Stage 2 LoRA DPO — Post-SFT Ep2 (/tmp/sft_ep2_merged) on Verified On-Policy PQC + Concise Math Pairs (1x H200)
+# Reference is implicit (base /tmp/sft_ep2_merged with LoRA adapters disabled).
+# Text-only target regex keeps Pixtral vision tower, projector, embeddings, and lm_head untouched.
+
+# --- Model ---
+model_name_or_path: /tmp/sft_ep2_merged
+use_liger_kernel: false
+
+# --- Dataset ---
+dataset:
+  - /outputs/datasets/dpo_train_v1.jsonl
+test_size: 0.04
+
+# --- DPO Objective (sigmoid + light SFT anchor) ---
+beta: 0.1
+loss_type:
+  - sigmoid
+  - sft
+loss_weights:
+  - 1.0
+  - 0.2
+
+# --- LoRA ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 8          # effective batch 16
+num_train_epochs: 2.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 5
+weight_decay: 0.01
+seed: 42
+
+# --- Sequence Length ---
+max_length: 4096
+
+# --- Output & Checkpointing ---
+output_dir: /outputs/runs/dpo_v1_lora_2ep
+eval_strategy: epoch
+save_strategy: epoch
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 2
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 4

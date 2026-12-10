@@ -1,0 +1,293 @@
+{
+  "eval_data": "/outputs/code/pqc/data/dev_48.jsonl",
+  "general_data": null,
+  "seeds": [
+    42
+  ],
+  "temperature": 0.2,
+  "top_p": 0.95,
+  "system_prompt_mode": "none",
+  "models": {
+    "/tmp/dpo_v1_merged_ep1": {
+      "pqc": {
+        "n_items": 48,
+        "n_scenario_families": 48,
+        "score_mean": 0.9487,
+        "score_seed_std": 0.0,
+        "score_family_boot_ci95": [
+          0.9106,
+          0.9817
+        ],
+        "pass_rate_mean": 0.8333,
+        "pass_rate_seed_std": 0.0,
+        "pass_rate_family_boot_ci95": [
+          0.7292,
+          0.9375
+        ],
+        "format_compliance_mean": 1.0,
+        "format_compliance_seed_std": 0.0,
+        "n_seeds": 1,
+        "by_axis": {
+          "adversarial_triage": {
+            "n_items": 12,
+            "n_scenario_families": 12,
+            "score_mean": 0.9208,
+            "score_seed_std": 0.0,
+            "score_family_boot_ci95": [
+              0.8,
+              1.0
+            ],
+            "pass_rate_mean": 0.8333,
+            "pass_rate_seed_std": 0.0,
+            "pass_rate_family_boot_ci95": [
+              0.5833,
+              1.0
+            ],
+            "format_compliance_mean": 1.0,
+            "format_compliance_seed_std": 0.0
+          },
+          "cbom_audit": {
+            "n_items": 12,
+            "n_scenario_families": 12,
+            "score_mean": 0.933,
+            "score_seed_std": 0.0,
+            "score_family_boot_ci95": [
+              0.8548,
+              1.0
+            ],
+            "pass_rate_mean": 0.75,
+            "pass_rate_seed_std": 0.0,
+            "pass_rate_family_boot_ci95": [
+              0.5,
+              1.0
+            ],
+            "format_compliance_mean": 1.0,
+            "format_compliance_seed_std": 0.0
+          },
+          "decision_audit": {
+            "n_items": 12,
+            "n_scenario_families": 12,
+            "score_mean": 0.9708,
+            "score_seed_std": 0.0,
+            "score_family_boot_ci95": [
+              0.9125,
+              1.0
+            ],
+            "pass_rate_mean": 0.9167,
+            "pass_rate_seed_std": 0.0,
+            "pass_rate_family_boot_ci95": [
+              0.75,
+              1.0
+            ],
+            "format_compliance_mean": 1.0,
+            "format_compliance_seed_std": 0.0
+          },
+          "migration_code": {
+            "n_items": 12,
+            "n_scenario_families": 12,
+            "score_mean": 0.9701,
+            "score_seed_std": 0.0,
+            "score_family_boot_ci95": [
+              0.9264,
+              1.0
+            ],
+            "pass_rate_mean": 0.8333,
+            "pass_rate_seed_std": 0.0,
+            "pass_rate_family_boot_ci95": [
+              0.5833,
+              1.0
+            ],
+            "format_compliance_mean": 1.0,
+            "format_compliance_seed_std": 0.0
+          }
+        },
+        "by_split_tag": {
+          "fresh_28": {
+            "n_items": 28,
+            "n_scenario_families": 28,
+            "score_mean": 0.9712,
+            "score_seed_std": 0.0,
+            "score_family_boot_ci95": [
+              0.9364,
+              1.0
+            ],
+            "pass_rate_mean": 0.8929,
+            "pass_rate_seed_std": 0.0,
+            "pass_rate_family_boot_ci95": [
+              0.75,
+              1.0
+            ],
+            "format_compliance_mean": 1.0,
+            "format_compliance_seed_std": 0.0
+          },
+          "regression_20": {
+            "n_items": 20,
+            "n_scenario_families": 20,
+            "score_mean": 0.9172,
+            "score_seed_std": 0.0,
+            "score_family_boot_ci95": [
+              0.8389,
+              0.981
+            ],
+            "pass_rate_mean": 0.75,
+            "pass_rate_seed_std": 0.0,
+            "pass_rate_family_boot_ci95": [
+              0.55,
+              0.9
+            ],
+            "format_compliance_mean": 1.0,
+            "format_compliance_seed_std": 0.0
+          }
+        }
+      }
+    },
+    "/tmp/dpo_v1_merged_ep2": {
+      "pqc": {
+        "n_items": 48,
+        "n_scenario_families": 48,
+        "score_mean": 0.8611,
+        "score_seed_std": 0.0,
+        "score_family_boot_ci95": [
+          0.783,
+          0.9348
+        ],
+        "pass_rate_mean": 0.7292,
+        "pass_rate_seed_std": 0.0,
+        "pass_rate_family_boot_ci95": [
+          0.6042,
+          0.8542
+        ],
+        "format_compliance_mean": 1.0,
+        "format_compliance_seed_std": 0.0,
+        "n_seeds": 1,
+        "by_axis": {
+          "adversarial_triage": {
+            "n_items": 12,
+            "n_scenario_families": 12,
+            "score_mean": 0.7208,
+            "score_seed_std": 0.0,
+            "score_family_boot_ci95": [
+              0.5,
+              0.9417
+            ],
+            "pass_rate_mean": 0.6667,
+            "pass_rate_seed_std": 0.0,
+            "pass_rate_family_boot_ci95": [
+              0.4167,
+              0.9167
+            ],
+            "format_compliance_mean": 1.0,
+            "format_compliance_seed_std": 0.0
+          },
+          "cbom_audit": {
+            "n_items": 12,
+            "n_scenario_families": 12,
+            "score_mean": 0.845,
+            "score_seed_std": 0.0,
+            "score_family_boot_ci95": [
+              0.6987,
+              0.9683
+            ],
+            "pass_rate_mean": 0.6667,
+            "pass_rate_seed_std": 0.0,
+            "pass_rate_family_boot_ci95": [
+              0.4167,
+              0.9167
+            ],
+            "format_compliance_mean": 1.0,
+            "format_compliance_seed_std": 0.0
+          },
+          "decision_audit": {
+            "n_items": 12,
+            "n_scenario_families": 12,
+            "score_mean": 0.9083,
+            "score_seed_std": 0.0,
+            "score_family_boot_ci95": [
+              0.8125,
+              1.0
+            ],
+            "pass_rate_mean": 0.75,
+            "pass_rate_seed_std": 0.0,
+            "pass_rate_family_boot_ci95": [
+              0.5,
+              1.0
+            ],
+            "format_compliance_mean": 1.0,
+            "format_compliance_seed_std": 0.0
+          },
+          "migration_code": {
+            "n_items": 12,
+            "n_scenario_families": 12,
+            "score_mean": 0.9701,
+            "score_seed_std": 0.0,
+            "score_family_boot_ci95": [
+              0.9264,
+              1.0
+            ],
+            "pass_rate_mean": 0.8333,
+            "pass_rate_seed_std": 0.0,
+            "pass_rate_family_boot_ci95": [
+              0.5833,
+              1.0
+            ],
+            "format_compliance_mean": 1.0,
+            "format_compliance_seed_std": 0.0
+          }
+        },
+        "by_split_tag": {
+          "fresh_28": {
+            "n_items": 28,
+            "n_scenario_families": 28,
+            "score_mean": 0.8713,
+            "score_seed_std": 0.0,
+            "score_family_boot_ci95": [
+              0.7578,
+              0.9608
+            ],
+            "pass_rate_mean": 0.75,
+            "pass_rate_seed_std": 0.0,
+            "pass_rate_family_boot_ci95": [
+              0.5714,
+              0.8929
+            ],
+            "format_compliance_mean": 1.0,
+            "format_compliance_seed_std": 0.0
+          },
+          "regression_20": {
+            "n_items": 20,
+            "n_scenario_families": 20,
+            "score_mean": 0.8468,
+            "score_seed_std": 0.0,
+            "score_family_boot_ci95": [
+              0.7154,
+              0.956
+            ],
+            "pass_rate_mean": 0.7,
+            "pass_rate_seed_std": 0.0,
+            "pass_rate_family_boot_ci95": [
+              0.5,
+              0.9
+            ],
+            "format_compliance_mean": 1.0,
+            "format_compliance_seed_std": 0.0
+          }
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "/tmp/dpo_v1_merged_ep2 vs /tmp/dpo_v1_merged_ep1": {
+      "n_paired_families": 48,
+      "delta_score": -0.0876,
+      "delta_score_ci95": [
+        -0.1606,
+        -0.022
+      ],
+      "delta_pass_rate": -0.1042,
+      "delta_pass_rate_ci95": [
+        -0.2083,
+        0.0
+      ]
+    }
+  }
+}

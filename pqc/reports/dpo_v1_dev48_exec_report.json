@@ -1,0 +1,279 @@
+{
+  "eval_data": "pqc/data/dev_48.jsonl",
+  "n_mc_items": 12,
+  "models": {
+    "sft_ep2": {
+      "preds_path": "pqc/.cache/dpo_v1_eval_default/preds_pqc_tmp_sft_ep2_merged.jsonl",
+      "n_items": 12,
+      "n_seeds": 3,
+      "exec_pass_rate_mean": 0.7222,
+      "exec_pass_rate_seed_std": 0.0962,
+      "per_seed": {
+        "42": {
+          "n": 12,
+          "static_pass": 9,
+          "exec_pass": 8,
+          "exec_pass_rate": 0.6667
+        },
+        "43": {
+          "n": 12,
+          "static_pass": 10,
+          "exec_pass": 8,
+          "exec_pass_rate": 0.6667
+        },
+        "44": {
+          "n": 12,
+          "static_pass": 12,
+          "exec_pass": 10,
+          "exec_pass_rate": 0.8333
+        }
+      },
+      "confusion_all_seeds": {
+        "sp_ep": 26,
+        "sp_ef": 5,
+        "sf_ep": 0,
+        "sf_ef": 5
+      },
+      "failures_by_item": {
+        "dev_mc_02": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:6:1: syntax error: non-declaration statement outside function body"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:6:1: syntax error: non-declaration statement outside function body"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:6:1: syntax error: non-declaration statement outside function body"
+          }
+        ],
+        "dev_mc_06": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:16:11: dk.PublicKey undefined (type *\"crypto/mlkem\".DecapsulationKey1024 has no field or method PublicKey)"
+          }
+        ],
+        "dev_mc_07": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"errors\" imported and not used"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"errors\" imported and not used"
+          }
+        ],
+        "dev_mc_08": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"fmt\" imported and not used\n./snippet.go:17:2: declared and not used: conf"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"fmt\" imported and not used\n./snippet.go:15:2: declared and not used: conf"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:14:2: declared and not used: tlsConfig"
+          }
+        ],
+        "dev_mc_05": [
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "SSL_CTX_set1_groups_list rejected 'X25519MLKEM768, X25519, P-256'"
+          }
+        ]
+      }
+    },
+    "dpo_ep1": {
+      "preds_path": "pqc/.cache/dpo_v1_eval_default/preds_pqc_tmp_dpo_v1_merged_ep1.jsonl",
+      "n_items": 12,
+      "n_seeds": 3,
+      "exec_pass_rate_mean": 0.7778,
+      "exec_pass_rate_seed_std": 0.0481,
+      "per_seed": {
+        "42": {
+          "n": 12,
+          "static_pass": 9,
+          "exec_pass": 9,
+          "exec_pass_rate": 0.75
+        },
+        "43": {
+          "n": 12,
+          "static_pass": 11,
+          "exec_pass": 9,
+          "exec_pass_rate": 0.75
+        },
+        "44": {
+          "n": 12,
+          "static_pass": 10,
+          "exec_pass": 10,
+          "exec_pass_rate": 0.8333
+        }
+      },
+      "confusion_all_seeds": {
+        "sp_ep": 26,
+        "sp_ef": 4,
+        "sf_ep": 2,
+        "sf_ef": 4
+      },
+      "failures_by_item": {
+        "dev_mc_01": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:35:34: undefined: mlkem.Equal"
+          }
+        ],
+        "dev_mc_06": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:22:11: dk.PublicKey undefined (type *\"crypto/mlkem\".DecapsulationKey1024 has no field or method PublicKey)"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:29:5: invalid operation: sharedKey != decapsulatedKey (slice can only be compared to nil)"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:33:5: invalid operation: sharedKey != decapsulatedKey (slice can only be compared to nil)"
+          }
+        ],
+        "dev_mc_08": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"fmt\" imported and not used\n./snippet.go:15:2: declared and not used: conf"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"fmt\" imported and not used\n./snippet.go:15:2: declared and not used: conf"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"fmt\" imported and not used\n./snippet.go:15:2: declared and not used: conf"
+          }
+        ],
+        "dev_mc_02": [
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:15:2: declared and not used: cfg"
+          }
+        ]
+      }
+    },
+    "dpo_ep2": {
+      "preds_path": "pqc/.cache/dpo_v1_eval_default/preds_pqc_tmp_dpo_v1_merged_ep2.jsonl",
+      "n_items": 12,
+      "n_seeds": 3,
+      "exec_pass_rate_mean": 0.8333,
+      "exec_pass_rate_seed_std": 0.0833,
+      "per_seed": {
+        "42": {
+          "n": 12,
+          "static_pass": 10,
+          "exec_pass": 11,
+          "exec_pass_rate": 0.9167
+        },
+        "43": {
+          "n": 12,
+          "static_pass": 11,
+          "exec_pass": 10,
+          "exec_pass_rate": 0.8333
+        },
+        "44": {
+          "n": 12,
+          "static_pass": 10,
+          "exec_pass": 9,
+          "exec_pass_rate": 0.75
+        }
+      },
+      "confusion_all_seeds": {
+        "sp_ep": 29,
+        "sp_ef": 2,
+        "sf_ep": 1,
+        "sf_ef": 4
+      },
+      "failures_by_item": {
+        "dev_mc_08": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"fmt\" imported and not used\n./snippet.go:15:2: declared and not used: conf"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"fmt\" imported and not used\n./snippet.go:15:2: declared and not used: conf"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"fmt\" imported and not used\n./snippet.go:15:2: declared and not used: conf"
+          }
+        ],
+        "dev_mc_02": [
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:15:2: declared and not used: cfg"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:14:2: declared and not used: cfg"
+          }
+        ],
+        "dev_mc_06": [
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:22:11: dk.EncapsulationKey1024 undefined (type *\"crypto/mlkem\".DecapsulationKey1024 has no field or method EncapsulationKey1024)\n./snippet.go:25:27: dk2.Decapsulate1024 undefined (type *\"crypto/mlkem\".DecapsulationKey"
+          }
+        ]
+      }
+    }
+  }
+}
