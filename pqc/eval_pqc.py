@@ -52,6 +52,7 @@ HALLUCINATED_IDENTIFIERS: list[str] = [
     r"\bHybridPQConfig\b",
     r"\bscalar-ml-dsa@openssh\.com\b",
     r"\bscalar-ml-kem@openssh\.com\b",
+    r"\bmlkem\.Err[A-Za-z0-9_]+\b",
 ]
 
 

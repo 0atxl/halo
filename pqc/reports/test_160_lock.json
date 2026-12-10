@@ -1,0 +1,30 @@
+{
+  "file": "pqc/data/test_160.jsonl",
+  "sha256": "59d9fece7ca00b8b161b004c284b3e08db276dd48a33da0bf2c1a8d001dcc04d",
+  "locked_at_utc": "2026-12-10T10:00:11.174091+00:00",
+  "total_items": 160,
+  "axis_counts": {
+    "decision_audit": 40,
+    "cbom_audit": 40,
+    "migration_code": 40,
+    "adversarial_triage": 40
+  },
+  "split_counts": {
+    "test_core": 136,
+    "transfer_unseen_format": 12,
+    "familiar_counterpart": 12
+  },
+  "dev_48_scenario_family_overlap": 0,
+  "gold_static_pass": "160/160 (1.000)",
+  "gold_local_exec_pass": "40/40",
+  "transfer_slice": {
+    "count": 12,
+    "formats": [
+      "haproxy (4)",
+      "envoy (4)",
+      "java_bouncycastle (4)"
+    ],
+    "paired_familiar_count": 12
+  },
+  "note": "Locked BEFORE SFT generation/training. Do not evaluate candidate models on test_160.jsonl during development."
+}

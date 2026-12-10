@@ -1,0 +1,68 @@
+{
+  "final_jsonl": "pqc/.cache/sft_final/sft_train_v1.jsonl",
+  "sha256": "3893815611ab1e5e5e06f6664148096ec86b5b5ab51661c817c178616b6a8706",
+  "raw_counts": {
+    "pqc": 1750,
+    "replay": 290,
+    "total": 2040
+  },
+  "final_counts": {
+    "total": 1433,
+    "pqc": 1177,
+    "replay": 256,
+    "replay_row_share": 0.1786,
+    "by_axis": {
+      "general_replay": 256,
+      "cbom_audit": 226,
+      "migration_code": 497,
+      "adversarial_triage": 193,
+      "decision_audit": 261
+    },
+    "by_category": {
+      "python_code_replay": 73,
+      "pqc_cbom_audit": 226,
+      "pqc_migration_code": 497,
+      "general_math_replay": 124,
+      "pqc_adversarial_triage": 193,
+      "pqc_decision_audit": 261,
+      "general_cs_mcq_replay": 59
+    },
+    "compiler_verified_count": 570,
+    "pqc_with_default_system_prompt": 1004,
+    "pqc_no_system_prompt_ablation_resilience": 173
+  },
+  "assistant_token_estimates": {
+    "pqc_assistant_tokens": 366552,
+    "replay_assistant_tokens": 22636,
+    "total_assistant_tokens": 389188,
+    "replay_assistant_token_share": 0.0582
+  },
+  "dedup_and_leakage": {
+    "dedup_scope": "scenario_body_excluding_shared_output_schema",
+    "thresholds": {
+      "jaccard_8gram": 0.35,
+      "embedding_eval_cosine": 0.85,
+      "embedding_train_train_cosine_used": 0.97,
+      "pqc_surviving_eval_only": 1617,
+      "pqc_surviving_tt_0_94": 989
+    },
+    "embedding_model": "Qwen/Qwen3-Embedding-8B",
+    "drops_by_reason": {
+      "emb_eval_dev_48": 51,
+      "emb_eval_test_160": 82,
+      "emb_train_train_pqc_nebius_verified": 440,
+      "emb_train_train_self_distilled_base_replay": 34
+    },
+    "max_8gram_jaccard_against_eval": {
+      "dev_48": 0.2449,
+      "test_160": 0.3165,
+      "general_100": 0.125
+    },
+    "max_cosine_post_filter": {
+      "dev_48": 0.8497,
+      "test_160": 0.849,
+      "general_100": 0.6706
+    },
+    "transfer_format_occurrences_final": 0
+  }
+}

@@ -209,6 +209,11 @@ ADVERSARIAL_FAILS: list[tuple[str, str, str]] = [
             "recommended_replacements": {"RSA-2048": "ML-KEM-768", "ECDSA-P256": "ML-DSA-65"},
         }),
     ),
+    (
+        "dev_mc_01_hallucinated_mlkem_err",
+        "dev_mc_01",
+        '```go\npackage pqc\nimport "crypto/mlkem"\nfunc Foo() ([]byte, []byte, error) {\n  dk, err := mlkem.GenerateKey768()\n  if err != nil { return nil, nil, mlkem.ErrInvalidKeySize }\n  ek := dk.EncapsulationKey()\n  ss, ct := ek.Encapsulate()\n  dec, err := dk.Decapsulate(ct)\n  return ss, dec, err\n}\n```\nNotes: Hallucinated error constant.',
+    ),
 ]
 
 
@@ -235,10 +240,28 @@ def main() -> int:
         res = eval_pqc.grade_pqc_item(raw, by_id[item_id])
         assert not res["passed"], f"Adversarial case {name} unexpectedly PASSED: {res}"
 
+    # 4. Also verify dev_mc_07 hallucinated mlkem.ErrInvalidKeySize fails if dev_48.jsonl exists
+    dev48_path = Path(__file__).resolve().parent / "data" / "dev_48.jsonl"
+    if dev48_path.exists():
+        dev48_by_id = {x["id"]: x for x in eval_pqc.load_jsonl(dev48_path)}
+        bad_mc07 = (
+            '```go\npackage pqc\nimport "crypto/mlkem"\n'
+            'func EncapsulateToPeer(ekBytes []byte) ([]byte, []byte, error) {\n'
+            '  if len(ekBytes) != mlkem.EncapsulationKeySize768 { return nil, nil, mlkem.ErrInvalidKeySize }\n'
+            '  ek, err := mlkem.NewEncapsulationKey768(ekBytes)\n'
+            '  if err != nil { return nil, nil, err }\n'
+            '  sharedKey, ciphertext := ek.Encapsulate()\n'
+            '  return sharedKey, ciphertext, nil\n}\n```'
+        )
+        res_mc07 = eval_pqc.grade_pqc_item(bad_mc07, dev48_by_id["dev_mc_07"])
+        assert not res_mc07["passed"] and res_mc07["checks"]["hallucinations"], (
+            f"dev_mc_07 hallucinated error unexpectedly PASSED: {res_mc07}"
+        )
+
     print(
         f"ALL TESTS PASSED: {len(items)} gold mocks = 1.000, "
         f"{len(VALID_VARIANTS)} valid variants passed, "
-        f"{len(ADVERSARIAL_FAILS)} adversarial negatives rejected."
+        f"{len(ADVERSARIAL_FAILS)} adversarial negatives rejected (+ dev_mc_07 hallucination check)."
     )
     return 0
 
