@@ -1,0 +1,42 @@
+{
+  "adapter_key_audit": {
+    "total_adapter_keys": 476,
+    "forbidden_key_hits": 0,
+    "outside_lm_layers_hits": 0,
+    "sample_keys": [
+      "base_model.model.model.language_model.layers.0.mlp.down_proj.lora_A.weight",
+      "base_model.model.model.language_model.layers.0.mlp.down_proj.lora_B.weight",
+      "base_model.model.model.language_model.layers.0.mlp.gate_proj.lora_A.weight",
+      "base_model.model.model.language_model.layers.0.mlp.gate_proj.lora_B.weight",
+      "base_model.model.model.language_model.layers.0.mlp.up_proj.lora_A.weight",
+      "base_model.model.model.language_model.layers.0.mlp.up_proj.lora_B.weight",
+      "base_model.model.model.language_model.layers.9.self_attn.q_proj.lora_A.weight",
+      "base_model.model.model.language_model.layers.9.self_attn.q_proj.lora_B.weight",
+      "base_model.model.model.language_model.layers.9.self_attn.v_proj.lora_A.weight",
+      "base_model.model.model.language_model.layers.9.self_attn.v_proj.lora_B.weight"
+    ]
+  },
+  "merged_class": "Mistral3ForConditionalGeneration",
+  "merged_has_vision_config": true,
+  "merged_has_tokenizer_json": true,
+  "logit_parity": {
+    "cosine_sim": 0.999931,
+    "max_abs_diff": 0.1875,
+    "top1_match": true,
+    "top5_adapter_ids": [
+      37082,
+      1784,
+      1075,
+      1080,
+      1785
+    ],
+    "top5_merged_ids": [
+      37082,
+      1784,
+      1075,
+      1080,
+      1785
+    ]
+  },
+  "generate_sanity_48tok": "Authentication: `rsa2048Cert` is quantum-vulnerable and requires migration to a hybrid PQC certificate (e.g., `X25519MLKEM768`) in `Certificates"
+}

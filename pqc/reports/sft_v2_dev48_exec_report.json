@@ -1,0 +1,839 @@
+{
+  "eval_data": "pqc/data/dev_48.jsonl",
+  "n_mc_items": 12,
+  "models": {
+    "base": {
+      "preds_path": "pqc/.cache/sft_v2_eval_default/preds_pqc_mistralai_Ministral-3-8B-Instruct-2512-BF16.jsonl",
+      "n_items": 12,
+      "n_seeds": 3,
+      "exec_pass_rate_mean": 0.0833,
+      "exec_pass_rate_seed_std": 0.0,
+      "per_seed": {
+        "42": {
+          "n": 12,
+          "static_pass": 2,
+          "exec_pass": 1,
+          "exec_pass_rate": 0.0833
+        },
+        "43": {
+          "n": 12,
+          "static_pass": 2,
+          "exec_pass": 1,
+          "exec_pass_rate": 0.0833
+        },
+        "44": {
+          "n": 12,
+          "static_pass": 2,
+          "exec_pass": 1,
+          "exec_pass_rate": 0.0833
+        }
+      },
+      "confusion_all_seeds": {
+        "sp_ep": 3,
+        "sp_ef": 3,
+        "sf_ep": 0,
+        "sf_ef": 30
+      },
+      "failures_by_item": {
+        "dev_mc_01": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:10:19: undefined: mlkem.NewDecapsulationKey\n./snippet.go:10:45: undefined: mlkem.MLKEM768\n./snippet.go:17:41: undefined: mlkem.Encapsulate"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:32:1: syntax error: non-declaration statement outside function body"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:10:23: undefined: mlkem.NewDecapsulationKey\n./snippet.go:10:49: undefined: mlkem.MLKEM768\n./snippet.go:17:41: undefined: mlkem.Encapsulate\n./snippet.go:17:59: undefined: mlkem.MLKEM768"
+          }
+        ],
+        "dev_mc_02": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used\n./snippet.go:9:6: undefined: tls.RegisterPostQuantumCurve\n./snippet.go:14:15: state.NegotiatedPostQuantumCurve undefined (type tls.ConnectionState has no field or method NegotiatedPost"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used\n./snippet.go:10:15: state.NegotiatedProtocolIsVersion undefined (type tls.ConnectionState has no field or method NegotiatedProtocolIsVersion)\n./snippet.go:15:2: declared and not used: "
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used\n./snippet.go:10:30: state.NegotiatedCurves undefined (type tls.ConnectionState has no field or method NegotiatedCurves)\n./snippet.go:19:2: declared and not used: cfg"
+          }
+        ],
+        "dev_mc_03": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "dev_mc_04": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp92qfsv0o/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmp92qfsv0o/test_pqc.c:18:5: error: implicit declaration of function \u2018EVP_PKEY_CTX_set_rsa_padding\u2019; did you mean \u2018EVP_PKEY_CTX_set_app_data\u2019? [-Wimplicit-function-de"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp599b0w4s/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmp599b0w4s/test_pqc.c:18:5: error: implicit declaration of function \u2018EVP_PKEY_CTX_set_rsa_padding\u2019; did you mean \u2018EVP_PKEY_CTX_set_app_data\u2019? [-Wimplicit-function-de"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp83hxovob/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmp83hxovob/test_pqc.c:18:5: error: implicit declaration of function \u2018EVP_PKEY_CTX_set_rsa_padding\u2019; did you mean \u2018EVP_PKEY_CTX_set_app_data\u2019? [-Wimplicit-function-de"
+          }
+        ],
+        "dev_mc_05": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          }
+        ],
+        "dev_mc_06": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:11:35: too many arguments in call to mlkem.GenerateKey1024\n\thave (io.Reader)\n\twant ()\n./snippet.go:24:38: dk.PublicKey undefined (type *\"crypto/mlkem\".DecapsulationKey1024 has no field or method PublicKey)"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:24:11: dk.PublicKey undefined (type *\"crypto/mlkem\".DecapsulationKey1024 has no field or method PublicKey)\n./snippet.go:25:41: undefined: mlkem.Encapsulate1024\n./snippet.go:30:52: reconstructedDK.Decapsulate1024 undef"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:40:1: syntax error: non-declaration statement outside function body"
+          }
+        ],
+        "dev_mc_08": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used"
+          }
+        ],
+        "dev_mc_09": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "dev_mc_10": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "dev_mc_11": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpk9nqu540/test_pqc.c: In function \u2018sign_with_ml_dsa_65\u2019:\n/tmp/tmpk9nqu540/test_pqc.c:21:50: error: \u2018EVP_PKEY_IDX_ML_DSA_65\u2019 undeclared (first use in this function); did you mean \u2018EVP_PKEY_ML_DSA_65\u2019?\n   21 |     c"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpwvoat5hf/test_pqc.c: In function \u2018sign_msg_ml_dsa_65\u2019:\n/tmp/tmpwvoat5hf/test_pqc.c:21:49: error: passing argument 3 of \u2018EVP_PKEY_CTX_new_from_pkey\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n  "
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpr4si_o76/test_pqc.c: In function \u2018sign_ml_dsa_65\u2019:\n/tmp/tmpr4si_o76/test_pqc.c:21:37: error: too few arguments to function \u2018EVP_PKEY_CTX_new\u2019; expected 2, have 0\n   21 |     if (!EVP_PKEY_CTX_new_from_pkey(EVP_PK"
+          }
+        ],
+        "dev_mc_12": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "unknown_ssh_kex:['mlkem512x25519-sha256', 'mlkem1024x25519-sha256', 'mlkem768x448-sha512', 'mlkem512x448-sha512', 'mlkem1024x448-sha512', 'sntrup761x448-sha512@openssh.com', 'sntrup409683x661-sha512@openssh.com']"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "unknown_ssh_kex:['mlkem512x25519-sha256', 'mlkem1024x25519-sha256', 'mlkem768x448-sha512', 'mlkem512x448-sha512', 'mlkem1024x448-sha512', 'sntrup761x448-sha512@openssh.com', 'sntrup409683x661-sha512@openssh.com']"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "unknown_ssh_kex:['mlkem512x25519-sha256', 'sntrup4096x65537@openssh.com']"
+          }
+        ]
+      }
+    },
+    "prompted_base": {
+      "preds_path": "pqc/.cache/sft_v2_eval_default/preds_pqc_prompted_base.jsonl",
+      "n_items": 12,
+      "n_seeds": 3,
+      "exec_pass_rate_mean": 0.0,
+      "exec_pass_rate_seed_std": 0.0,
+      "per_seed": {
+        "42": {
+          "n": 12,
+          "static_pass": 1,
+          "exec_pass": 0,
+          "exec_pass_rate": 0.0
+        },
+        "43": {
+          "n": 12,
+          "static_pass": 1,
+          "exec_pass": 0,
+          "exec_pass_rate": 0.0
+        },
+        "44": {
+          "n": 12,
+          "static_pass": 2,
+          "exec_pass": 0,
+          "exec_pass_rate": 0.0
+        }
+      },
+      "confusion_all_seeds": {
+        "sp_ep": 0,
+        "sp_ef": 4,
+        "sf_ep": 0,
+        "sf_ef": 32
+      },
+      "failures_by_item": {
+        "dev_mc_01": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"crypto/rand\" imported and not used"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"crypto/rand\" imported and not used"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"log\" imported and not used"
+          }
+        ],
+        "dev_mc_02": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used\n./snippet.go:14:2: declared and not used: cfg"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used\n./snippet.go:14:2: declared and not used: cfg"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used\n./snippet.go:14:2: declared and not used: cfg"
+          }
+        ],
+        "dev_mc_03": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "dev_mc_04": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpxikk_9nv/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpxikk_9nv/test_pqc.c:18:5: error: implicit declaration of function \u2018EVP_PKEY_CTX_set_rsa_padding\u2019; did you mean \u2018EVP_PKEY_CTX_set_app_data\u2019? [-Wimplicit-function-de"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpvprsjuj6/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpvprsjuj6/test_pqc.c:18:5: error: implicit declaration of function \u2018EVP_PKEY_CTX_set_rsa_padding\u2019; did you mean \u2018EVP_PKEY_CTX_set_app_data\u2019? [-Wimplicit-function-de"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp_i3p9gyt/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmp_i3p9gyt/test_pqc.c:18:6: error: implicit declaration of function \u2018EVP_PKEY_CTX_set_rsa_padding\u2019; did you mean \u2018EVP_PKEY_CTX_set_app_data\u2019? [-Wimplicit-function-de"
+          }
+        ],
+        "dev_mc_05": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "missing_Groups_directive"
+          }
+        ],
+        "dev_mc_06": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:18:9: assignment mismatch: 1 variable but mlkem.NewDecapsulationKey1024 returns 2 values"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:18:21: assignment mismatch: 1 variable but mlkem.NewDecapsulationKey1024 returns 2 values"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:18:21: assignment mismatch: 1 variable but mlkem.NewDecapsulationKey1024 returns 2 values"
+          }
+        ],
+        "dev_mc_07": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:9:26: undefined: mlkem.ErrInvalidKeySize"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:9:26: undefined: mlkem.ErrInvalidKeySize"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:9:26: undefined: mlkem.ErrInvalidKeySize"
+          }
+        ],
+        "dev_mc_08": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used\n./snippet.go:9:2: declared and not used: config"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used\n./snippet.go:9:2: declared and not used: config"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used\n./snippet.go:9:2: declared and not used: config"
+          }
+        ],
+        "dev_mc_09": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -genpkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "dev_mc_10": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "Invalid command 'slhdsa'; type \"help\" for a list."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "Invalid command 'slh-dsa'; type \"help\" for a list."
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": ""
+          }
+        ],
+        "dev_mc_11": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmp3xpspyx0/test_pqc.c: In function \u2018sign_ml_dsa_65\u2019:\n/tmp/tmp3xpspyx0/test_pqc.c:20:49: error: passing argument 3 of \u2018EVP_PKEY_CTX_new_from_pkey\u2019 from incompatible pointer type [-Wincompatible-pointer-types]\n   20 "
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpz0bl84t3/test_pqc.c: In function \u2018sign_ml_dsa_65\u2019:\n/tmp/tmpz0bl84t3/test_pqc.c:20:50: error: passing argument 3 of \u2018EVP_PKEY_CTX_new_from_pkey\u2019 makes pointer from integer without a cast [-Wint-conversion]\n   20 |"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "gcc_fail: /tmp/tmpz6du7xqn/test_pqc.c: In function \u2018sign_ml_dsa_65\u2019:\n/tmp/tmpz6du7xqn/test_pqc.c:21:37: error: too few arguments to function \u2018EVP_PKEY_CTX_new\u2019; expected 2, have 0\n   21 |     if (!EVP_PKEY_CTX_new_from_pkey(EVP_PK"
+          }
+        ],
+        "dev_mc_12": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "unknown_ssh_kex:['mlkem768x25519-sha512@openssh.com']"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "unknown_ssh_kex:['mlkem768x25519-sha512@liboqs', 'mlkem1024x448-sha512@liboqs']"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "unknown_ssh_kex:['mlkem768x25519-sha256@libssh.org', 'mlkem768x25519-sha256@openssh.com']"
+          }
+        ]
+      }
+    },
+    "ep1": {
+      "preds_path": "pqc/.cache/sft_v2_eval_default/preds_pqc_outputs_runs_sft_v2_lora_3ep_merged_ep1.jsonl",
+      "n_items": 12,
+      "n_seeds": 3,
+      "exec_pass_rate_mean": 0.8056,
+      "exec_pass_rate_seed_std": 0.1273,
+      "per_seed": {
+        "42": {
+          "n": 12,
+          "static_pass": 11,
+          "exec_pass": 8,
+          "exec_pass_rate": 0.6667
+        },
+        "43": {
+          "n": 12,
+          "static_pass": 11,
+          "exec_pass": 10,
+          "exec_pass_rate": 0.8333
+        },
+        "44": {
+          "n": 12,
+          "static_pass": 10,
+          "exec_pass": 11,
+          "exec_pass_rate": 0.9167
+        }
+      },
+      "confusion_all_seeds": {
+        "sp_ep": 27,
+        "sp_ef": 5,
+        "sf_ep": 2,
+        "sf_ef": 2
+      },
+      "failures_by_item": {
+        "dev_mc_02": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:11:2: declared and not used: cfg"
+          }
+        ],
+        "dev_mc_08": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:7:43: not enough arguments in call to tls.Dial\n\thave (string, *tls.Config)\n\twant (string, string, *tls.Config)"
+          }
+        ],
+        "dev_mc_09": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -outkey\npkeyutl: Use -help for summary."
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "Can't open \"ct.bin\" for reading, No such file or directory\n4027A1DE1F7F0000:error:80000002:system library:BIO_new_file:No such file or directory:crypto/bio/bss_file.c:73:calling fopen(ct.bin, rb)\n4027A1DE1F7F0000:error:10000080:BIO routines"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "pkeyutl: Unknown option: -outkey\npkeyutl: Use -help for summary."
+          }
+        ],
+        "dev_mc_11": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "gcc_fail: /tmp/tmpbn4jxt_v/test_pqc.c: In function \u2018main\u2019:\n/tmp/tmpbn4jxt_v/test_pqc.c:25:5: error: label \u2018err\u2019 used but not defined\n   25 |     goto err;\n      |     ^~~~"
+          }
+        ],
+        "dev_mc_06": [
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:14:9: cannot use dk.Bytes() (value of type []byte) as [64]byte value in assignment\n./snippet.go:20:9: too many return values\n\thave (*\"crypto/mlkem\".DecapsulationKey1024, error)\n\twant (*\"crypto/mlkem\".DecapsulationKey1"
+          }
+        ]
+      }
+    },
+    "ep2": {
+      "preds_path": "pqc/.cache/sft_v2_eval_default/preds_pqc_tmp_merged_ep2.jsonl",
+      "n_items": 12,
+      "n_seeds": 3,
+      "exec_pass_rate_mean": 0.7222,
+      "exec_pass_rate_seed_std": 0.0962,
+      "per_seed": {
+        "42": {
+          "n": 12,
+          "static_pass": 9,
+          "exec_pass": 8,
+          "exec_pass_rate": 0.6667
+        },
+        "43": {
+          "n": 12,
+          "static_pass": 10,
+          "exec_pass": 8,
+          "exec_pass_rate": 0.6667
+        },
+        "44": {
+          "n": 12,
+          "static_pass": 12,
+          "exec_pass": 10,
+          "exec_pass_rate": 0.8333
+        }
+      },
+      "confusion_all_seeds": {
+        "sp_ep": 26,
+        "sp_ef": 5,
+        "sf_ep": 0,
+        "sf_ef": 5
+      },
+      "failures_by_item": {
+        "dev_mc_02": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:6:1: syntax error: non-declaration statement outside function body"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:6:1: syntax error: non-declaration statement outside function body"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:6:1: syntax error: non-declaration statement outside function body"
+          }
+        ],
+        "dev_mc_06": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:16:11: dk.PublicKey undefined (type *\"crypto/mlkem\".DecapsulationKey1024 has no field or method PublicKey)"
+          }
+        ],
+        "dev_mc_07": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"errors\" imported and not used"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"errors\" imported and not used"
+          }
+        ],
+        "dev_mc_08": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"fmt\" imported and not used\n./snippet.go:17:2: declared and not used: conf"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"fmt\" imported and not used\n./snippet.go:15:2: declared and not used: conf"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:14:2: declared and not used: tlsConfig"
+          }
+        ],
+        "dev_mc_05": [
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "SSL_CTX_set1_groups_list rejected 'X25519MLKEM768, X25519, P-256'"
+          }
+        ]
+      }
+    },
+    "ep3": {
+      "preds_path": "pqc/.cache/sft_v2_eval_default/preds_pqc_tmp_merged_ep3.jsonl",
+      "n_items": 12,
+      "n_seeds": 3,
+      "exec_pass_rate_mean": 0.6944,
+      "exec_pass_rate_seed_std": 0.0481,
+      "per_seed": {
+        "42": {
+          "n": 12,
+          "static_pass": 11,
+          "exec_pass": 8,
+          "exec_pass_rate": 0.6667
+        },
+        "43": {
+          "n": 12,
+          "static_pass": 10,
+          "exec_pass": 8,
+          "exec_pass_rate": 0.6667
+        },
+        "44": {
+          "n": 12,
+          "static_pass": 11,
+          "exec_pass": 9,
+          "exec_pass_rate": 0.75
+        }
+      },
+      "confusion_all_seeds": {
+        "sp_ep": 25,
+        "sp_ef": 7,
+        "sf_ep": 0,
+        "sf_ef": 4
+      },
+      "failures_by_item": {
+        "dev_mc_02": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:14:2: declared and not used: cfg"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"fmt\" imported and not used\n./snippet.go:15:2: declared and not used: cfg"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"fmt\" imported and not used\n./snippet.go:15:2: declared and not used: cfg"
+          }
+        ],
+        "dev_mc_06": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:26:2: declared and not used: decapsulatedKey"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:30:5: invalid operation: sharedKey != decapsulatedKey (slice can only be compared to nil)"
+          }
+        ],
+        "dev_mc_08": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": false,
+            "exec_msg": "# pqcexec\n./snippet.go:5:2: \"net\" imported and not used"
+          },
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "# pqcexec\n./snippet.go:23:14: undefined: tls.Connect"
+          }
+        ],
+        "dev_mc_09": [
+          {
+            "seed": 42,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "Public Key operation error"
+          },
+          {
+            "seed": 43,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "pkeyutl: Unknown option: -ct\npkeyutl: Use -help for summary."
+          }
+        ],
+        "dev_mc_05": [
+          {
+            "seed": 44,
+            "exec_kind": "unknown",
+            "static_passed": true,
+            "exec_msg": "SSL_CTX_set1_groups_list rejected 'X25519MLKEM768, X25519, P-256'"
+          }
+        ]
+      }
+    }
+  }
+}

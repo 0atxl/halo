@@ -1,0 +1,54 @@
+# SFT — Ministral 3 8B LoRA on PQC Specialist + Self-Distilled Replay v2 (1x H200)
+# Text-only target regex keeps Pixtral vision tower, projector, embeddings, and lm_head untouched.
+# See agent-docs/models/ministral3.md and pqc/reports/dataset_audit_v2.json.
+
+# --- Model ---
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false
+
+# --- Dataset ---
+dataset:
+  - /outputs/datasets/sft_train_v2.jsonl
+conversation_field: messages
+test_size: 0.02
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.05
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 4          # 4 x 4 x 1 GPU = effective batch 16 (~86 steps/epoch)
+num_train_epochs: 3.0
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 10
+weight_decay: 0.01
+seed: 42
+
+# --- Sequence Length & Packing ---
+max_length: 4096
+packing: false
+
+# --- Output & Checkpointing ---
+output_dir: /outputs/runs/sft_v2_lora_3ep
+eval_strategy: epoch
+save_strategy: epoch
+save_total_limit: 4
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 5
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 4
+
+# --- Completion Masking ---
+train_on_completions_only: true
+assistant_message_template: "[/INST]"
