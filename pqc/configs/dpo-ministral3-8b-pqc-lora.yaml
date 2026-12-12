@@ -1,14 +1,15 @@
-# Stage 2 LoRA DPO — Post-SFT Ep2 (/tmp/sft_ep2_merged) on Verified On-Policy PQC + Concise Math Pairs (1x H200)
-# Reference is implicit (base /tmp/sft_ep2_merged with LoRA adapters disabled).
+# Epoch 1 (checkpoint-14) was selected on dev_48.jsonl and merged as Final.
+# Stage 2 LoRA DPO — Post-SFT Ep2 (/tmp/pqc_runs/sft_ep2_merged) on Verified On-Policy PQC + Concise Math Pairs (1x H200)
+# Reference is implicit (base /tmp/pqc_runs/sft_ep2_merged with LoRA adapters disabled).
 # Text-only target regex keeps Pixtral vision tower, projector, embeddings, and lm_head untouched.
 
 # --- Model ---
-model_name_or_path: /tmp/sft_ep2_merged
+model_name_or_path: /tmp/pqc_runs/sft_ep2_merged
 use_liger_kernel: false
 
 # --- Dataset ---
 dataset:
-  - /outputs/datasets/dpo_train_v1.jsonl
+  - 0atxl/pqc-ministral3-sft-dataset:dpo_v1@train
 test_size: 0.04
 
 # --- DPO Objective (sigmoid + light SFT anchor) ---
@@ -45,7 +46,7 @@ seed: 42
 max_length: 4096
 
 # --- Output & Checkpointing ---
-output_dir: /outputs/runs/dpo_v1_lora_2ep
+output_dir: /tmp/pqc_runs/dpo_v1_lora_2ep
 eval_strategy: epoch
 save_strategy: epoch
 save_total_limit: 3

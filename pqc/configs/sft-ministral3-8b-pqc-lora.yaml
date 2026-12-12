@@ -1,3 +1,4 @@
+# Epoch 2 (checkpoint-172) was selected on dev_48.jsonl and merged as Stage 1.
 # SFT — Ministral 3 8B LoRA on PQC Specialist + Self-Distilled Replay v2 (1x H200)
 # Text-only target regex keeps Pixtral vision tower, projector, embeddings, and lm_head untouched.
 # See agent-docs/models/ministral3.md and pqc/reports/dataset_audit_v2.json.
@@ -8,7 +9,7 @@ use_liger_kernel: false
 
 # --- Dataset ---
 dataset:
-  - /outputs/datasets/sft_train_v2.jsonl
+  - 0atxl/pqc-ministral3-sft-dataset:sft_v2@train
 conversation_field: messages
 test_size: 0.02
 
@@ -37,7 +38,7 @@ max_length: 4096
 packing: false
 
 # --- Output & Checkpointing ---
-output_dir: /outputs/runs/sft_v2_lora_3ep
+output_dir: /tmp/pqc_runs/sft_v2_lora_3ep
 eval_strategy: epoch
 save_strategy: epoch
 save_total_limit: 4

@@ -1,0 +1,425 @@
+{
+  "test_160_sha256": "59d9fece7ca00b8b161b004c284b3e08db276dd48a33da0bf2c1a8d001dcc04d",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "method": "Post-hoc exclusion of 11 migration gold answers matching a normalized SFT assistant or DPO chosen code block under audit_confirm_40.normalize_code_tokens. All seeds removed together. This sensitivity check does not establish independence of the remaining items.",
+  "excluded_ids": [
+    "test_mc_07",
+    "test_mc_09",
+    "test_mc_21",
+    "test_mc_22",
+    "test_mc_23",
+    "test_mc_24",
+    "test_mc_25",
+    "test_mc_26",
+    "test_mc_29",
+    "test_mc_30",
+    "test_mc_31"
+  ],
+  "verbatim_match": "test_mc_30 is a verbatim C snippet match with train_0609.",
+  "models": {
+    "base": {
+      "full_test_160": {
+        "n_items": 160,
+        "n_runs": 480,
+        "passed": 91,
+        "passed_per_seed": [
+          31,
+          30,
+          30
+        ],
+        "pass_rate": 0.1896,
+        "score_mean": 0.5853
+      },
+      "overall": {
+        "n_items": 149,
+        "n_runs": 447,
+        "passed": 85,
+        "passed_per_seed": [
+          29,
+          28,
+          28
+        ],
+        "pass_rate": 0.1902,
+        "score_mean": 0.5814
+      },
+      "by_axis": {
+        "adversarial_triage": {
+          "n_items": 40,
+          "n_runs": 120,
+          "passed": 29,
+          "passed_per_seed": [
+            9,
+            10,
+            10
+          ],
+          "pass_rate": 0.2417,
+          "score_mean": 0.5071
+        },
+        "cbom_audit": {
+          "n_items": 40,
+          "n_runs": 120,
+          "passed": 18,
+          "passed_per_seed": [
+            7,
+            5,
+            6
+          ],
+          "pass_rate": 0.15,
+          "score_mean": 0.5863
+        },
+        "decision_audit": {
+          "n_items": 40,
+          "n_runs": 120,
+          "passed": 12,
+          "passed_per_seed": [
+            4,
+            4,
+            4
+          ],
+          "pass_rate": 0.1,
+          "score_mean": 0.6146
+        },
+        "migration_code": {
+          "n_items": 29,
+          "n_runs": 87,
+          "passed": 26,
+          "passed_per_seed": [
+            9,
+            9,
+            8
+          ],
+          "pass_rate": 0.2989,
+          "score_mean": 0.6313
+        }
+      },
+      "migration_excluded_120": {
+        "n_items": 120,
+        "n_runs": 360,
+        "passed": 59,
+        "passed_per_seed": [
+          20,
+          19,
+          20
+        ],
+        "pass_rate": 0.1639,
+        "score_mean": 0.5693
+      },
+      "excluded_11": {
+        "n_items": 11,
+        "n_runs": 33,
+        "passed": 6,
+        "passed_per_seed": [
+          2,
+          2,
+          2
+        ],
+        "pass_rate": 0.1818,
+        "score_mean": 0.6383
+      }
+    },
+    "prompted_base": {
+      "full_test_160": {
+        "n_items": 160,
+        "n_runs": 480,
+        "passed": 265,
+        "passed_per_seed": [
+          88,
+          91,
+          86
+        ],
+        "pass_rate": 0.5521,
+        "score_mean": 0.8126
+      },
+      "overall": {
+        "n_items": 149,
+        "n_runs": 447,
+        "passed": 258,
+        "passed_per_seed": [
+          85,
+          89,
+          84
+        ],
+        "pass_rate": 0.5772,
+        "score_mean": 0.8188
+      },
+      "by_axis": {
+        "adversarial_triage": {
+          "n_items": 40,
+          "n_runs": 120,
+          "passed": 73,
+          "passed_per_seed": [
+            24,
+            23,
+            26
+          ],
+          "pass_rate": 0.6083,
+          "score_mean": 0.7954
+        },
+        "cbom_audit": {
+          "n_items": 40,
+          "n_runs": 120,
+          "passed": 58,
+          "passed_per_seed": [
+            19,
+            23,
+            16
+          ],
+          "pass_rate": 0.4833,
+          "score_mean": 0.8131
+        },
+        "decision_audit": {
+          "n_items": 40,
+          "n_runs": 120,
+          "passed": 87,
+          "passed_per_seed": [
+            28,
+            30,
+            29
+          ],
+          "pass_rate": 0.725,
+          "score_mean": 0.8871
+        },
+        "migration_code": {
+          "n_items": 29,
+          "n_runs": 87,
+          "passed": 40,
+          "passed_per_seed": [
+            14,
+            13,
+            13
+          ],
+          "pass_rate": 0.4598,
+          "score_mean": 0.7645
+        }
+      },
+      "migration_excluded_120": {
+        "n_items": 120,
+        "n_runs": 360,
+        "passed": 218,
+        "passed_per_seed": [
+          71,
+          76,
+          71
+        ],
+        "pass_rate": 0.6056,
+        "score_mean": 0.8319
+      },
+      "excluded_11": {
+        "n_items": 11,
+        "n_runs": 33,
+        "passed": 7,
+        "passed_per_seed": [
+          3,
+          2,
+          2
+        ],
+        "pass_rate": 0.2121,
+        "score_mean": 0.7289
+      }
+    },
+    "sft_ep2": {
+      "full_test_160": {
+        "n_items": 160,
+        "n_runs": 480,
+        "passed": 346,
+        "passed_per_seed": [
+          116,
+          116,
+          114
+        ],
+        "pass_rate": 0.7208,
+        "score_mean": 0.8757
+      },
+      "overall": {
+        "n_items": 149,
+        "n_runs": 447,
+        "passed": 319,
+        "passed_per_seed": [
+          107,
+          107,
+          105
+        ],
+        "pass_rate": 0.7136,
+        "score_mean": 0.8734
+      },
+      "by_axis": {
+        "adversarial_triage": {
+          "n_items": 40,
+          "n_runs": 120,
+          "passed": 86,
+          "passed_per_seed": [
+            29,
+            28,
+            29
+          ],
+          "pass_rate": 0.7167,
+          "score_mean": 0.8004
+        },
+        "cbom_audit": {
+          "n_items": 40,
+          "n_runs": 120,
+          "passed": 63,
+          "passed_per_seed": [
+            21,
+            22,
+            20
+          ],
+          "pass_rate": 0.525,
+          "score_mean": 0.8537
+        },
+        "decision_audit": {
+          "n_items": 40,
+          "n_runs": 120,
+          "passed": 103,
+          "passed_per_seed": [
+            34,
+            34,
+            35
+          ],
+          "pass_rate": 0.8583,
+          "score_mean": 0.9483
+        },
+        "migration_code": {
+          "n_items": 29,
+          "n_runs": 87,
+          "passed": 67,
+          "passed_per_seed": [
+            23,
+            23,
+            21
+          ],
+          "pass_rate": 0.7701,
+          "score_mean": 0.8978
+        }
+      },
+      "migration_excluded_120": {
+        "n_items": 120,
+        "n_runs": 360,
+        "passed": 252,
+        "passed_per_seed": [
+          84,
+          84,
+          84
+        ],
+        "pass_rate": 0.7,
+        "score_mean": 0.8675
+      },
+      "excluded_11": {
+        "n_items": 11,
+        "n_runs": 33,
+        "passed": 27,
+        "passed_per_seed": [
+          9,
+          9,
+          9
+        ],
+        "pass_rate": 0.8182,
+        "score_mean": 0.9068
+      }
+    },
+    "final_dpo_ep1": {
+      "full_test_160": {
+        "n_items": 160,
+        "n_runs": 480,
+        "passed": 349,
+        "passed_per_seed": [
+          115,
+          117,
+          117
+        ],
+        "pass_rate": 0.7271,
+        "score_mean": 0.8811
+      },
+      "overall": {
+        "n_items": 149,
+        "n_runs": 447,
+        "passed": 322,
+        "passed_per_seed": [
+          106,
+          108,
+          108
+        ],
+        "pass_rate": 0.7204,
+        "score_mean": 0.8792
+      },
+      "by_axis": {
+        "adversarial_triage": {
+          "n_items": 40,
+          "n_runs": 120,
+          "passed": 87,
+          "passed_per_seed": [
+            29,
+            29,
+            29
+          ],
+          "pass_rate": 0.725,
+          "score_mean": 0.7954
+        },
+        "cbom_audit": {
+          "n_items": 40,
+          "n_runs": 120,
+          "passed": 72,
+          "passed_per_seed": [
+            22,
+            26,
+            24
+          ],
+          "pass_rate": 0.6,
+          "score_mean": 0.8851
+        },
+        "decision_audit": {
+          "n_items": 40,
+          "n_runs": 120,
+          "passed": 93,
+          "passed_per_seed": [
+            31,
+            30,
+            32
+          ],
+          "pass_rate": 0.775,
+          "score_mean": 0.93
+        },
+        "migration_code": {
+          "n_items": 29,
+          "n_runs": 87,
+          "passed": 70,
+          "passed_per_seed": [
+            24,
+            23,
+            23
+          ],
+          "pass_rate": 0.8046,
+          "score_mean": 0.9168
+        }
+      },
+      "migration_excluded_120": {
+        "n_items": 120,
+        "n_runs": 360,
+        "passed": 252,
+        "passed_per_seed": [
+          82,
+          85,
+          85
+        ],
+        "pass_rate": 0.7,
+        "score_mean": 0.8702
+      },
+      "excluded_11": {
+        "n_items": 11,
+        "n_runs": 33,
+        "passed": 27,
+        "passed_per_seed": [
+          9,
+          9,
+          9
+        ],
+        "pass_rate": 0.8182,
+        "score_mean": 0.9068
+      }
+    }
+  }
+}

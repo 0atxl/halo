@@ -1,0 +1,1995 @@
+{
+  "confirm_40_sha256": "a3ce53d7938fc829b3b51733fdf7bf90f6adaa156123d73ca2ff5acd86d6c6ee",
+  "paired_seeds": [
+    42,
+    43,
+    44
+  ],
+  "rules": {
+    "frozen_locked": "Original eval_pqc.grade_pqc_item, checked against every cached score and pass.",
+    "diagnostic_2rule": {
+      "cbom_ids": [
+        "confirm_cbom_01",
+        "confirm_cbom_02",
+        "confirm_cbom_03",
+        "confirm_cbom_04",
+        "confirm_cbom_07",
+        "confirm_cbom_08"
+      ],
+      "highest_hndl_priority_forbidden_substrings": [
+        "none_kex_migrated",
+        "low_no_public_key_kex"
+      ],
+      "confirm_da_04_expected_kex_status": [
+        "migrated_pure_pqc"
+      ]
+    },
+    "diagnostic_3rule": "Also remove kem_cannot_sign from confirm_at_05 expected_failure_reason."
+  },
+  "taxonomy_ambiguity_note": "Prompted Base accurately explained in prose that ML-KEM cannot directly encrypt bulk payloads on all three confirm_at_05 runs despite choosing kem_cannot_sign. The taxonomy lacks a precise bulk-encryption label. Both stricter views are post-hoc diagnostics.",
+  "triage_flip_pairs": {
+    "at_pair_01": [
+      "confirm_at_01",
+      "confirm_at_02"
+    ],
+    "at_pair_02": [
+      "confirm_at_03",
+      "confirm_at_04"
+    ],
+    "at_pair_03": [
+      "confirm_at_05",
+      "confirm_at_06"
+    ],
+    "at_pair_04": [
+      "confirm_at_07",
+      "confirm_at_08"
+    ],
+    "at_pair_05": [
+      "confirm_at_09",
+      "confirm_at_10"
+    ]
+  },
+  "bootstrap": {
+    "n_clusters": 35,
+    "n_boot": 10000,
+    "seed": 42,
+    "method": "Paired percentile 95% intervals as in analyze_test_160. Average all three seeds and both members of each flip pair within cluster. Resample 35 equally weighted sorted clusters with replacement. Overall rates weight items equally. Joint flips require both passes at one seed."
+  },
+  "views": {
+    "frozen_locked": {
+      "models": {
+        "base": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "overall": {
+            "n_items": 40,
+            "n_runs": 120,
+            "passed": 30,
+            "passed_per_seed": [
+              9,
+              12,
+              9
+            ],
+            "pass_rate": 0.25,
+            "score_mean": 0.6324
+          },
+          "by_axis": {
+            "adversarial_triage": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 5,
+              "passed_per_seed": [
+                2,
+                1,
+                2
+              ],
+              "pass_rate": 0.1667,
+              "score_mean": 0.4517
+            },
+            "cbom_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 2,
+              "passed_per_seed": [
+                0,
+                2,
+                0
+              ],
+              "pass_rate": 0.0667,
+              "score_mean": 0.6589
+            },
+            "decision_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 6,
+              "passed_per_seed": [
+                2,
+                2,
+                2
+              ],
+              "pass_rate": 0.2,
+              "score_mean": 0.5933
+            },
+            "migration_code": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 17,
+              "passed_per_seed": [
+                5,
+                7,
+                5
+              ],
+              "pass_rate": 0.5667,
+              "score_mean": 0.8257
+            }
+          },
+          "by_split_tag": {
+            "confirm_core": {
+              "n_items": 24,
+              "n_runs": 72,
+              "passed": 24,
+              "passed_per_seed": [
+                7,
+                10,
+                7
+              ],
+              "pass_rate": 0.3333,
+              "score_mean": 0.7246
+            },
+            "confirm_unseen_format": {
+              "n_items": 6,
+              "n_runs": 18,
+              "passed": 1,
+              "passed_per_seed": [
+                0,
+                1,
+                0
+              ],
+              "pass_rate": 0.0556,
+              "score_mean": 0.5649
+            },
+            "confirm_flip_pair": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 5,
+              "passed_per_seed": [
+                2,
+                1,
+                2
+              ],
+              "pass_rate": 0.1667,
+              "score_mean": 0.4517
+            }
+          },
+          "triage_flip_pairs": {
+            "n_pairs": 5,
+            "n_runs": 15,
+            "passed": 0,
+            "passed_per_seed": [
+              0,
+              0,
+              0
+            ],
+            "pass_rate": 0.0
+          },
+          "passes_lost_vs_frozen_by_item": {}
+        },
+        "prompted_base": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "overall": {
+            "n_items": 40,
+            "n_runs": 120,
+            "passed": 70,
+            "passed_per_seed": [
+              24,
+              23,
+              23
+            ],
+            "pass_rate": 0.5833,
+            "score_mean": 0.8577
+          },
+          "by_axis": {
+            "adversarial_triage": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 16,
+              "passed_per_seed": [
+                5,
+                6,
+                5
+              ],
+              "pass_rate": 0.5333,
+              "score_mean": 0.6967
+            },
+            "cbom_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 16,
+              "passed_per_seed": [
+                6,
+                5,
+                5
+              ],
+              "pass_rate": 0.5333,
+              "score_mean": 0.9283
+            },
+            "decision_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 18,
+              "passed_per_seed": [
+                6,
+                6,
+                6
+              ],
+              "pass_rate": 0.6,
+              "score_mean": 0.845
+            },
+            "migration_code": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 20,
+              "passed_per_seed": [
+                7,
+                6,
+                7
+              ],
+              "pass_rate": 0.6667,
+              "score_mean": 0.9607
+            }
+          },
+          "by_split_tag": {
+            "confirm_core": {
+              "n_items": 24,
+              "n_runs": 72,
+              "passed": 44,
+              "passed_per_seed": [
+                16,
+                14,
+                14
+              ],
+              "pass_rate": 0.6111,
+              "score_mean": 0.9076
+            },
+            "confirm_unseen_format": {
+              "n_items": 6,
+              "n_runs": 18,
+              "passed": 10,
+              "passed_per_seed": [
+                3,
+                3,
+                4
+              ],
+              "pass_rate": 0.5556,
+              "score_mean": 0.9264
+            },
+            "confirm_flip_pair": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 16,
+              "passed_per_seed": [
+                5,
+                6,
+                5
+              ],
+              "pass_rate": 0.5333,
+              "score_mean": 0.6967
+            }
+          },
+          "triage_flip_pairs": {
+            "n_pairs": 5,
+            "n_runs": 15,
+            "passed": 6,
+            "passed_per_seed": [
+              2,
+              2,
+              2
+            ],
+            "pass_rate": 0.4
+          },
+          "passes_lost_vs_frozen_by_item": {}
+        },
+        "sft_ep2": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "overall": {
+            "n_items": 40,
+            "n_runs": 120,
+            "passed": 85,
+            "passed_per_seed": [
+              29,
+              28,
+              28
+            ],
+            "pass_rate": 0.7083,
+            "score_mean": 0.8831
+          },
+          "by_axis": {
+            "adversarial_triage": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 20,
+              "passed_per_seed": [
+                7,
+                7,
+                6
+              ],
+              "pass_rate": 0.6667,
+              "score_mean": 0.7567
+            },
+            "cbom_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 17,
+              "passed_per_seed": [
+                6,
+                5,
+                6
+              ],
+              "pass_rate": 0.5667,
+              "score_mean": 0.8526
+            },
+            "decision_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 27,
+              "passed_per_seed": [
+                9,
+                9,
+                9
+              ],
+              "pass_rate": 0.9,
+              "score_mean": 0.965
+            },
+            "migration_code": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 21,
+              "passed_per_seed": [
+                7,
+                7,
+                7
+              ],
+              "pass_rate": 0.7,
+              "score_mean": 0.9581
+            }
+          },
+          "by_split_tag": {
+            "confirm_core": {
+              "n_items": 24,
+              "n_runs": 72,
+              "passed": 58,
+              "passed_per_seed": [
+                19,
+                19,
+                20
+              ],
+              "pass_rate": 0.8056,
+              "score_mean": 0.9604
+            },
+            "confirm_unseen_format": {
+              "n_items": 6,
+              "n_runs": 18,
+              "passed": 7,
+              "passed_per_seed": [
+                3,
+                2,
+                2
+              ],
+              "pass_rate": 0.3889,
+              "score_mean": 0.7847
+            },
+            "confirm_flip_pair": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 20,
+              "passed_per_seed": [
+                7,
+                7,
+                6
+              ],
+              "pass_rate": 0.6667,
+              "score_mean": 0.7567
+            }
+          },
+          "triage_flip_pairs": {
+            "n_pairs": 5,
+            "n_runs": 15,
+            "passed": 5,
+            "passed_per_seed": [
+              2,
+              2,
+              1
+            ],
+            "pass_rate": 0.3333
+          },
+          "passes_lost_vs_frozen_by_item": {}
+        },
+        "final_dpo_ep1": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "overall": {
+            "n_items": 40,
+            "n_runs": 120,
+            "passed": 94,
+            "passed_per_seed": [
+              31,
+              31,
+              32
+            ],
+            "pass_rate": 0.7833,
+            "score_mean": 0.891
+          },
+          "by_axis": {
+            "adversarial_triage": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 22,
+              "passed_per_seed": [
+                7,
+                7,
+                8
+              ],
+              "pass_rate": 0.7333,
+              "score_mean": 0.7767
+            },
+            "cbom_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 18,
+              "passed_per_seed": [
+                6,
+                6,
+                6
+              ],
+              "pass_rate": 0.6,
+              "score_mean": 0.8408
+            },
+            "decision_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 27,
+              "passed_per_seed": [
+                9,
+                9,
+                9
+              ],
+              "pass_rate": 0.9,
+              "score_mean": 0.965
+            },
+            "migration_code": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 27,
+              "passed_per_seed": [
+                9,
+                9,
+                9
+              ],
+              "pass_rate": 0.9,
+              "score_mean": 0.9817
+            }
+          },
+          "by_split_tag": {
+            "confirm_core": {
+              "n_items": 24,
+              "n_runs": 72,
+              "passed": 66,
+              "passed_per_seed": [
+                22,
+                22,
+                22
+              ],
+              "pass_rate": 0.9167,
+              "score_mean": 0.9778
+            },
+            "confirm_unseen_format": {
+              "n_items": 6,
+              "n_runs": 18,
+              "passed": 6,
+              "passed_per_seed": [
+                2,
+                2,
+                2
+              ],
+              "pass_rate": 0.3333,
+              "score_mean": 0.7347
+            },
+            "confirm_flip_pair": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 22,
+              "passed_per_seed": [
+                7,
+                7,
+                8
+              ],
+              "pass_rate": 0.7333,
+              "score_mean": 0.7767
+            }
+          },
+          "triage_flip_pairs": {
+            "n_pairs": 5,
+            "n_runs": 15,
+            "passed": 7,
+            "passed_per_seed": [
+              2,
+              2,
+              3
+            ],
+            "pass_rate": 0.4667
+          },
+          "passes_lost_vs_frozen_by_item": {}
+        },
+        "nosys_final_dpo_ep1": {
+          "seeds": [
+            42
+          ],
+          "overall": {
+            "n_items": 40,
+            "n_runs": 40,
+            "passed": 29,
+            "passed_per_seed": [
+              29
+            ],
+            "pass_rate": 0.725,
+            "score_mean": 0.868
+          },
+          "by_axis": {
+            "adversarial_triage": {
+              "n_items": 10,
+              "n_runs": 10,
+              "passed": 7,
+              "passed_per_seed": [
+                7
+              ],
+              "pass_rate": 0.7,
+              "score_mean": 0.7
+            },
+            "cbom_audit": {
+              "n_items": 10,
+              "n_runs": 10,
+              "passed": 6,
+              "passed_per_seed": [
+                6
+              ],
+              "pass_rate": 0.6,
+              "score_mean": 0.8483
+            },
+            "decision_audit": {
+              "n_items": 10,
+              "n_runs": 10,
+              "passed": 8,
+              "passed_per_seed": [
+                8
+              ],
+              "pass_rate": 0.8,
+              "score_mean": 0.95
+            },
+            "migration_code": {
+              "n_items": 10,
+              "n_runs": 10,
+              "passed": 8,
+              "passed_per_seed": [
+                8
+              ],
+              "pass_rate": 0.8,
+              "score_mean": 0.9738
+            }
+          },
+          "by_split_tag": {
+            "confirm_core": {
+              "n_items": 24,
+              "n_runs": 24,
+              "passed": 20,
+              "passed_per_seed": [
+                20
+              ],
+              "pass_rate": 0.8333,
+              "score_mean": 0.9683
+            },
+            "confirm_unseen_format": {
+              "n_items": 6,
+              "n_runs": 6,
+              "passed": 2,
+              "passed_per_seed": [
+                2
+              ],
+              "pass_rate": 0.3333,
+              "score_mean": 0.7472
+            },
+            "confirm_flip_pair": {
+              "n_items": 10,
+              "n_runs": 10,
+              "passed": 7,
+              "passed_per_seed": [
+                7
+              ],
+              "pass_rate": 0.7,
+              "score_mean": 0.7
+            }
+          },
+          "triage_flip_pairs": {
+            "n_pairs": 5,
+            "n_runs": 5,
+            "passed": 2,
+            "passed_per_seed": [
+              2
+            ],
+            "pass_rate": 0.4
+          },
+          "passes_lost_vs_frozen_by_item": {}
+        }
+      },
+      "paired_cluster_comparisons": {
+        "final_dpo_ep1 vs base": {
+          "n_clusters": 35,
+          "delta_score_cluster": 0.2491,
+          "delta_score_cluster_ci95": [
+            0.1534,
+            0.3469
+          ],
+          "delta_pass_rate_cluster": 0.5286,
+          "delta_pass_rate_cluster_ci95": [
+            0.3429,
+            0.7048
+          ]
+        },
+        "final_dpo_ep1 vs prompted_base": {
+          "n_clusters": 35,
+          "delta_score_cluster": 0.0267,
+          "delta_score_cluster_ci95": [
+            -0.0493,
+            0.0988
+          ],
+          "delta_pass_rate_cluster": 0.2,
+          "delta_pass_rate_cluster_ci95": [
+            -0.0048,
+            0.3952
+          ]
+        },
+        "final_dpo_ep1 vs sft_ep2": {
+          "n_clusters": 35,
+          "delta_score_cluster": 0.0062,
+          "delta_score_cluster_ci95": [
+            -0.0189,
+            0.0267
+          ],
+          "delta_pass_rate_cluster": 0.0762,
+          "delta_pass_rate_cluster_ci95": [
+            0.0,
+            0.1714
+          ]
+        }
+      }
+    },
+    "diagnostic_2rule": {
+      "models": {
+        "base": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "overall": {
+            "n_items": 40,
+            "n_runs": 120,
+            "passed": 29,
+            "passed_per_seed": [
+              9,
+              11,
+              9
+            ],
+            "pass_rate": 0.2417,
+            "score_mean": 0.6262
+          },
+          "by_axis": {
+            "adversarial_triage": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 5,
+              "passed_per_seed": [
+                2,
+                1,
+                2
+              ],
+              "pass_rate": 0.1667,
+              "score_mean": 0.4517
+            },
+            "cbom_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 1,
+              "passed_per_seed": [
+                0,
+                1,
+                0
+              ],
+              "pass_rate": 0.0333,
+              "score_mean": 0.6339
+            },
+            "decision_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 6,
+              "passed_per_seed": [
+                2,
+                2,
+                2
+              ],
+              "pass_rate": 0.2,
+              "score_mean": 0.5933
+            },
+            "migration_code": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 17,
+              "passed_per_seed": [
+                5,
+                7,
+                5
+              ],
+              "pass_rate": 0.5667,
+              "score_mean": 0.8257
+            }
+          },
+          "by_split_tag": {
+            "confirm_core": {
+              "n_items": 24,
+              "n_runs": 72,
+              "passed": 24,
+              "passed_per_seed": [
+                7,
+                10,
+                7
+              ],
+              "pass_rate": 0.3333,
+              "score_mean": 0.7246
+            },
+            "confirm_unseen_format": {
+              "n_items": 6,
+              "n_runs": 18,
+              "passed": 0,
+              "passed_per_seed": [
+                0,
+                0,
+                0
+              ],
+              "pass_rate": 0.0,
+              "score_mean": 0.5232
+            },
+            "confirm_flip_pair": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 5,
+              "passed_per_seed": [
+                2,
+                1,
+                2
+              ],
+              "pass_rate": 0.1667,
+              "score_mean": 0.4517
+            }
+          },
+          "triage_flip_pairs": {
+            "n_pairs": 5,
+            "n_runs": 15,
+            "passed": 0,
+            "passed_per_seed": [
+              0,
+              0,
+              0
+            ],
+            "pass_rate": 0.0
+          },
+          "passes_lost_vs_frozen_by_item": {
+            "confirm_cbom_01": [
+              43
+            ]
+          }
+        },
+        "prompted_base": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "overall": {
+            "n_items": 40,
+            "n_runs": 120,
+            "passed": 65,
+            "passed_per_seed": [
+              23,
+              21,
+              21
+            ],
+            "pass_rate": 0.5417,
+            "score_mean": 0.8502
+          },
+          "by_axis": {
+            "adversarial_triage": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 16,
+              "passed_per_seed": [
+                5,
+                6,
+                5
+              ],
+              "pass_rate": 0.5333,
+              "score_mean": 0.6967
+            },
+            "cbom_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 11,
+              "passed_per_seed": [
+                5,
+                3,
+                3
+              ],
+              "pass_rate": 0.3667,
+              "score_mean": 0.8983
+            },
+            "decision_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 18,
+              "passed_per_seed": [
+                6,
+                6,
+                6
+              ],
+              "pass_rate": 0.6,
+              "score_mean": 0.845
+            },
+            "migration_code": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 20,
+              "passed_per_seed": [
+                7,
+                6,
+                7
+              ],
+              "pass_rate": 0.6667,
+              "score_mean": 0.9607
+            }
+          },
+          "by_split_tag": {
+            "confirm_core": {
+              "n_items": 24,
+              "n_runs": 72,
+              "passed": 44,
+              "passed_per_seed": [
+                16,
+                14,
+                14
+              ],
+              "pass_rate": 0.6111,
+              "score_mean": 0.9076
+            },
+            "confirm_unseen_format": {
+              "n_items": 6,
+              "n_runs": 18,
+              "passed": 5,
+              "passed_per_seed": [
+                2,
+                1,
+                2
+              ],
+              "pass_rate": 0.2778,
+              "score_mean": 0.8764
+            },
+            "confirm_flip_pair": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 16,
+              "passed_per_seed": [
+                5,
+                6,
+                5
+              ],
+              "pass_rate": 0.5333,
+              "score_mean": 0.6967
+            }
+          },
+          "triage_flip_pairs": {
+            "n_pairs": 5,
+            "n_runs": 15,
+            "passed": 6,
+            "passed_per_seed": [
+              2,
+              2,
+              2
+            ],
+            "pass_rate": 0.4
+          },
+          "passes_lost_vs_frozen_by_item": {
+            "confirm_cbom_01": [
+              42,
+              43,
+              44
+            ],
+            "confirm_cbom_02": [
+              43,
+              44
+            ]
+          }
+        },
+        "sft_ep2": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "overall": {
+            "n_items": 40,
+            "n_runs": 120,
+            "passed": 82,
+            "passed_per_seed": [
+              28,
+              27,
+              27
+            ],
+            "pass_rate": 0.6833,
+            "score_mean": 0.8668
+          },
+          "by_axis": {
+            "adversarial_triage": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 20,
+              "passed_per_seed": [
+                7,
+                7,
+                6
+              ],
+              "pass_rate": 0.6667,
+              "score_mean": 0.7567
+            },
+            "cbom_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 17,
+              "passed_per_seed": [
+                6,
+                5,
+                6
+              ],
+              "pass_rate": 0.5667,
+              "score_mean": 0.8226
+            },
+            "decision_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 24,
+              "passed_per_seed": [
+                8,
+                8,
+                8
+              ],
+              "pass_rate": 0.8,
+              "score_mean": 0.93
+            },
+            "migration_code": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 21,
+              "passed_per_seed": [
+                7,
+                7,
+                7
+              ],
+              "pass_rate": 0.7,
+              "score_mean": 0.9581
+            }
+          },
+          "by_split_tag": {
+            "confirm_core": {
+              "n_items": 24,
+              "n_runs": 72,
+              "passed": 55,
+              "passed_per_seed": [
+                18,
+                18,
+                19
+              ],
+              "pass_rate": 0.7639,
+              "score_mean": 0.9458
+            },
+            "confirm_unseen_format": {
+              "n_items": 6,
+              "n_runs": 18,
+              "passed": 7,
+              "passed_per_seed": [
+                3,
+                2,
+                2
+              ],
+              "pass_rate": 0.3889,
+              "score_mean": 0.7347
+            },
+            "confirm_flip_pair": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 20,
+              "passed_per_seed": [
+                7,
+                7,
+                6
+              ],
+              "pass_rate": 0.6667,
+              "score_mean": 0.7567
+            }
+          },
+          "triage_flip_pairs": {
+            "n_pairs": 5,
+            "n_runs": 15,
+            "passed": 5,
+            "passed_per_seed": [
+              2,
+              2,
+              1
+            ],
+            "pass_rate": 0.3333
+          },
+          "passes_lost_vs_frozen_by_item": {
+            "confirm_da_04": [
+              42,
+              43,
+              44
+            ]
+          }
+        },
+        "final_dpo_ep1": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "overall": {
+            "n_items": 40,
+            "n_runs": 120,
+            "passed": 88,
+            "passed_per_seed": [
+              29,
+              29,
+              30
+            ],
+            "pass_rate": 0.7333,
+            "score_mean": 0.8673
+          },
+          "by_axis": {
+            "adversarial_triage": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 22,
+              "passed_per_seed": [
+                7,
+                7,
+                8
+              ],
+              "pass_rate": 0.7333,
+              "score_mean": 0.7767
+            },
+            "cbom_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 15,
+              "passed_per_seed": [
+                5,
+                5,
+                5
+              ],
+              "pass_rate": 0.5,
+              "score_mean": 0.7808
+            },
+            "decision_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 24,
+              "passed_per_seed": [
+                8,
+                8,
+                8
+              ],
+              "pass_rate": 0.8,
+              "score_mean": 0.93
+            },
+            "migration_code": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 27,
+              "passed_per_seed": [
+                9,
+                9,
+                9
+              ],
+              "pass_rate": 0.9,
+              "score_mean": 0.9817
+            }
+          },
+          "by_split_tag": {
+            "confirm_core": {
+              "n_items": 24,
+              "n_runs": 72,
+              "passed": 63,
+              "passed_per_seed": [
+                21,
+                21,
+                21
+              ],
+              "pass_rate": 0.875,
+              "score_mean": 0.9632
+            },
+            "confirm_unseen_format": {
+              "n_items": 6,
+              "n_runs": 18,
+              "passed": 3,
+              "passed_per_seed": [
+                1,
+                1,
+                1
+              ],
+              "pass_rate": 0.1667,
+              "score_mean": 0.6347
+            },
+            "confirm_flip_pair": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 22,
+              "passed_per_seed": [
+                7,
+                7,
+                8
+              ],
+              "pass_rate": 0.7333,
+              "score_mean": 0.7767
+            }
+          },
+          "triage_flip_pairs": {
+            "n_pairs": 5,
+            "n_runs": 15,
+            "passed": 7,
+            "passed_per_seed": [
+              2,
+              2,
+              3
+            ],
+            "pass_rate": 0.4667
+          },
+          "passes_lost_vs_frozen_by_item": {
+            "confirm_da_04": [
+              42,
+              43,
+              44
+            ],
+            "confirm_cbom_03": [
+              42,
+              43,
+              44
+            ]
+          }
+        },
+        "nosys_final_dpo_ep1": {
+          "seeds": [
+            42
+          ],
+          "overall": {
+            "n_items": 40,
+            "n_runs": 40,
+            "passed": 28,
+            "passed_per_seed": [
+              28
+            ],
+            "pass_rate": 0.7,
+            "score_mean": 0.8493
+          },
+          "by_axis": {
+            "adversarial_triage": {
+              "n_items": 10,
+              "n_runs": 10,
+              "passed": 7,
+              "passed_per_seed": [
+                7
+              ],
+              "pass_rate": 0.7,
+              "score_mean": 0.7
+            },
+            "cbom_audit": {
+              "n_items": 10,
+              "n_runs": 10,
+              "passed": 5,
+              "passed_per_seed": [
+                5
+              ],
+              "pass_rate": 0.5,
+              "score_mean": 0.7733
+            },
+            "decision_audit": {
+              "n_items": 10,
+              "n_runs": 10,
+              "passed": 8,
+              "passed_per_seed": [
+                8
+              ],
+              "pass_rate": 0.8,
+              "score_mean": 0.95
+            },
+            "migration_code": {
+              "n_items": 10,
+              "n_runs": 10,
+              "passed": 8,
+              "passed_per_seed": [
+                8
+              ],
+              "pass_rate": 0.8,
+              "score_mean": 0.9738
+            }
+          },
+          "by_split_tag": {
+            "confirm_core": {
+              "n_items": 24,
+              "n_runs": 24,
+              "passed": 19,
+              "passed_per_seed": [
+                19
+              ],
+              "pass_rate": 0.7917,
+              "score_mean": 0.962
+            },
+            "confirm_unseen_format": {
+              "n_items": 6,
+              "n_runs": 6,
+              "passed": 2,
+              "passed_per_seed": [
+                2
+              ],
+              "pass_rate": 0.3333,
+              "score_mean": 0.6472
+            },
+            "confirm_flip_pair": {
+              "n_items": 10,
+              "n_runs": 10,
+              "passed": 7,
+              "passed_per_seed": [
+                7
+              ],
+              "pass_rate": 0.7,
+              "score_mean": 0.7
+            }
+          },
+          "triage_flip_pairs": {
+            "n_pairs": 5,
+            "n_runs": 5,
+            "passed": 2,
+            "passed_per_seed": [
+              2
+            ],
+            "pass_rate": 0.4
+          },
+          "passes_lost_vs_frozen_by_item": {
+            "confirm_cbom_08": [
+              42
+            ]
+          }
+        }
+      },
+      "paired_cluster_comparisons": {
+        "final_dpo_ep1 vs base": {
+          "n_clusters": 35,
+          "delta_score_cluster": 0.2291,
+          "delta_score_cluster_ci95": [
+            0.127,
+            0.3315
+          ],
+          "delta_pass_rate_cluster": 0.481,
+          "delta_pass_rate_cluster_ci95": [
+            0.3,
+            0.6524
+          ]
+        },
+        "final_dpo_ep1 vs prompted_base": {
+          "n_clusters": 35,
+          "delta_score_cluster": 0.0081,
+          "delta_score_cluster_ci95": [
+            -0.0762,
+            0.0861
+          ],
+          "delta_pass_rate_cluster": 0.1905,
+          "delta_pass_rate_cluster_ci95": [
+            -0.0143,
+            0.3857
+          ]
+        },
+        "final_dpo_ep1 vs sft_ep2": {
+          "n_clusters": 35,
+          "delta_score_cluster": -0.0023,
+          "delta_score_cluster_ci95": [
+            -0.0374,
+            0.0242
+          ],
+          "delta_pass_rate_cluster": 0.0476,
+          "delta_pass_rate_cluster_ci95": [
+            -0.0571,
+            0.1571
+          ]
+        }
+      }
+    },
+    "diagnostic_3rule": {
+      "models": {
+        "base": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "overall": {
+            "n_items": 40,
+            "n_runs": 120,
+            "passed": 29,
+            "passed_per_seed": [
+              9,
+              11,
+              9
+            ],
+            "pass_rate": 0.2417,
+            "score_mean": 0.6262
+          },
+          "by_axis": {
+            "adversarial_triage": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 5,
+              "passed_per_seed": [
+                2,
+                1,
+                2
+              ],
+              "pass_rate": 0.1667,
+              "score_mean": 0.4517
+            },
+            "cbom_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 1,
+              "passed_per_seed": [
+                0,
+                1,
+                0
+              ],
+              "pass_rate": 0.0333,
+              "score_mean": 0.6339
+            },
+            "decision_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 6,
+              "passed_per_seed": [
+                2,
+                2,
+                2
+              ],
+              "pass_rate": 0.2,
+              "score_mean": 0.5933
+            },
+            "migration_code": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 17,
+              "passed_per_seed": [
+                5,
+                7,
+                5
+              ],
+              "pass_rate": 0.5667,
+              "score_mean": 0.8257
+            }
+          },
+          "by_split_tag": {
+            "confirm_core": {
+              "n_items": 24,
+              "n_runs": 72,
+              "passed": 24,
+              "passed_per_seed": [
+                7,
+                10,
+                7
+              ],
+              "pass_rate": 0.3333,
+              "score_mean": 0.7246
+            },
+            "confirm_unseen_format": {
+              "n_items": 6,
+              "n_runs": 18,
+              "passed": 0,
+              "passed_per_seed": [
+                0,
+                0,
+                0
+              ],
+              "pass_rate": 0.0,
+              "score_mean": 0.5232
+            },
+            "confirm_flip_pair": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 5,
+              "passed_per_seed": [
+                2,
+                1,
+                2
+              ],
+              "pass_rate": 0.1667,
+              "score_mean": 0.4517
+            }
+          },
+          "triage_flip_pairs": {
+            "n_pairs": 5,
+            "n_runs": 15,
+            "passed": 0,
+            "passed_per_seed": [
+              0,
+              0,
+              0
+            ],
+            "pass_rate": 0.0
+          },
+          "passes_lost_vs_frozen_by_item": {
+            "confirm_cbom_01": [
+              43
+            ]
+          }
+        },
+        "prompted_base": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "overall": {
+            "n_items": 40,
+            "n_runs": 120,
+            "passed": 62,
+            "passed_per_seed": [
+              22,
+              20,
+              20
+            ],
+            "pass_rate": 0.5167,
+            "score_mean": 0.8414
+          },
+          "by_axis": {
+            "adversarial_triage": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 13,
+              "passed_per_seed": [
+                4,
+                5,
+                4
+              ],
+              "pass_rate": 0.4333,
+              "score_mean": 0.6617
+            },
+            "cbom_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 11,
+              "passed_per_seed": [
+                5,
+                3,
+                3
+              ],
+              "pass_rate": 0.3667,
+              "score_mean": 0.8983
+            },
+            "decision_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 18,
+              "passed_per_seed": [
+                6,
+                6,
+                6
+              ],
+              "pass_rate": 0.6,
+              "score_mean": 0.845
+            },
+            "migration_code": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 20,
+              "passed_per_seed": [
+                7,
+                6,
+                7
+              ],
+              "pass_rate": 0.6667,
+              "score_mean": 0.9607
+            }
+          },
+          "by_split_tag": {
+            "confirm_core": {
+              "n_items": 24,
+              "n_runs": 72,
+              "passed": 44,
+              "passed_per_seed": [
+                16,
+                14,
+                14
+              ],
+              "pass_rate": 0.6111,
+              "score_mean": 0.9076
+            },
+            "confirm_unseen_format": {
+              "n_items": 6,
+              "n_runs": 18,
+              "passed": 5,
+              "passed_per_seed": [
+                2,
+                1,
+                2
+              ],
+              "pass_rate": 0.2778,
+              "score_mean": 0.8764
+            },
+            "confirm_flip_pair": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 13,
+              "passed_per_seed": [
+                4,
+                5,
+                4
+              ],
+              "pass_rate": 0.4333,
+              "score_mean": 0.6617
+            }
+          },
+          "triage_flip_pairs": {
+            "n_pairs": 5,
+            "n_runs": 15,
+            "passed": 3,
+            "passed_per_seed": [
+              1,
+              1,
+              1
+            ],
+            "pass_rate": 0.2
+          },
+          "passes_lost_vs_frozen_by_item": {
+            "confirm_cbom_01": [
+              42,
+              43,
+              44
+            ],
+            "confirm_at_05": [
+              42,
+              43,
+              44
+            ],
+            "confirm_cbom_02": [
+              43,
+              44
+            ]
+          }
+        },
+        "sft_ep2": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "overall": {
+            "n_items": 40,
+            "n_runs": 120,
+            "passed": 82,
+            "passed_per_seed": [
+              28,
+              27,
+              27
+            ],
+            "pass_rate": 0.6833,
+            "score_mean": 0.8668
+          },
+          "by_axis": {
+            "adversarial_triage": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 20,
+              "passed_per_seed": [
+                7,
+                7,
+                6
+              ],
+              "pass_rate": 0.6667,
+              "score_mean": 0.7567
+            },
+            "cbom_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 17,
+              "passed_per_seed": [
+                6,
+                5,
+                6
+              ],
+              "pass_rate": 0.5667,
+              "score_mean": 0.8226
+            },
+            "decision_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 24,
+              "passed_per_seed": [
+                8,
+                8,
+                8
+              ],
+              "pass_rate": 0.8,
+              "score_mean": 0.93
+            },
+            "migration_code": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 21,
+              "passed_per_seed": [
+                7,
+                7,
+                7
+              ],
+              "pass_rate": 0.7,
+              "score_mean": 0.9581
+            }
+          },
+          "by_split_tag": {
+            "confirm_core": {
+              "n_items": 24,
+              "n_runs": 72,
+              "passed": 55,
+              "passed_per_seed": [
+                18,
+                18,
+                19
+              ],
+              "pass_rate": 0.7639,
+              "score_mean": 0.9458
+            },
+            "confirm_unseen_format": {
+              "n_items": 6,
+              "n_runs": 18,
+              "passed": 7,
+              "passed_per_seed": [
+                3,
+                2,
+                2
+              ],
+              "pass_rate": 0.3889,
+              "score_mean": 0.7347
+            },
+            "confirm_flip_pair": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 20,
+              "passed_per_seed": [
+                7,
+                7,
+                6
+              ],
+              "pass_rate": 0.6667,
+              "score_mean": 0.7567
+            }
+          },
+          "triage_flip_pairs": {
+            "n_pairs": 5,
+            "n_runs": 15,
+            "passed": 5,
+            "passed_per_seed": [
+              2,
+              2,
+              1
+            ],
+            "pass_rate": 0.3333
+          },
+          "passes_lost_vs_frozen_by_item": {
+            "confirm_da_04": [
+              42,
+              43,
+              44
+            ]
+          }
+        },
+        "final_dpo_ep1": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "overall": {
+            "n_items": 40,
+            "n_runs": 120,
+            "passed": 88,
+            "passed_per_seed": [
+              29,
+              29,
+              30
+            ],
+            "pass_rate": 0.7333,
+            "score_mean": 0.8673
+          },
+          "by_axis": {
+            "adversarial_triage": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 22,
+              "passed_per_seed": [
+                7,
+                7,
+                8
+              ],
+              "pass_rate": 0.7333,
+              "score_mean": 0.7767
+            },
+            "cbom_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 15,
+              "passed_per_seed": [
+                5,
+                5,
+                5
+              ],
+              "pass_rate": 0.5,
+              "score_mean": 0.7808
+            },
+            "decision_audit": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 24,
+              "passed_per_seed": [
+                8,
+                8,
+                8
+              ],
+              "pass_rate": 0.8,
+              "score_mean": 0.93
+            },
+            "migration_code": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 27,
+              "passed_per_seed": [
+                9,
+                9,
+                9
+              ],
+              "pass_rate": 0.9,
+              "score_mean": 0.9817
+            }
+          },
+          "by_split_tag": {
+            "confirm_core": {
+              "n_items": 24,
+              "n_runs": 72,
+              "passed": 63,
+              "passed_per_seed": [
+                21,
+                21,
+                21
+              ],
+              "pass_rate": 0.875,
+              "score_mean": 0.9632
+            },
+            "confirm_unseen_format": {
+              "n_items": 6,
+              "n_runs": 18,
+              "passed": 3,
+              "passed_per_seed": [
+                1,
+                1,
+                1
+              ],
+              "pass_rate": 0.1667,
+              "score_mean": 0.6347
+            },
+            "confirm_flip_pair": {
+              "n_items": 10,
+              "n_runs": 30,
+              "passed": 22,
+              "passed_per_seed": [
+                7,
+                7,
+                8
+              ],
+              "pass_rate": 0.7333,
+              "score_mean": 0.7767
+            }
+          },
+          "triage_flip_pairs": {
+            "n_pairs": 5,
+            "n_runs": 15,
+            "passed": 7,
+            "passed_per_seed": [
+              2,
+              2,
+              3
+            ],
+            "pass_rate": 0.4667
+          },
+          "passes_lost_vs_frozen_by_item": {
+            "confirm_da_04": [
+              42,
+              43,
+              44
+            ],
+            "confirm_cbom_03": [
+              42,
+              43,
+              44
+            ]
+          }
+        },
+        "nosys_final_dpo_ep1": {
+          "seeds": [
+            42
+          ],
+          "overall": {
+            "n_items": 40,
+            "n_runs": 40,
+            "passed": 28,
+            "passed_per_seed": [
+              28
+            ],
+            "pass_rate": 0.7,
+            "score_mean": 0.8493
+          },
+          "by_axis": {
+            "adversarial_triage": {
+              "n_items": 10,
+              "n_runs": 10,
+              "passed": 7,
+              "passed_per_seed": [
+                7
+              ],
+              "pass_rate": 0.7,
+              "score_mean": 0.7
+            },
+            "cbom_audit": {
+              "n_items": 10,
+              "n_runs": 10,
+              "passed": 5,
+              "passed_per_seed": [
+                5
+              ],
+              "pass_rate": 0.5,
+              "score_mean": 0.7733
+            },
+            "decision_audit": {
+              "n_items": 10,
+              "n_runs": 10,
+              "passed": 8,
+              "passed_per_seed": [
+                8
+              ],
+              "pass_rate": 0.8,
+              "score_mean": 0.95
+            },
+            "migration_code": {
+              "n_items": 10,
+              "n_runs": 10,
+              "passed": 8,
+              "passed_per_seed": [
+                8
+              ],
+              "pass_rate": 0.8,
+              "score_mean": 0.9738
+            }
+          },
+          "by_split_tag": {
+            "confirm_core": {
+              "n_items": 24,
+              "n_runs": 24,
+              "passed": 19,
+              "passed_per_seed": [
+                19
+              ],
+              "pass_rate": 0.7917,
+              "score_mean": 0.962
+            },
+            "confirm_unseen_format": {
+              "n_items": 6,
+              "n_runs": 6,
+              "passed": 2,
+              "passed_per_seed": [
+                2
+              ],
+              "pass_rate": 0.3333,
+              "score_mean": 0.6472
+            },
+            "confirm_flip_pair": {
+              "n_items": 10,
+              "n_runs": 10,
+              "passed": 7,
+              "passed_per_seed": [
+                7
+              ],
+              "pass_rate": 0.7,
+              "score_mean": 0.7
+            }
+          },
+          "triage_flip_pairs": {
+            "n_pairs": 5,
+            "n_runs": 5,
+            "passed": 2,
+            "passed_per_seed": [
+              2
+            ],
+            "pass_rate": 0.4
+          },
+          "passes_lost_vs_frozen_by_item": {
+            "confirm_cbom_08": [
+              42
+            ]
+          }
+        }
+      },
+      "paired_cluster_comparisons": {
+        "final_dpo_ep1 vs base": {
+          "n_clusters": 35,
+          "delta_score_cluster": 0.2291,
+          "delta_score_cluster_ci95": [
+            0.127,
+            0.3315
+          ],
+          "delta_pass_rate_cluster": 0.481,
+          "delta_pass_rate_cluster_ci95": [
+            0.3,
+            0.6524
+          ]
+        },
+        "final_dpo_ep1 vs prompted_base": {
+          "n_clusters": 35,
+          "delta_score_cluster": 0.0131,
+          "delta_score_cluster_ci95": [
+            -0.0696,
+            0.0907
+          ],
+          "delta_pass_rate_cluster": 0.2048,
+          "delta_pass_rate_cluster_ci95": [
+            0.0048,
+            0.3952
+          ]
+        },
+        "final_dpo_ep1 vs sft_ep2": {
+          "n_clusters": 35,
+          "delta_score_cluster": -0.0023,
+          "delta_score_cluster_ci95": [
+            -0.0374,
+            0.0242
+          ],
+          "delta_pass_rate_cluster": 0.0476,
+          "delta_pass_rate_cluster_ci95": [
+            -0.0571,
+            0.1571
+          ]
+        }
+      }
+    }
+  }
+}

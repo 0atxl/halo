@@ -28,13 +28,13 @@ track: "ft-mistral"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["nebius", "firecrawl", "lovable"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Post-quantum migration and audit with Ministral 3 8B"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Halo language-only LoRA on 1,395 SFT rows including replay, then 227 DPO pairs. Selected SFT epoch 2 and DPO epoch 1 on dev_48. The model audits configuration evidence, inventories cryptography, writes migration code and challenges invalid premises."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,10 +54,10 @@ base_commit: "d18283633f241412d888c2d9a3c3858698be38bd"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
+  command: "CUDA_VISIBLE_DEVICES=0 python3 pqc/eval_pqc.py --models mistralai/Ministral-3-8B-Instruct-2512-BF16 0atxl/Ministral-3-8B-PQC-Specialist --eval_data pqc/data/test_160.jsonl --general_data pqc/data/general_100.jsonl --output_dir /tmp/pqc_eval_test160 --seeds 42 43 44 --batch_size 32 --temperature 0.2"
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "H200"
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -68,18 +68,42 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "test_160 mean binary rubric pass rate"
+  unit: "fraction"
+  baseline: 0.1896
+  value: 0.7271
+  repeats: 3
+  seed: 42
+  conditions: "One H200, BF16, test command batch 32, confirmation batch 16, seeds 42/43/44, temperature 0.2, top_p 0.95, per-item generation limits. DEFAULT_SYSTEM_PROMPT for PQC, no custom turn for general_100. Joint pairs require both passes at the same seed. Points compare Base with Final except labels ending in sft_to_final."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "decision_audit", baseline: 0.1, value: 0.775}
+    - {label: "migration_code", baseline: 0.2667, value: 0.8083}
+    - {label: "cbom_audit", baseline: 0.15, value: 0.6}
+    - {label: "adversarial_triage", baseline: 0.2417, value: 0.725}
+    - {label: "test_160_149_overlap_sensitivity", baseline: 0.1902, value: 0.7204}
+    - {label: "test_160_migration_excluded_120", baseline: 0.1639, value: 0.7}
+    - {label: "test_160_core", baseline: 0.2157, value: 0.7377}
+    - {label: "test_160_unseen_transfer", baseline: 0.0, value: 0.5}
+    - {label: "test_160_familiar", baseline: 0.0833, value: 0.8333}
+    - {label: "test_160_transfer_pairs", baseline: 0.0, value: 0.4167}
+    - {label: "test_160_triage_flip_pairs", baseline: 0.0, value: 0.5667}
+    - {label: "test_160_pinned_exec", baseline: 0.25, value: 0.8417}
+    - {label: "general_100", baseline: 0.93, value: 0.9133}
+    - {label: "confirm_40_frozen", baseline: 0.25, value: 0.7833}
+    - {label: "confirm_40_2rule_diagnostic", baseline: 0.2417, value: 0.7333}
+    - {label: "confirm_40_3rule_diagnostic", baseline: 0.2417, value: 0.7333}
+    - {label: "confirm_40_pinned_exec", baseline: 0.4333, value: 0.8667}
+    - {label: "confirm_40_unseen_format_strict", baseline: 0.0, value: 0.1667}
+    - {label: "confirm_40_unseen_format_frozen", baseline: 0.0556, value: 0.3333}
+    - {label: "confirm_40_core_frozen", baseline: 0.3333, value: 0.9167}
+    - {label: "confirm_40_core_strict", baseline: 0.3333, value: 0.875}
+    - {label: "confirm_40_triage_flip_pairs", baseline: 0.0, value: 0.4667}
+    - {label: "decision_audit_sft_to_final", baseline: 0.8583, value: 0.775}
+    - {label: "confirm_40_unseen_strict_sft_to_final", baseline: 0.3889, value: 0.1667}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,15 +126,20 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "0atxl/Ministral-3-8B-PQC-Specialist"
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  recipe: "pqc/configs/sft-ministral3-8b-pqc-lora.yaml"
+  command: "bash pqc/reproduce_training.sh"
+  dataset: "0atxl/pqc-ministral3-sft-dataset"
+  dataset_code: "pqc/generate_sft.py"
+  generated_with:
+    - "Nebius: deepseek-ai/DeepSeek-V4.1-Flash-1017-fast"
+    - "Nebius: Qwen/Qwen3.8-27B"
+    - "Nebius: deepseek-ai/DeepSeek-V4-Pro-0813"
+    - "Transformers: mistralai/Ministral-3-8B-Instruct-2512-BF16"
+    - "Halo: Ministral-3-8B-PQC-Specialist Stage 1 SFT epoch 2"
+  eval_command: "CUDA_VISIBLE_DEVICES=0 python3 pqc/eval_pqc.py --models mistralai/Ministral-3-8B-Instruct-2512-BF16 0atxl/Ministral-3-8B-PQC-Specialist --eval_data pqc/data/test_160.jsonl --general_data pqc/data/general_100.jsonl --output_dir /tmp/pqc_eval_test160 --seeds 42 43 44 --batch_size 32 --temperature 0.2"
+  eval_data: "pqc/data/test_160.jsonl"
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -120,7 +149,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
+  used: "Nebius Token Factory generated the 1,146 retained PQC SFT answers and supplied verified DPO targets. Firecrawl collected 21 source documents (593,897 characters). Lovable is planned for the writeup, pending rehearsal."
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -149,17 +178,68 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on:
+  - "whitecircle/halo"
+  - "mistralai/Ministral-3-8B-Instruct-2512-BF16"
+  - "NIST, IETF, NSA, Go, OpenSSL and OpenSSH primary sources listed in pqc/scrape_docs.py"
+  - "Nebius: deepseek-ai/DeepSeek-V4.1-Flash-1017-fast"
+  - "Nebius: Qwen/Qwen3.8-27B"
+  - "Nebius: deepseek-ai/DeepSeek-V4-Pro-0813"
+  - "OpenAI: text-embedding-3-large (overlap audit)"
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts:
+  - "pqc/reports/base_general_100_summary.json"
+  - "pqc/reports/confirm_40_default_summary.json"
+  - "pqc/reports/confirm_40_gold_pinned_exec.json"
+  - "pqc/reports/confirm_40_leakage_audit.json"
+  - "pqc/reports/confirm_40_leakage_audit_v2.json"
+  - "pqc/reports/confirm_40_lock.json"
+  - "pqc/reports/confirm_40_nosys_summary.json"
+  - "pqc/reports/confirm_40_pinned_exec_report.json"
+  - "pqc/reports/confirm_40_prompted_base_summary.json"
+  - "pqc/reports/confirm_40_strict_errata.json"
+  - "pqc/reports/dataset_audit_v1.json"
+  - "pqc/reports/dataset_audit_v2.json"
+  - "pqc/reports/dpo_dataset_v1_audit.json"
+  - "pqc/reports/dpo_prompts_v1_audit.json"
+  - "pqc/reports/dpo_v1_dev48_default_summary.json"
+  - "pqc/reports/dpo_v1_dev48_exec_report.json"
+  - "pqc/reports/dpo_v1_dev48_nosys_summary.json"
+  - "pqc/reports/dpo_v1_merge_parity_report.json"
+  - "pqc/reports/final_merge_parity_report.json"
+  - "pqc/reports/final_test160_default_summary.json"
+  - "pqc/reports/final_test160_exec_report.json"
+  - "pqc/reports/final_test160_nosys_summary.json"
+  - "pqc/reports/final_test160_pinned_exec_report.json"
+  - "pqc/reports/final_test160_prompted_base_summary.json"
+  - "pqc/reports/sft_v2_dev48_default_summary.json"
+  - "pqc/reports/sft_v2_dev48_exec_report.json"
+  - "pqc/reports/sft_v2_dev48_nosys_summary.json"
+  - "pqc/reports/sft_v2_dev48_prompted_base_summary.json"
+  - "pqc/reports/sft_v2_merge_parity_report.json"
+  - "pqc/reports/sft_v2_preflight_report.json"
+  - "pqc/reports/test_160_lock.json"
+  - "pqc/reports/test_160_overlap_sensitivity.json"
+  - "pqc/reports/test_160_paired_analysis.json"
+agents:
+  - {name: "Antigravity", model: "confirm-with-user"}
+  - {name: "OpenAI Codex CLI", model: "GPT-6.3-Astra"}
+notes: "Private draft. Test scored the local merge and confirm_40 scored the Hub checkpoint. Rehearsal pending. The evaluator is part of the submission and absent at base_commit. Pinned results come from separate toolchain checks. Frozen grades are unchanged. Strict slices use the two-rule diagnostic. The third rule excludes an ambiguous label despite correct Prompted Base prose."
+limitations: "Eleven migration gold snippets have normalized training matches, including test_mc_30 verbatim in train_0609. The 149-item exclusion is post hoc. DPO reduced decision accuracy and strict unseen performance. Classical reverse proxies can trigger none_kex_migrated. C EVP remains difficult. General accuracy fell. Paired intervals do not establish a Final advantage over SFT."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {model: "mistralai/Ministral-3-8B-Instruct-2512-BF16"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra:
+  model: "mistralai/Ministral-3-8B-Instruct-2512-BF16"
+  dpo_recipe: "pqc/configs/dpo-ministral3-8b-pqc-lora.yaml"
+  sft_checkpoint: "checkpoint-172"
+  dpo_checkpoint: "checkpoint-14"
+  dataset_build: "pqc/audit_dataset.py"
+  dpo_dataset_code: "pqc/build_dpo_pairs.py"
+  confirm_data: "pqc/data/confirm_40.jsonl"
+  model_card: "pqc/cards/model_card.md"
+  dataset_card: "pqc/cards/dataset_card.md"

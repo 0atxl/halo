@@ -1,0 +1,170 @@
+{
+  "confirm_jsonl": "pqc/data/confirm_40.jsonl",
+  "n_confirm_items": 40,
+  "n_train_prompts_checked": 1622,
+  "n_train_code_blocks_checked": 773,
+  "method": "Schema-stripped bodies, lowercase and collapsed whitespace for SequenceMatcher.ratio (confirm first, default autojunk), all pairs. Config containment = intersection / smaller set when both have at least two informative lines. Code compares gold with SFT assistant and DPO chosen fences of at least eight tokens.",
+  "embedding_source": "confirm_40_leakage_audit.json (text-embedding-3-large, reused without new requests)",
+  "max_embedding_cosine": {
+    "item": "confirm_mc_08",
+    "train": "train_0946 (sft:migration_code)",
+    "cosine": 0.8321
+  },
+  "embedding_violations_ge_0_85": [],
+  "top5_highest_cosine_items": [
+    {
+      "id": "confirm_mc_08",
+      "axis": "migration_code",
+      "max_cosine": 0.8321,
+      "nearest_train_id": "train_0946",
+      "nearest_train_split": "sft:migration_code"
+    },
+    {
+      "id": "confirm_mc_01",
+      "axis": "migration_code",
+      "max_cosine": 0.8219,
+      "nearest_train_id": "dpo_mc_047_p1",
+      "nearest_train_split": "dpo:migration_code"
+    },
+    {
+      "id": "confirm_mc_06",
+      "axis": "migration_code",
+      "max_cosine": 0.7934,
+      "nearest_train_id": "train_0491",
+      "nearest_train_split": "sft:migration_code"
+    },
+    {
+      "id": "confirm_mc_09",
+      "axis": "migration_code",
+      "max_cosine": 0.7914,
+      "nearest_train_id": "train_0342",
+      "nearest_train_split": "sft:migration_code"
+    },
+    {
+      "id": "confirm_da_09",
+      "axis": "decision_audit",
+      "max_cosine": 0.7821,
+      "nearest_train_id": "train_1359",
+      "nearest_train_split": "sft:decision_audit"
+    }
+  ],
+  "test_160": {
+    "n_prompt_pairs": 6400,
+    "max_prompt_seq_ratio": {
+      "item": "confirm_cbom_09",
+      "test_160": "test_cbom_34",
+      "val": 0.7481662591687042
+    },
+    "max_8gram_jaccard": {
+      "item": "confirm_mc_05",
+      "test_160": "test_mc_21",
+      "val": 0.14925373134328357
+    },
+    "max_config_containment": {
+      "item": "confirm_da_02",
+      "test_160": "test_da_13",
+      "val": 0.5
+    },
+    "prompt_violations": []
+  },
+  "dev_48": {
+    "n_prompt_pairs": 1920,
+    "max_prompt_seq_ratio": {
+      "item": "confirm_mc_05",
+      "dev_48": "dev_mc_03",
+      "val": 0.41025641025641024
+    },
+    "max_8gram_jaccard": {
+      "item": "confirm_mc_09",
+      "dev_48": "dev_mc_11",
+      "val": 0.09900990099009901
+    },
+    "max_config_containment": {
+      "item": "confirm_da_06",
+      "dev_48": "dev_da_05",
+      "val": 0.5
+    },
+    "prompt_violations": []
+  },
+  "scenario_family_overlap_dev48_test160": 0,
+  "n_prompt_pairs": 64880,
+  "max_prompt_seq_ratio": {
+    "item": "confirm_da_03",
+    "train": "dpo_da_065_p1",
+    "val": 0.5668016194331984
+  },
+  "max_8gram_jaccard": {
+    "item": "confirm_cbom_09",
+    "train": "train_0378",
+    "val": 0.17073170731707318
+  },
+  "max_config_containment": {
+    "item": "confirm_da_05",
+    "train": "train_0003",
+    "val": 0.5
+  },
+  "prompt_violations": [],
+  "exact_normalized_code_matches": [],
+  "migration_code_normalized_audit": [
+    {
+      "id": "confirm_mc_01",
+      "norm_token_len": 86,
+      "max_norm_lcs_sim": 0.5783,
+      "nearest_train": "sft:train_0994"
+    },
+    {
+      "id": "confirm_mc_02",
+      "norm_token_len": 112,
+      "max_norm_lcs_sim": 0.4951,
+      "nearest_train": "sft:train_0539"
+    },
+    {
+      "id": "confirm_mc_03",
+      "norm_token_len": 32,
+      "max_norm_lcs_sim": 0.8169,
+      "nearest_train": "sft:train_0171"
+    },
+    {
+      "id": "confirm_mc_04",
+      "norm_token_len": 63,
+      "max_norm_lcs_sim": 0.785,
+      "nearest_train": "sft:train_0142"
+    },
+    {
+      "id": "confirm_mc_05",
+      "norm_token_len": 36,
+      "max_norm_lcs_sim": 0.6667,
+      "nearest_train": "sft:train_0039"
+    },
+    {
+      "id": "confirm_mc_06",
+      "norm_token_len": 62,
+      "max_norm_lcs_sim": 0.816,
+      "nearest_train": "sft:train_0588"
+    },
+    {
+      "id": "confirm_mc_07",
+      "norm_token_len": 69,
+      "max_norm_lcs_sim": 0.5785,
+      "nearest_train": "sft:train_0048"
+    },
+    {
+      "id": "confirm_mc_08",
+      "norm_token_len": 129,
+      "max_norm_lcs_sim": 0.7295,
+      "nearest_train": "sft:train_0946"
+    },
+    {
+      "id": "confirm_mc_09",
+      "norm_token_len": 111,
+      "max_norm_lcs_sim": 0.5417,
+      "nearest_train": "sft:train_0002"
+    },
+    {
+      "id": "confirm_mc_10",
+      "norm_token_len": 38,
+      "max_norm_lcs_sim": 0.7213,
+      "nearest_train": "sft:train_0074"
+    }
+  ]
+}
