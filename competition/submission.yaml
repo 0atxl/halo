@@ -74,7 +74,7 @@ result:
   value: 0.7271
   repeats: 3
   seed: 42
-  conditions: "One H200, BF16, test command batch 32, confirmation batch 16, seeds 42/43/44, temperature 0.2, top_p 0.95, per-item generation limits. DEFAULT_SYSTEM_PROMPT for PQC, no custom turn for general_100. Joint pairs require both passes at the same seed. Points compare Base with Final except labels ending in sft_to_final."
+  conditions: "One H200, BF16, test command batch 32, confirmation batch 16, seeds 42/43/44, temperature 0.2, top_p 0.95, batch-maximum generation limits. DEFAULT_SYSTEM_PROMPT for PQC with a reference sheet added for Prompted Base, no custom turn for general_100. Joint pairs require both passes at the same seed. Points compare Base with Final except labels ending in prompted_to_final or sft_to_final."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -102,6 +102,14 @@ result:
     - {label: "confirm_40_core_frozen", baseline: 0.3333, value: 0.9167}
     - {label: "confirm_40_core_strict", baseline: 0.3333, value: 0.875}
     - {label: "confirm_40_triage_flip_pairs", baseline: 0.0, value: 0.4667}
+    - {label: "test_160_prompted_to_final", baseline: 0.5521, value: 0.7271}
+    - {label: "test_160_pinned_exec_prompted_to_final", baseline: 0.325, value: 0.8417}
+    - {label: "test_160_149_overlap_prompted_to_final", baseline: 0.5772, value: 0.7204}
+    - {label: "test_160_migration_excluded_120_prompted_to_final", baseline: 0.6056, value: 0.7}
+    - {label: "confirm_40_frozen_prompted_to_final", baseline: 0.5833, value: 0.7833}
+    - {label: "confirm_40_2rule_prompted_to_final", baseline: 0.5417, value: 0.7333}
+    - {label: "confirm_40_3rule_prompted_to_final", baseline: 0.5167, value: 0.7333}
+    - {label: "confirm_40_pinned_exec_prompted_to_final", baseline: 0.5, value: 0.8667}
     - {label: "decision_audit_sft_to_final", baseline: 0.8583, value: 0.775}
     - {label: "confirm_40_unseen_strict_sft_to_final", baseline: 0.3889, value: 0.1667}
 
@@ -226,9 +234,9 @@ artifacts:
   - "pqc/reports/test_160_overlap_sensitivity.json"
   - "pqc/reports/test_160_paired_analysis.json"
 agents:
-  - {name: "Antigravity", model: "confirm-with-user"}
+  - {name: "Antigravity", model: "Neon, Hydrogen"}
   - {name: "OpenAI Codex CLI", model: "GPT-6.3-Astra"}
-notes: "Private draft. Test scored the local merge and confirm_40 scored the Hub checkpoint. Rehearsal pending. The evaluator is part of the submission and absent at base_commit. Pinned results come from separate toolchain checks. Frozen grades are unchanged. Strict slices use the two-rule diagnostic. The third rule excludes an ambiguous label despite correct Prompted Base prose."
+notes: "Private draft. @0atxl acknowledged the rules on 2026-12-08. Test scored the local merge and confirm_40 scored the Hub checkpoint. Rehearsal pending. The evaluator is part of the submission and absent at base_commit. Pinned results come from separate toolchain checks. Frozen grades are unchanged. Strict slices use the two-rule diagnostic. The third rule excludes an ambiguous label despite correct Prompted Base prose."
 limitations: "Eleven migration gold snippets have normalized training matches, including test_mc_30 verbatim in train_0609. The 149-item exclusion is post hoc. DPO reduced decision accuracy and strict unseen performance. Classical reverse proxies can trigger none_kex_migrated. C EVP remains difficult. General accuracy fell. Paired intervals do not establish a Final advantage over SFT."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
