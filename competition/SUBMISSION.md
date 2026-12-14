@@ -1,6 +1,6 @@
 # Post-quantum migration and audit with Ministral 3 8B
 
-Track: ft-mistral · Team lead: @0atxl · Intended public fork branch: `work`
+Track: ft-mistral · Team lead: @0atxl · Public fork branch: `work`
 
 Best-use tracks: nebius, firecrawl, lovable
 
@@ -31,7 +31,7 @@ We used one H200 with BF16, seeds 42/43/44, temperature 0.2 and top-p 0.95. Each
 CUDA_VISIBLE_DEVICES=0 python3 pqc/eval_pqc.py --models mistralai/Ministral-3-8B-Instruct-2512-BF16 0atxl/Ministral-3-8B-PQC-Specialist --eval_data pqc/data/test_160.jsonl --general_data pqc/data/general_100.jsonl --output_dir /tmp/pqc_eval_test160 --seeds 42 43 44 --batch_size 32 --temperature 0.2
 ```
 
-**Credits.** [Halo](https://github.com/whitecircle/halo), Ministral, [NIST, IETF, NSA, Go, OpenSSL and OpenSSH sources](../pqc/scrape_docs.py), [Nebius DeepSeek and Qwen teachers](../pqc/cards/dataset_card.md) and OpenAI `text-embedding-3-large` for auditing. Firecrawl collected the references. [Lovable writeup](https://quantum-migration-atlas.lovable.app) is live; cold anonymous H200 timing rehearsal completed (9.93 minutes).
+**Credits.** [Halo](https://github.com/whitecircle/halo), Ministral, [NIST, IETF, NSA, Go, OpenSSL and OpenSSH sources](../pqc/scrape_docs.py), [Nebius DeepSeek and Qwen teachers](../pqc/cards/dataset_card.md) and OpenAI `text-embedding-3-large` for auditing. Firecrawl collected the references. [Lovable writeup](https://quantum-migration-atlas.lovable.app) and [X post](https://x.com/0atxl/status/2132363697314304339) are live; cold anonymous H200 timing rehearsal completed (9.93 minutes).
 
 ## Acknowledgment
 
